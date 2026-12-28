@@ -1,169 +1,407 @@
-# Khmer education policy RAG project
+python - <<'PY'
+from pathlib import Path
 
-Start with [README.md](README.md) for installation and [app.py](app.py) for the Streamlit demo. To review a question, find its passage file in the [dataset table](#which-passages-go-with-each-question-file).
+path = Path("README.md")
+content = path.read_text(encoding="utf-8")
 
-## System architecture
+marker = "## Quick start with Docker"
 
-The [architecture overview](README.md#architecture) shows the running services. The diagrams below trace the data from a source PDF to a cited answer and show how evaluation uses the same Python modules.
+if marker in content:
+    raise SystemExit("[INFO] README already updated. No changes made.")
 
-### Runtime components
+heading = "## System architecture"
 
-| Component | Interface | Responsibility |
+if heading not in content:
+    raise SystemExit("[ERROR] Expected heading not found. No changes made.")
+
+intro = """# Hybrid RAG for Khmer Documents
+
+A Retrieval-Augmented Generation (RAG) system designed to answer questions in Khmer using verified evidence from Cambodian education policy documents.
+
+The project combines lexical search, semantic retrieval, hybrid ranking, local language model inference and evidence-based answer validation.
+
+## Project objectives
+
+- Develop a document-based question-answering system for Khmer.
+- Compare lexical, semantic and hybrid retrieval methods.
+- Generate answers grounded in verified document passages.
+- Provide source citations and PDF page references.
+- Reduce unsupported answers through evidence validation.
+- Provide a reproducible development environment using Docker.
+
+## Key features
+
+- Khmer document question answering.
+- Character-trigram lexical retrieval.
+- BGE-M3 semantic retrieval.
+- Hybrid lexical and semantic ranking.
+- Local answer generation using Qwen 2.5 3B.
+- Evidence-based answer validation and abstention.
+- Source citations with PDF page references.
+- Interactive Streamlit interface.
+- Dockerized application and AI inference services.
+- Automatic initialization of missing AI models.
+- Persistent AI model storage.
+
+## Quick start with Docker
+
+Docker is the recommended installation method for team members who want to run the existing question-answering application.
+
+### Prerequisites
+
+- Git
+- Docker Desktop or Docker Engine with Docker Compose
+- Internet connectivity for the initial setup
+- Sufficient memory and disk space for AI inference
+
+Python and Ollama do not need to be installed directly on the host machine.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/reaksaitc/Hybrid-RAG-KH-documents.git
+cd Hybrid-RAG-KH-documents
+```
+
+Use the branch containing the Docker configuration until it has been merged into the default branch.
+
+### 2. Build and start the application
+
+```bash
+docker compose up -d --build
+```
+
+Docker Compose automatically:
+
+1. Builds the Python application image.
+2. Installs runtime dependencies.
+3. Starts the Ollama service.
+4. Checks Ollama service readiness.
+5. Checks and downloads missing AI models.
+6. Starts the RAG application after model initialization succeeds.
+
+The first installation requires downloading Docker images and AI models. Subsequent startups reuse the existing images and persistent model volume.
+
+### 3. Open the application
+
+Visit:
+
+**http://localhost:8501**
+
+Choose a retrieval method and submit a question in Khmer.
+
+Example question:
+
+> តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?
+
+Expected answer:
+
+> ការងារអធិការកិច្ច
+
+Expected source: Education Strategic Plan, PDF page 12.
+
+### 4. Verify service status
+
+```bash
+docker compose ps -a
+```
+
+Expected services:
+
+| Service | Expected status | Responsibility |
 |---|---|---|
-| Browser | Streamlit page | Submit a Khmer question, choose a search method and inspect citations. |
-| [Streamlit](app.py) | Python function `ask()` | Load the reviewed corpus, call the ranker, expand the top result and display the response. |
-| [Retrieval](src/retrieve.py) | `rank()` | Return passages and scores in descending order for each question. |
-| [Answer generation](src/answer.py) | `generate()` | Return answer text and cited passage records, or the Khmer abstention message and an empty list. |
-| Ollama | Local HTTP on `127.0.0.1:11434` | Serve BGE-M3 and Qwen independently. |
-| Local files | JSONL, NumPy and JSON | Store reviewed evidence, reusable embeddings and evaluation reports. |
+| rag-app | Running | Streamlit and RAG workflow |
+| ollama | Healthy | AI model inference |
+| ollama-init | Exited (0) | One-time model initialization |
 
-The Python modules run in the Streamlit process. The demo requires no FastAPI server or external database. Milvus, PostgreSQL and a separate reranker are proposed extensions. The command-line `bge` backend can also load BGE-M3 through Sentence Transformers. The demo uses `bge-ollama` for vector search.
+The initialization service exiting successfully is expected behavior.
 
-### 1. Document preparation
-
-```mermaid
-flowchart LR
-    Sources["data/sources.json"] --> PDF["Source PDF"]
-    PDF --> Text["Extract embedded text<br/>prepare.py"]
-    PDF --> OCR["Render pages and run Khmer OCR<br/>ocr.py"]
-    Text --> Review["Check text against page images"]
-    OCR --> Review
-    OCR --> Compare["Check pilot headings<br/>check_ocr.py"]
-    Compare --> Review
-    Review --> Corpus["Reviewed passages<br/>data/pilot/"]
-    Review --> Details["Page 12 descriptions"]
-```
-
-Reviewers check Khmer characters, numbers and reading order against the page image. They retain the document ID, one-based PDF page, passage ID and source URL with the reviewed text. The app reads these records directly, so it does not run OCR for each question.
-
-### 2. Retrieval and passage selection
+## Docker architecture
 
 ```mermaid
 flowchart TD
-    Input["Khmer question + 17 reviewed passages"] --> Mode{"Search method"}
-    Mode -->|Lexical or hybrid| L["Count character trigrams<br/>and compute cosine similarity"]
-    Mode -->|BGE-M3 or hybrid| V["Embed question and load passage vectors<br/>then compute cosine similarity"]
-    L -->|Lexical only| Top["Select top passage"]
-    V -->|Vector only| Top
-    L -->|Hybrid| F["Normalize each score list<br/>and average with equal weights"]
-    V -->|Hybrid| F
-    F --> Top
-    Top --> Context["Expand page 12 headings when available"]
+    User["User browser"] <-->|"localhost:8501"| App
+    subgraph Docker["Docker Compose environment"]
+        App["RAG application<br/>Python + Streamlit"]
+        Ollama["Ollama inference service"]
+        Init["Temporary model initialization"]
+        Volume[("Persistent model volume")]
+
+        App <-->|"HTTP API :11434"| Ollama
+        Init -->|"Check and pull missing models"| Ollama
+        Ollama <--> Volume
+    end
+    Volume --- BGE["BGE-M3"]
+    Volume --- Qwen["Qwen 2.5 3B"]
 ```
 
-**Lexical search** counts overlapping sequences of three characters in normalized text. It can rank passages without calling Ollama.
+The application and Ollama are independent services connected through an internal Docker network.
 
-**Vector search** reads the BGE-M3 model digest from `GET /api/tags`. The digest and ordered passage texts determine the cache filename under `data/processed/bge-m3/`. On a cache miss, `POST /api/embed` creates 1,024-dimensional passage vectors in batches of up to eight. Each request embeds the new question. The dot product of unit-length vectors gives cosine similarity.
+Only the Streamlit application port is published to the host machine. Ollama remains accessible through the internal Docker network.
 
-**Hybrid search** joins both rankings by passage ID. For each question it rescales lexical and vector scores separately using min–max normalization. Each contributes 50% of the final score. Equal totals favor the higher lexical score, then the higher vector score.
+The initialization service uses the existing Ollama image and exits after both required models are available.
 
-### 3. Answer generation and validation
+### Startup workflow
 
 ```mermaid
 flowchart TD
-    Input["Question and selected evidence"] --> Filter{"Evidence remains after<br/>currency and year checks?"}
-    Filter -->|No| Stop["Return Khmer abstention<br/>and no citations"]
-    Filter -->|Yes| Direct{"Unique validated headcount<br/>or percentage sentence?"}
-    Direct -->|Yes| Return["Return answer and cited passages"]
-    Direct -->|No| Model["Qwen 2.5 3B<br/>POST /api/generate"]
-    Model --> Parse{"Valid Khmer answer, citation IDs<br/>and numeric evidence?"}
-    Parse -->|Yes| Return
-    Parse -->|No| Retry{"Eligible for one retry?"}
-    Retry -->|Yes| Model
-    Retry -->|No| Extract{"Numeric fallback available<br/>and source quote verified?"}
-    Extract -->|Yes| Return
-    Extract -->|No| Stop
+    Start["Docker Compose up"] --> Ollama["Start Ollama"]
+    Ollama --> Health["Wait for health check"]
+    Health --> Check{"Required models available?"}
+    Check -->|Yes| Ready["Reuse existing models"]
+    Check -->|No| Pull["Download missing models"]
+    Pull --> Ready
+    Ready --> Init["Initialization completes"]
+    Init --> App["Start RAG application"]
+    App --> Browser["Open localhost:8501"]
 ```
 
-The model returns JSON with `answer`, `citations` and `answerable`. The parser resolves IDs against the supplied evidence. Numeric checks compare values with cited text and check percentage endpoints in order. These checks cannot establish that every claim is correct. Readers can expand a citation to inspect the passage, PDF page and link.
+## Technology stack
 
-### 4. Evaluation outside the demo
-
-```mermaid
-flowchart LR
-    Data["Reviewed passages<br/>and labeled questions"] --> R["retrieval.py<br/>Compare search methods"]
-    Data --> A["run.py<br/>Rank and generate answers"]
-    R --> Metrics["Hit@1, Hit@5<br/>MRR and nDCG@5"]
-    A --> Checks["Citation, numeric coverage<br/>and abstention checks"]
-    Metrics --> Reports[("evaluation/results/<br/>JSON reports")]
-    Checks --> Reports
-```
-
-The [retrieval benchmark](evaluation/retrieval.py) searches 24 pooled passages and scores 26 answerable questions. It also reports ranks restricted to each original subset. The [answer evaluator](evaluation/run.py) accepts selected passage and question files and can score the two unsupported questions. The demo searches 17 passages.
-
-**Example trace.** For `pilot-001`, the user asks “តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?” The expected result is the reform 5 heading on PDF page 12. Streamlit uses its passage ID to look up the full description, then sends that evidence to the answer module. The citation should support the answer “ការងារអធិការកិច្ច” (inspection work).
-
-## Repository layout
-
-The tree groups older reports by filename pattern. Local downloads, OCR output, and caches are listed separately below.
-
-```text
-project/
-├── README.md                              Setup, demo, experiments and results
-├── PROJECT_STRUCTURE.md                   File map and dataset relationships
-├── Group01_proposal.pdf                   Original project proposal
-├── requirements.txt                       Python dependencies
-├── .gitignore                             Local files excluded from Git
-├── app.py                                 Streamlit question and answer interface
-├── data/
-│   ├── sources.json                       Document IDs, titles and source URLs
-│   └── pilot/
-│       ├── passages.jsonl                 Four page 12 reform headings
-│       ├── reviewed-page-12-passages.jsonl  Full descriptions for retrieved headings
-│       ├── reviewed-ocr-passages.jsonl    Reviewed OCR excerpts from pages 7–42
-│       └── heldout-ocr-passages.jsonl     Reviewed excerpts from pages 44–60
-├── src/
-│   ├── prepare.py                         Extract text and retain source page numbers
-│   ├── ocr.py                             Render pages and recognize Khmer text
-│   ├── check_ocr.py                       Compare OCR and PDF text with verified headings
-│   ├── retrieve.py                        Rank passages by lexical, vector or hybrid search
-│   └── answer.py                          Generate Khmer answers and validate citations
-└── evaluation/
-    ├── questions.jsonl                    Original reform questions
-    ├── ocr-questions.jsonl                Questions about reviewed OCR excerpts
-    ├── heldout-questions.jsonl            Additional regression questions
-    ├── retrieval.py                       Compare rankings without generating answers
-    ├── run.py                             Evaluate answers, citations and abstentions
-    ├── test_grounding.py                  Numeric and evidence validation tests
-    ├── test_retrieval.py                  Ranking, scoring and embedding cache tests
-    └── results/
-        ├── pilot.json                     Original pilot report
-        ├── combined-*.json                Combined pilot runs
-        ├── heldout-*.json                 Held-out runs
-        └── retrieval-bge-ollama.json      Lexical, BGE-M3 and hybrid rankings
-```
-
-## Which passages go with each question file?
-
-| Questions | Searchable passages | Answerable | Unsupported |
-|---|---|---:|---:|
-| [questions.jsonl](evaluation/questions.jsonl) | [passages.jsonl](data/pilot/passages.jsonl) · 4 | 4 | 1 |
-| [ocr-questions.jsonl](evaluation/ocr-questions.jsonl) | [reviewed-ocr-passages.jsonl](data/pilot/reviewed-ocr-passages.jsonl) · 13 | 13 | 0 |
-| [heldout-questions.jsonl](evaluation/heldout-questions.jsonl) | [heldout-ocr-passages.jsonl](data/pilot/heldout-ocr-passages.jsonl) · 7 | 9 | 1 |
-| **Pooled evaluation** | **24 passages** | **26** | **2** |
-
-The demo searches the first two passage files together. When it retrieves a page 12 heading, it looks up the full description in [reviewed-page-12-passages.jsonl](data/pilot/reviewed-page-12-passages.jsonl) using `parent_passage_id`. Those eight descriptions provide context after retrieval and are excluded from the 24 searchable passages.
-
-For example, to check `pilot-001`, open the first question file and find its `supporting_excerpt` in the first passage file. The retrieval scorer checks the document ID, PDF page and excerpt together. The [retrieval report](evaluation/results/retrieval-bge-ollama.json) records the rank and top five candidates for each answerable question. Use [answer evaluation](evaluation/run.py) to check whether the system declines unsupported questions.
-
-## Local files excluded from Git
-
-| Path | Purpose |
+| Technology | Responsibility |
 |---|---|
-| `.venv/` | Project Python environment |
-| `data/pdfs/` | Downloaded source documents, including `education-strategic-plan.pdf` |
-| `data/processed/*.jsonl` | Generated passages with page references |
-| `data/processed/ocr-*/` | Page images, OCR text and review batches |
-| `data/processed/bge-m3/` | Cached passage embeddings for the local Ollama model |
-| `__pycache__/` | Python bytecode caches |
+| Python 3.12 | Application development |
+| Streamlit | Interactive user interface |
+| NumPy | Numerical and vector computations |
+| Scikit-learn | Lexical retrieval and normalization |
+| BGE-M3 | Semantic embeddings |
+| Qwen 2.5 3B | Answer generation |
+| Ollama | Local AI model inference |
+| Docker | Application packaging and isolation |
+| Docker Compose | Service orchestration |
+| JSONL | Reviewed document passages |
+| PyMuPDF | PDF preprocessing |
+| Tesserocr | Khmer OCR preprocessing |
+| Sentence Transformers | Alternative local embedding backend |
 
-The reviewed JSONL files are committed, so the demo can run without repeating OCR. When extending the corpus, compare the OCR text with the page image before adding a reviewed excerpt to `data/pilot/`. Keep each JSONL record on one UTF-8 line.
+## AI model specifications
 
-## Planned final evaluation
+The following specifications were observed from the installed Ollama models.
 
-The current questions have already informed development. Keep them for regression testing and reserve fresh questions for the final comparison. These two files are proposed and have not been created.
+| Specification | BGE-M3 | Qwen 2.5 3B |
+|---|---|---|
+| Architecture | BERT | Qwen2 |
+| Parameters | 566.70M | 3.1B |
+| Context length | 8,192 | 32,768 |
+| Embedding dimension | 1,024 | 2,048 |
+| Quantization | F16 | Q4_K_M |
+| Model size | Approximately 1.2 GB | Approximately 1.9 GB |
+| Responsibility | Semantic retrieval | Answer generation |
 
-- `evaluation/final-questions.jsonl` would hold new Khmer questions with reference answers and verified evidence, plus unsupported cases.
-- `evaluation/validate_dataset.py` would check unique IDs, required fields, source pages and exact excerpt matches before evaluation.
+## Alternative local installation
 
-Save each new report under a distinct name in [evaluation/results/](evaluation/results/) to preserve the earlier runs.
+For developers who prefer running the application directly on their machine, the original native Python workflow remains supported.
+
+### Create a Python environment
+
+```bash
+python -m venv .venv
+```
+
+Windows Git Bash:
+
+```bash
+source .venv/Scripts/activate
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The full development environment includes OCR and Sentence Transformers dependencies. Additional system libraries may be required depending on the operating system.
+
+### Install and initialize Ollama
+
+Install Ollama from https://ollama.com/ and ensure its service is running.
+
+```bash
+ollama pull bge-m3
+ollama pull qwen2.5:3b
+```
+
+### Run Streamlit
+
+```bash
+python -m streamlit run app.py
+```
+
+Open http://localhost:8501.
+
+## Environment configuration
+
+The Ollama connection is centralized in `src/config.py`.
+
+| Environment | OLLAMA_BASE_URL |
+|---|---|
+| Native development | http://127.0.0.1:11434 |
+| Docker Compose | http://ollama:11434 |
+| External inference service | Configurable endpoint |
+
+This allows the same RAG source code to work in different environments without changing its retrieval or generation algorithms.
+
+"""
+
+content = intro + content[content.index(heading):]
+
+content = content.replace(
+    "The [architecture overview](README.md#architecture) shows the running services.",
+    "The [Docker architecture](#docker-architecture) shows the running services."
+)
+
+content = content.replace(
+    "Local HTTP on `127.0.0.1:11434`",
+    "Configurable HTTP endpoint"
+)
+
+content = content.replace(
+    "├── PROJECT_STRUCTURE.md                   File map and dataset relationships\n",
+    ""
+)
+
+content = content.replace(
+    "├── requirements.txt                       Python dependencies",
+    """├── requirements.txt                       Full development dependencies
+├── requirements-runtime.txt               Lightweight Docker dependencies
+├── Dockerfile                             Application image instructions
+├── compose.yaml                           Docker service orchestration
+├── .dockerignore                          Docker build exclusions"""
+)
+
+content = content.replace(
+    "│   ├── prepare.py",
+    "│   ├── config.py                          Centralized Ollama configuration\n│   ├── prepare.py"
+)
+
+appendix = """
+
+## Docker management commands
+
+Run these commands from the project root.
+
+| Command | Responsibility |
+|---|---|
+| `docker compose up -d --build` | Build and start the system |
+| `docker compose ps -a` | Inspect all project services |
+| `docker compose logs -f rag-app` | Inspect application logs |
+| `docker compose logs ollama-init` | Inspect model initialization |
+| `docker compose logs -f ollama` | Inspect AI inference logs |
+| `docker compose exec ollama ollama list` | List installed AI models |
+| `docker compose stop` | Stop project containers |
+| `docker compose start` | Start existing project containers |
+| `docker compose down` | Remove project containers and network |
+| `docker compose build rag-app` | Rebuild the application image |
+
+After changing application source code, rebuild the application image before testing the updated implementation:
+
+```bash
+docker compose up -d --build
+```
+
+### Persistent model storage
+
+Docker stores the AI models in the `ollama_models` named volume.
+
+Normal container restarts and `docker compose down` preserve this volume.
+
+**Warning:** Running `docker compose down -v` removes the model volume and requires the models to be downloaded or imported again.
+
+Do not delete the volume unless intentionally resetting model storage.
+
+## Troubleshooting
+
+| Problem | Recommended action |
+|---|---|
+| Docker Engine unavailable | Start Docker Desktop |
+| Image download interrupted | Check internet connectivity and retry |
+| Docker registry DNS failure | Check the network or use another stable connection |
+| Missing AI models | Inspect the ollama-init logs |
+| Application fails to start | Inspect the rag-app logs |
+| Ollama unavailable | Check container health and Ollama logs |
+| Port 8501 already occupied | Stop the conflicting application or change the host port |
+| Slow inference | Check CPU, RAM and available GPU resources |
+| Changes not reflected | Rebuild the application image |
+
+### Check Docker registry connectivity
+
+```bash
+curl -I --connect-timeout 15 https://registry-1.docker.io/v2/
+```
+
+A `401 Unauthorized` response indicates that the registry is reachable.
+
+## Implementation status
+
+| Component | Status |
+|---|---|
+| Khmer reviewed document corpus | Implemented |
+| Lexical retrieval | Implemented |
+| BGE-M3 retrieval through Ollama | Implemented |
+| Hybrid retrieval | Implemented |
+| Qwen answer generation | Implemented |
+| Citation and numeric validation | Implemented |
+| Streamlit interface | Implemented |
+| Docker application image | Built and tested |
+| Ollama container | Tested |
+| Internal container communication | Tested |
+| Persistent AI model storage | Implemented |
+| Automatic model initialization | Tested with existing models |
+| Initial Docker end-to-end test | Passed |
+| Fresh-volume automatic model download | Not yet tested |
+| Dedicated backend API | Planned |
+| Dedicated frontend | Planned |
+| Public online deployment | Planned |
+
+## Current limitations
+
+- The demo currently searches 17 reviewed passages, not the complete source-document collection.
+- The evaluation corpus is small and has already influenced development.
+- Initial functionality testing does not establish comprehensive answer accuracy.
+- The lightweight Docker image supports the existing question-answering demo, but excludes OCR preprocessing and the standalone Sentence Transformers backend.
+- Automatic model initialization has been tested with existing models, not a completely empty model volume.
+- The Ollama image currently uses the latest tag and should be pinned for final reproducibility.
+- GPU acceleration is not explicitly configured in the current Docker Compose file.
+- Inference speed depends on the available hardware.
+- Model licenses and hosting requirements should be reviewed before public deployment.
+- The application is currently exposed only to the local host.
+
+## Development roadmap
+
+- [x] Establish the original working RAG baseline.
+- [x] Configure a reproducible application environment.
+- [x] Containerize the RAG application.
+- [x] Containerize the Ollama inference service.
+- [x] Configure persistent AI model storage.
+- [x] Implement automatic model initialization.
+- [x] Verify initial Docker integration.
+- [ ] Verify installation on a fresh environment.
+- [ ] Audit and improve the core RAG algorithms.
+- [ ] Expand reviewed Khmer document coverage.
+- [ ] Conduct independent retrieval and answer evaluation.
+- [ ] Develop a dedicated backend API.
+- [ ] Develop a dedicated frontend.
+- [ ] Integrate and optimize the complete system.
+- [ ] Prepare final deployment.
+
+## Project approach
+
+The project prioritizes evidence-grounded Khmer question answering, reproducible engineering and transparent evaluation.
+
+Docker provides the application infrastructure, while retrieval, augmentation, generation and validation determine the intelligence and reliability of the RAG system.
+"""
+
+content = content.rstrip() + "\n" + appendix
+
+path.write_text(content, encoding="utf-8")
+
+print("[SUCCESS] README.md updated.")
+print("[SUCCESS] Existing technical documentation preserved.")
+print(f"[INFO] Total lines: {len(content.splitlines())}")
+PY

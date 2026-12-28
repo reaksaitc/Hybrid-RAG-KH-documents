@@ -11,6 +11,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
 
+from config import OLLAMA_BASE_URL
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKENDS = ("bge", "bge-ollama", "hybrid", "lexical")
@@ -24,7 +26,7 @@ def ollama_vectors(texts, batch_size=8):
     for start in range(0, len(texts), batch_size):
         batch = texts[start:start + batch_size]
         request = Request(
-            "http://127.0.0.1:11434/api/embed",
+            f"{OLLAMA_BASE_URL}/api/embed",
             data=json.dumps({"model": "bge-m3", "input": batch, "truncate": False}).encode(),
             headers={"Content-Type": "application/json"},
         )
@@ -46,7 +48,7 @@ def passage_vectors(texts, cache_dir=None):
     """Reuse a passage matrix only for the same ordered texts and installed model."""
     import numpy as np
 
-    with urlopen("http://127.0.0.1:11434/api/tags", timeout=15) as response:
+    with urlopen(f"{OLLAMA_BASE_URL}/api/tags", timeout=15) as response:
         models = json.load(response)["models"]
     digest = next((m["digest"] for m in models if m["name"] in ("bge-m3:latest", "bge-m3")), None)
     if not digest:

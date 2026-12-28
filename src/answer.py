@@ -8,6 +8,8 @@ from urllib.request import Request, urlopen
 
 from retrieve import BACKENDS, ROOT, rank, read_jsonl
 
+from config import OLLAMA_BASE_URL
+
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
 
@@ -91,7 +93,7 @@ def build_prompt(question, evidence, instruction=""):
 
 def ask_model(model, question, evidence, instruction=""):
     request = Request(
-        "http://127.0.0.1:11434/api/generate",
+        f"{OLLAMA_BASE_URL}/api/generate",
         data=json.dumps({
             "model": model, "prompt": build_prompt(question, evidence, instruction),
             "format": "json", "stream": False,
@@ -109,7 +111,7 @@ def ask_model(model, question, evidence, instruction=""):
 
 def ask_text(model, prompt):
     request = Request(
-        "http://127.0.0.1:11434/api/generate",
+        f"{OLLAMA_BASE_URL}/api/generate",
         data=json.dumps({
             "model": model, "prompt": prompt, "stream": False,
             "options": {"temperature": 0, "num_predict": 256},
