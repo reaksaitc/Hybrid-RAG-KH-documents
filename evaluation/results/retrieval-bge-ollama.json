@@ -1418,7 +1418,7 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.459711
+              "score": 0.4596
             }
           ]
         },
@@ -1440,7 +1440,7 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.561776
+              "score": 0.561771
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
@@ -1506,23 +1506,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.717571
+              "score": 0.717873
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.521675
+              "score": 0.521591
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.509477
+              "score": 0.509385
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.50077
+              "score": 0.500562
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.492675
+              "score": 0.492502
             }
           ]
         },
@@ -1536,7 +1536,7 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.558822
+              "score": 0.558249
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
@@ -1570,11 +1570,11 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.446789
+              "score": 0.446554
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.439238
+              "score": 0.438975
             }
           ]
         },
@@ -1584,23 +1584,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.705567
-            },
-            {
-              "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.439565
+              "score": 0.705956
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.439349
+              "score": 0.439578
+            },
+            {
+              "id": "education-strategic-plan-p20-early-grade-reading",
+              "score": 0.439519
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.433704
+              "score": 0.433459
             },
             {
               "id": "education-strategic-plan-p31-scholarships-abroad",
-              "score": 0.430145
+              "score": 0.430208
             }
           ]
         },
@@ -1610,23 +1610,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p7-economic-context",
-              "score": 0.705086
+              "score": 0.705084
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.510983
+              "score": 0.511075
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.473801
+              "score": 0.473869
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.468644
+              "score": 0.468902
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.426434
+              "score": 0.426223
             }
           ]
         },
@@ -1636,23 +1636,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.741005
+              "score": 0.741103
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.623128
+              "score": 0.622921
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.607876
+              "score": 0.607942
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.517194
+              "score": 0.517152
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.502971
+              "score": 0.502904
             }
           ]
         },
@@ -1662,23 +1662,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.814328
+              "score": 0.814369
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.653453
+              "score": 0.653593
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.649713
+              "score": 0.64999
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.525182
+              "score": 0.525052
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.480761
+              "score": 0.480689
             }
           ]
         },
@@ -1688,23 +1688,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.755086
+              "score": 0.755195
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.716796
+              "score": 0.716657
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.674224
+              "score": 0.674367
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.539742
+              "score": 0.539567
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.494173
+              "score": 0.494074
             }
           ]
         },
@@ -1714,15 +1714,15 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.637527
+              "score": 0.637468
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.43262
+              "score": 0.432952
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.385932
+              "score": 0.386055
             },
             {
               "id": "education-strategic-plan-p13-reform-14",
@@ -1730,7 +1730,7 @@
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.382289
+              "score": 0.382427
             }
           ]
         },
@@ -1740,23 +1740,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p31-scholarships-abroad",
-              "score": 0.746698
+              "score": 0.746762
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.46941
+              "score": 0.46943
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.460516
+              "score": 0.460286
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.456269
+              "score": 0.456114
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.445673
+              "score": 0.445539
             }
           ]
         },
@@ -1766,15 +1766,15 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.683522
+              "score": 0.683587
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.469817
+              "score": 0.470128
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.467892
+              "score": 0.46807
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
@@ -1792,7 +1792,7 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.725612
+              "score": 0.725778
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
@@ -1800,11 +1800,11 @@
             },
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.478133
+              "score": 0.478249
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.466671
+              "score": 0.46637
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
@@ -1818,15 +1818,15 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.788661
+              "score": 0.788358
             },
             {
               "id": "education-strategic-plan-p7-economic-context",
-              "score": 0.538072
+              "score": 0.537786
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.52856
+              "score": 0.528629
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
@@ -1834,7 +1834,7 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.480374
+              "score": 0.480417
             }
           ]
         }
@@ -1855,23 +1855,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.715676
+              "score": 0.715728
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.473722
+              "score": 0.473888
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.457072
+              "score": 0.456869
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.445828
+              "score": 0.445524
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.440112
+              "score": 0.440543
             }
           ]
         },
@@ -1881,23 +1881,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.751114
+              "score": 0.750856
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.516888
+              "score": 0.51692
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.477606
+              "score": 0.477879
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.446381
+              "score": 0.446723
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.424726
+              "score": 0.424719
             }
           ]
         },
@@ -1907,23 +1907,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.69167
+              "score": 0.691659
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.536366
+              "score": 0.536122
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.483899
+              "score": 0.484211
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.470846
+              "score": 0.471086
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.460273
+              "score": 0.460339
             }
           ]
         },
@@ -1933,23 +1933,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.725852
+              "score": 0.725678
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.393083
+              "score": 0.392823
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.38439
+              "score": 0.384099
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.344098
+              "score": 0.343948
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.342757
+              "score": 0.343033
             }
           ]
         },
@@ -1959,23 +1959,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.72417
+              "score": 0.723942
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.570487
+              "score": 0.570653
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.526513
+              "score": 0.526354
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.452177
+              "score": 0.452519
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.432166
+              "score": 0.431979
             }
           ]
         },
@@ -1985,23 +1985,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.671138
+              "score": 0.670954
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.476712
+              "score": 0.476801
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.459929
+              "score": 0.459962
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.441632
+              "score": 0.441438
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.435776
+              "score": 0.435826
             }
           ]
         },
@@ -2011,23 +2011,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.684171
+              "score": 0.68415
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.463693
+              "score": 0.46374
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.432456
+              "score": 0.43277
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.425172
+              "score": 0.425698
             },
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.423088
+              "score": 0.423247
             }
           ]
         },
@@ -2037,23 +2037,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.585761
+              "score": 0.585773
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.477117
+              "score": 0.477072
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.44034
+              "score": 0.440425
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.41573
+              "score": 0.416078
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.373775
+              "score": 0.373555
             }
           ]
         },
@@ -2063,23 +2063,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p60-school-sanitation",
-              "score": 0.697854
+              "score": 0.697825
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.461633
+              "score": 0.461598
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.453038
+              "score": 0.452842
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.417679
+              "score": 0.41766
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.40705
+              "score": 0.406912
             }
           ]
         }
@@ -2116,7 +2116,7 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.459711
+              "score": 0.4596
             }
           ]
         },
@@ -2138,7 +2138,7 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.561776
+              "score": 0.561771
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
@@ -2204,23 +2204,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.717571
+              "score": 0.717873
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.561579
+              "score": 0.561424
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.526388
+              "score": 0.526549
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.521675
+              "score": 0.521591
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.516465
+              "score": 0.516422
             }
           ]
         },
@@ -2234,7 +2234,7 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.558822
+              "score": 0.558249
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
@@ -2264,7 +2264,7 @@
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.466848
+              "score": 0.467075
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
@@ -2282,23 +2282,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.705567
+              "score": 0.705956
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.530851
+              "score": 0.530964
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.50668
+              "score": 0.506705
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.464526
+              "score": 0.465008
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.45778
+              "score": 0.457897
             }
           ]
         },
@@ -2308,23 +2308,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p7-economic-context",
-              "score": 0.705086
+              "score": 0.705084
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.510983
+              "score": 0.511075
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.473801
+              "score": 0.473869
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.468644
+              "score": 0.468902
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.426434
+              "score": 0.426223
             }
           ]
         },
@@ -2334,23 +2334,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.741005
+              "score": 0.741103
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.623128
+              "score": 0.622921
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.607876
+              "score": 0.607942
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.517194
+              "score": 0.517152
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.502971
+              "score": 0.502904
             }
           ]
         },
@@ -2360,23 +2360,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.814328
+              "score": 0.814369
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.653453
+              "score": 0.653593
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.649713
+              "score": 0.64999
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.525182
+              "score": 0.525052
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.480761
+              "score": 0.480689
             }
           ]
         },
@@ -2386,23 +2386,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.755086
+              "score": 0.755195
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.716796
+              "score": 0.716657
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.674224
+              "score": 0.674367
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.539742
+              "score": 0.539567
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.519755
+              "score": 0.519781
             }
           ]
         },
@@ -2412,23 +2412,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.637527
+              "score": 0.637468
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.43262
+              "score": 0.432952
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.419308
+              "score": 0.41938
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.415213
+              "score": 0.415377
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.390732
+              "score": 0.390794
             }
           ]
         },
@@ -2438,23 +2438,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p31-scholarships-abroad",
-              "score": 0.746698
+              "score": 0.746762
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.506073
+              "score": 0.505912
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.500461
+              "score": 0.501023
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.492259
+              "score": 0.492158
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.46941
+              "score": 0.46943
             }
           ]
         },
@@ -2464,15 +2464,15 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.683522
+              "score": 0.683587
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.469817
+              "score": 0.470128
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.467892
+              "score": 0.46807
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
@@ -2490,7 +2490,7 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.725612
+              "score": 0.725778
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
@@ -2498,15 +2498,15 @@
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.482392
+              "score": 0.482443
             },
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.478133
+              "score": 0.478249
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.467534
+              "score": 0.467615
             }
           ]
         },
@@ -2516,15 +2516,15 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.788661
+              "score": 0.788358
             },
             {
               "id": "education-strategic-plan-p7-economic-context",
-              "score": 0.538072
+              "score": 0.537786
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.52856
+              "score": 0.528629
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
@@ -2532,7 +2532,7 @@
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.499554
+              "score": 0.499527
             }
           ]
         },
@@ -2542,23 +2542,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.715676
+              "score": 0.715728
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.545688
+              "score": 0.545701
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.498227
+              "score": 0.497911
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.479807
+              "score": 0.479777
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.473722
+              "score": 0.473888
             }
           ]
         },
@@ -2568,23 +2568,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.751114
+              "score": 0.750856
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.552923
+              "score": 0.552434
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.534763
+              "score": 0.53473
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.516888
+              "score": 0.51692
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.515817
+              "score": 0.515444
             }
           ]
         },
@@ -2594,11 +2594,11 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.69167
+              "score": 0.691659
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.536366
+              "score": 0.536122
             },
             {
               "id": "education-strategic-plan-p13-reform-14",
@@ -2606,11 +2606,11 @@
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.483899
+              "score": 0.484211
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.480173
+              "score": 0.480086
             }
           ]
         },
@@ -2620,7 +2620,7 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.725852
+              "score": 0.725678
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
@@ -2636,7 +2636,7 @@
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.393083
+              "score": 0.392823
             }
           ]
         },
@@ -2646,23 +2646,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.72417
+              "score": 0.723942
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.570487
+              "score": 0.570653
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.526513
+              "score": 0.526354
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.454011
+              "score": 0.453844
             },
             {
-              "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.452249
+              "id": "education-strategic-plan-p44-safety-training",
+              "score": 0.452519
             }
           ]
         },
@@ -2672,23 +2672,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.671138
+              "score": 0.670954
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.500154
+              "score": 0.500256
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.476712
+              "score": 0.476801
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.4605
+              "score": 0.460443
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.459929
+              "score": 0.459962
             }
           ]
         },
@@ -2698,23 +2698,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.684171
+              "score": 0.68415
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.476184
+              "score": 0.476193
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.463693
+              "score": 0.46374
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.441396
+              "score": 0.441378
             },
             {
-              "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.436769
+              "id": "education-strategic-plan-p18-primary-enrollment",
+              "score": 0.436739
             }
           ]
         },
@@ -2724,23 +2724,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.621272
+              "score": 0.62167
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.585761
+              "score": 0.585773
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.477117
+              "score": 0.477072
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.44034
+              "score": 0.440425
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.41573
+              "score": 0.416078
             }
           ]
         },
@@ -2750,23 +2750,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p60-school-sanitation",
-              "score": 0.697854
+              "score": 0.697825
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.508547
+              "score": 0.508486
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.482949
+              "score": 0.482907
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.469608
+              "score": 0.469601
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.461633
+              "score": 0.461598
             }
           ]
         }
@@ -2793,19 +2793,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.627834
+              "score": 0.627918
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.620288
+              "score": 0.620381
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.61194
+              "score": 0.612028
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.448936
+              "score": 0.449061
             }
           ]
         },
@@ -2819,19 +2819,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.496083
+              "score": 0.496122
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.430346
+              "score": 0.430384
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.385666
+              "score": 0.385824
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.373467
+              "score": 0.373519
             }
           ]
         },
@@ -2845,19 +2845,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.598171
+              "score": 0.598379
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.552226
+              "score": 0.552511
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.534099
+              "score": 0.534388
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.520497
+              "score": 0.520765
             }
           ]
         },
@@ -2871,19 +2871,19 @@
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.487224
+              "score": 0.487349
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.462711
+              "score": 0.462861
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.42291
+              "score": 0.423045
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.402204
+              "score": 0.402359
             }
           ]
         },
@@ -2897,19 +2897,19 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.415664
+              "score": 0.41546
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.361873
+              "score": 0.361537
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.336085
+              "score": 0.335889
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.325436
+              "score": 0.32516
             }
           ]
         },
@@ -2923,19 +2923,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.552338
+              "score": 0.552477
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.538484
+              "score": 0.538628
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.478502
+              "score": 0.478703
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.446067
+              "score": 0.445496
             }
           ]
         },
@@ -2949,19 +2949,19 @@
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.439177
+              "score": 0.439272
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.387622
+              "score": 0.387739
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.319602
+              "score": 0.319727
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.306581
+              "score": 0.30672
             }
           ]
         },
@@ -2975,19 +2975,19 @@
             },
             {
               "id": "education-strategic-plan-p31-scholarships-abroad",
-              "score": 0.388392
+              "score": 0.388523
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.367444
+              "score": 0.367431
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.315711
+              "score": 0.316018
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.300845
+              "score": 0.300613
             }
           ]
         },
@@ -3001,19 +3001,19 @@
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.67686
+              "score": 0.676946
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.653679
+              "score": 0.653421
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.559468
+              "score": 0.559736
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.527487
+              "score": 0.527543
             }
           ]
         },
@@ -3027,19 +3027,19 @@
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.831318
+              "score": 0.830996
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.737176
+              "score": 0.737173
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.351239
+              "score": 0.351136
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.346561
+              "score": 0.346433
             }
           ]
         },
@@ -3053,19 +3053,19 @@
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.715317
+              "score": 0.715587
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.696603
+              "score": 0.696726
             },
             {
               "id": "education-strategic-plan-p13-reform-14",
-              "score": 0.278672
+              "score": 0.278661
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.276722
+              "score": 0.276565
             }
           ]
         },
@@ -3079,19 +3079,19 @@
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.89061
+              "score": 0.890317
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.751653
+              "score": 0.751727
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.394966
+              "score": 0.394699
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.299076
+              "score": 0.298922
             }
           ]
         },
@@ -3105,19 +3105,19 @@
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.320112
+              "score": 0.320384
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.292542
+              "score": 0.293074
             },
             {
               "id": "education-strategic-plan-p31-scholarships-abroad",
-              "score": 0.285514
+              "score": 0.285665
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.268219
+              "score": 0.268326
             }
           ]
         },
@@ -3131,19 +3131,19 @@
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.420809
+              "score": 0.42044
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.327079
+              "score": 0.326888
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.32434
+              "score": 0.324459
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.322447
+              "score": 0.322258
             }
           ]
         },
@@ -3157,19 +3157,19 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.426053
+              "score": 0.426451
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.344996
+              "score": 0.345214
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.232177
+              "score": 0.232025
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.227835
+              "score": 0.227817
             }
           ]
         },
@@ -3183,19 +3183,19 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.460965
+              "score": 0.460727
             },
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.424204
+              "score": 0.424409
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.384896
+              "score": 0.384905
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.328627
+              "score": 0.328683
             }
           ]
         },
@@ -3209,19 +3209,19 @@
             },
             {
               "id": "education-strategic-plan-p7-economic-context",
-              "score": 0.688628
+              "score": 0.688495
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.471651
+              "score": 0.47181
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.409937
+              "score": 0.410152
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.36403
+              "score": 0.364099
             }
           ]
         }
@@ -3246,19 +3246,19 @@
             },
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.367077
+              "score": 0.367142
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.332824
+              "score": 0.332611
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.328078
+              "score": 0.328683
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.307116
+              "score": 0.307007
             }
           ]
         },
@@ -3272,19 +3272,19 @@
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.439251
+              "score": 0.43957
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.338198
+              "score": 0.338794
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.303402
+              "score": 0.304075
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.222701
+              "score": 0.222967
             }
           ]
         },
@@ -3298,19 +3298,19 @@
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.424237
+              "score": 0.424025
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.298528
+              "score": 0.298926
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.288296
+              "score": 0.288774
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.285431
+              "score": 0.285623
             }
           ]
         },
@@ -3324,19 +3324,19 @@
             },
             {
               "id": "education-strategic-plan-p60-school-sanitation",
-              "score": 0.287274
+              "score": 0.287619
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.273638
+              "score": 0.273497
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.272443
+              "score": 0.272334
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.22821
+              "score": 0.228634
             }
           ]
         },
@@ -3350,19 +3350,19 @@
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.465927
+              "score": 0.466303
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.344515
+              "score": 0.344465
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.226014
+              "score": 0.226524
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.192691
+              "score": 0.192544
             }
           ]
         },
@@ -3376,19 +3376,19 @@
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.391885
+              "score": 0.39221
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.37655
+              "score": 0.37678
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.285034
+              "score": 0.284908
             },
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.228377
+              "score": 0.228255
             }
           ]
         },
@@ -3402,19 +3402,19 @@
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.333634
+              "score": 0.333616
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.32027
+              "score": 0.320552
             },
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.301141
+              "score": 0.301237
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.266545
+              "score": 0.267075
             }
           ]
         },
@@ -3424,23 +3424,23 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.953562
+              "score": 0.953145
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.441371
+              "score": 0.441409
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.430438
+              "score": 0.430216
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.352809
+              "score": 0.353252
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.268298
+              "score": 0.268104
             }
           ]
         },
@@ -3454,19 +3454,19 @@
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.435292
+              "score": 0.435258
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.267795
+              "score": 0.267778
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.221373
+              "score": 0.221119
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.177084
+              "score": 0.177164
             }
           ]
         }
@@ -3491,19 +3491,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.627834
+              "score": 0.627918
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.620288
+              "score": 0.620381
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.61194
+              "score": 0.612028
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.448936
+              "score": 0.449061
             }
           ]
         },
@@ -3517,19 +3517,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.496083
+              "score": 0.496122
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.430346
+              "score": 0.430384
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.385666
+              "score": 0.385824
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.373467
+              "score": 0.373519
             }
           ]
         },
@@ -3543,19 +3543,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.598171
+              "score": 0.598379
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.552226
+              "score": 0.552511
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.534099
+              "score": 0.534388
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.520497
+              "score": 0.520765
             }
           ]
         },
@@ -3569,19 +3569,19 @@
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.487224
+              "score": 0.487349
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.462711
+              "score": 0.462861
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.42291
+              "score": 0.423045
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.402204
+              "score": 0.402359
             }
           ]
         },
@@ -3595,19 +3595,19 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.415664
+              "score": 0.41546
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.410599
+              "score": 0.410237
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.361873
+              "score": 0.361537
             },
             {
-              "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.336085
+              "id": "education-strategic-plan-p58-cyber-university-network",
+              "score": 0.336146
             }
           ]
         },
@@ -3621,19 +3621,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.552338
+              "score": 0.552477
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.538484
+              "score": 0.538628
             },
             {
               "id": "education-strategic-plan-p12-reform-5",
-              "score": 0.478502
+              "score": 0.478703
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.446067
+              "score": 0.445496
             }
           ]
         },
@@ -3647,19 +3647,19 @@
             },
             {
               "id": "education-strategic-plan-p13-reform-13",
-              "score": 0.439177
+              "score": 0.439272
             },
             {
               "id": "education-strategic-plan-p12-reform-8",
-              "score": 0.387622
+              "score": 0.387739
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.319602
+              "score": 0.319727
             },
             {
               "id": "education-strategic-plan-p12-reform-11",
-              "score": 0.306581
+              "score": 0.30672
             }
           ]
         },
@@ -3673,19 +3673,19 @@
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.587242
+              "score": 0.587245
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.402154
+              "score": 0.402099
             },
             {
               "id": "education-strategic-plan-p31-scholarships-abroad",
-              "score": 0.388392
+              "score": 0.388523
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.377764
+              "score": 0.377908
             }
           ]
         },
@@ -3699,19 +3699,19 @@
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.67686
+              "score": 0.676946
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.653679
+              "score": 0.653421
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.559468
+              "score": 0.559736
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.527487
+              "score": 0.527543
             }
           ]
         },
@@ -3725,19 +3725,19 @@
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.831318
+              "score": 0.830996
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.737176
+              "score": 0.737173
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.351239
+              "score": 0.351136
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.346561
+              "score": 0.346433
             }
           ]
         },
@@ -3751,19 +3751,19 @@
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.715317
+              "score": 0.715587
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.696603
+              "score": 0.696726
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.294178
+              "score": 0.294065
             },
             {
               "id": "education-strategic-plan-p13-reform-14",
-              "score": 0.278672
+              "score": 0.278661
             }
           ]
         },
@@ -3777,19 +3777,19 @@
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.89061
+              "score": 0.890317
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.751653
+              "score": 0.751727
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.394966
+              "score": 0.394699
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.356658
+              "score": 0.356649
             }
           ]
         },
@@ -3803,19 +3803,19 @@
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.395692
+              "score": 0.395999
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.335301
+              "score": 0.335483
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.320112
+              "score": 0.320384
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.292542
+              "score": 0.293074
             }
           ]
         },
@@ -3829,19 +3829,19 @@
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.420809
+              "score": 0.42044
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.384074
+              "score": 0.383707
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.373547
+              "score": 0.373954
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.340015
+              "score": 0.339706
             }
           ]
         },
@@ -3855,19 +3855,19 @@
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.426053
+              "score": 0.426451
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.344996
+              "score": 0.345214
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.322337
+              "score": 0.322485
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.232177
+              "score": 0.232025
             }
           ]
         },
@@ -3881,19 +3881,19 @@
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.460965
+              "score": 0.460727
             },
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.424204
+              "score": 0.424409
             },
             {
               "id": "education-strategic-plan-p42-education-budget",
-              "score": 0.384896
+              "score": 0.384905
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.330974
+              "score": 0.331104
             }
           ]
         },
@@ -3907,19 +3907,19 @@
             },
             {
               "id": "education-strategic-plan-p7-economic-context",
-              "score": 0.688628
+              "score": 0.688495
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.471651
+              "score": 0.47181
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.409937
+              "score": 0.410152
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.36403
+              "score": 0.364099
             }
           ]
         },
@@ -3933,19 +3933,19 @@
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.522996
+              "score": 0.523067
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.401144
+              "score": 0.401212
             },
             {
               "id": "education-strategic-plan-p40-decentralization-review",
-              "score": 0.394515
+              "score": 0.394254
             },
             {
               "id": "education-strategic-plan-p49-model-school-standards",
-              "score": 0.367077
+              "score": 0.367142
             }
           ]
         },
@@ -3959,19 +3959,19 @@
             },
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.474417
+              "score": 0.474645
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.439251
+              "score": 0.43957
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.435014
+              "score": 0.434729
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.397044
+              "score": 0.397289
             }
           ]
         },
@@ -3985,19 +3985,19 @@
             },
             {
               "id": "education-strategic-plan-p13-reform-14",
-              "score": 0.542405
+              "score": 0.542494
             },
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.424237
+              "score": 0.424025
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.319256
+              "score": 0.319601
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.298528
+              "score": 0.298926
             }
           ]
         },
@@ -4011,19 +4011,19 @@
             },
             {
               "id": "education-strategic-plan-p12-reform-10",
-              "score": 0.527404
+              "score": 0.527558
             },
             {
               "id": "education-strategic-plan-p13-reform-14",
-              "score": 0.346808
+              "score": 0.34696
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.295239
+              "score": 0.29525
             },
             {
               "id": "education-strategic-plan-p60-school-sanitation",
-              "score": 0.287274
+              "score": 0.287619
             }
           ]
         },
@@ -4037,19 +4037,19 @@
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.465927
+              "score": 0.466303
             },
             {
               "id": "education-strategic-plan-p46-priorities",
-              "score": 0.344515
+              "score": 0.344465
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.300062
+              "score": 0.299954
             },
             {
               "id": "education-strategic-plan-p11-education-brain-bank",
-              "score": 0.295834
+              "score": 0.29587
             }
           ]
         },
@@ -4063,19 +4063,19 @@
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.726224
+              "score": 0.726581
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.391885
+              "score": 0.39221
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.37655
+              "score": 0.37678
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.337993
+              "score": 0.338085
             }
           ]
         },
@@ -4089,19 +4089,19 @@
             },
             {
               "id": "education-strategic-plan-p20-early-grade-reading",
-              "score": 0.390298
+              "score": 0.390241
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
-              "score": 0.380179
+              "score": 0.380299
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.333634
+              "score": 0.333616
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.32027
+              "score": 0.320552
             }
           ]
         },
@@ -4111,7 +4111,7 @@
           "top_5": [
             {
               "id": "education-strategic-plan-p59-ethnic-education",
-              "score": 0.953562
+              "score": 0.953145
             },
             {
               "id": "education-strategic-plan-p11-reform-2",
@@ -4119,15 +4119,15 @@
             },
             {
               "id": "education-strategic-plan-p44-safety-training",
-              "score": 0.441371
+              "score": 0.441409
             },
             {
               "id": "education-strategic-plan-p58-inclusive-education",
-              "score": 0.430438
+              "score": 0.430216
             },
             {
               "id": "education-strategic-plan-p40-subdecree-213",
-              "score": 0.420179
+              "score": 0.420599
             }
           ]
         },
@@ -4141,19 +4141,19 @@
             },
             {
               "id": "education-strategic-plan-p58-cyber-university-network",
-              "score": 0.435292
+              "score": 0.435258
             },
             {
               "id": "education-strategic-plan-p18-primary-enrollment",
-              "score": 0.433335
+              "score": 0.43327
             },
             {
               "id": "education-strategic-plan-p18-primary-survival",
-              "score": 0.427281
+              "score": 0.42724
             },
             {
               "id": "education-strategic-plan-p20-primary-repetition",
-              "score": 0.386097
+              "score": 0.386102
             }
           ]
         }
