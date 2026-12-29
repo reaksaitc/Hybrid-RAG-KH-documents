@@ -9,6 +9,7 @@ from urllib.request import Request, urlopen
 
 from retrieve import BACKENDS, ROOT, rank, read_jsonl
 from config import OLLAMA_BASE_URL
+from context_filter import filter_passages
 
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
@@ -427,9 +428,16 @@ def generate(model, question, passages):
     # Improvement 1: Short citation mapping.
     # Give the LLM simple temporary IDs such as P1, P2, P3.
     # The original passage objects and document metadata remain unchanged.
+    filtered_passages = filter_passages(question, passages)
+
     evidence = {
         f"P{i}": passage
         for i, passage in enumerate(passages, start=1)
+    }
+
+    filtered_evidence = {
+        f"P{i}": passage
+        for i, passage in enumerate(filtered_passages, start=1)
     }
 
     numeric = (
@@ -441,7 +449,7 @@ def generate(model, question, passages):
 
     for _ in range(2):
         parsed = parse_result(
-            ask_model(model, question, evidence, instruction),
+            ask_model(model, question, filtered_evidence, instruction),
             evidence,
             question,
         )
