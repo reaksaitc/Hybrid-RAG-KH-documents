@@ -455,6 +455,18 @@ def subject_headcount(question, passages):
     for passage in passages:
         for sentence in re.split(r"[។\n]+", passage["text"]):
             context = normalize(sentence)
+
+            # Avoid direct extraction from negative statements.
+            negation_markers = (
+                "មិន",
+                "ពុំ",
+                "អត់",
+                "គ្មាន",
+            )
+
+            if any(marker in context for marker in negation_markers):
+                continue
+
             found = list(pattern.findall(context))
 
             if active_pattern:
