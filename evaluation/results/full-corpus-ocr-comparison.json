@@ -1,0 +1,342 @@
+{
+  "before_ocr": {
+    "passages": 2010,
+    "questions": 30,
+    "page_metrics": {
+      "hit_at_1": 0.5,
+      "hit_at_3": 0.7333333333333333,
+      "hit_at_5": 0.9,
+      "mrr": 0.6434126984126984,
+      "missing": 0
+    },
+    "excerpt_metrics": {
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "hit_at_5": 0.0,
+      "mrr": 0.0,
+      "missing": 30
+    },
+    "details": [
+      {
+        "question_id": "independent-001",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-002",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-003",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-004",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-005",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-006",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-007",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-008",
+        "page_rank": 7,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-009",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-010",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-011",
+        "page_rank": 7,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-012",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-013",
+        "page_rank": 3,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-014",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-015",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-016",
+        "page_rank": 4,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-017",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-018",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-019",
+        "page_rank": 4,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-020",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-021",
+        "page_rank": 5,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-022",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-023",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-024",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-025",
+        "page_rank": 3,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-026",
+        "page_rank": 12,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-027",
+        "page_rank": 5,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-028",
+        "page_rank": 5,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-029",
+        "page_rank": 3,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-030",
+        "page_rank": 3,
+        "excerpt_rank": null
+      }
+    ]
+  },
+  "after_ocr": {
+    "passages": 3221,
+    "questions": 30,
+    "page_metrics": {
+      "hit_at_1": 0.3,
+      "hit_at_3": 0.4666666666666667,
+      "hit_at_5": 0.7,
+      "mrr": 0.4575585063085063,
+      "missing": 0
+    },
+    "excerpt_metrics": {
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "hit_at_5": 0.0,
+      "mrr": 0.0,
+      "missing": 30
+    },
+    "details": [
+      {
+        "question_id": "independent-001",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-002",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-003",
+        "page_rank": 4,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-004",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-005",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-006",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-007",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-008",
+        "page_rank": 12,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-009",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-010",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-011",
+        "page_rank": 14,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-012",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-013",
+        "page_rank": 26,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-014",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-015",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-016",
+        "page_rank": 4,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-017",
+        "page_rank": 1,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-018",
+        "page_rank": 5,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-019",
+        "page_rank": 4,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-020",
+        "page_rank": 2,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-021",
+        "page_rank": 21,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-022",
+        "page_rank": 7,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-023",
+        "page_rank": 8,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-024",
+        "page_rank": 3,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-025",
+        "page_rank": 5,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-026",
+        "page_rank": 16,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-027",
+        "page_rank": 9,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-028",
+        "page_rank": 9,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-029",
+        "page_rank": 5,
+        "excerpt_rank": null
+      },
+      {
+        "question_id": "independent-030",
+        "page_rank": 4,
+        "excerpt_rank": null
+      }
+    ]
+  }
+}
