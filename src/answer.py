@@ -395,7 +395,7 @@ def percentage_sentence(question, passages):
                 continue
 
             if not asks_for_range(question):
-                tail = normalize(question).split("ប៉ុន្មានភាគរយ")[-1]
+                tail = normalize(question).split("ប៉ុន្មានភាគរយ")[-1].removeprefix("ដែល")
 
                 if not tail or tail not in normalize(sentence):
                     continue
@@ -411,6 +411,64 @@ def percentage_sentence(question, passages):
     return matches[0] if len(matches) == 1 else None
 
 
+
+def subject_headcount(question, passages):
+    """Extract a unique headcount with matching subject and action."""
+    q = normalize(question).removeprefix("តើ")
+
+    parts = q.split("ចំនួនប៉ុន្មាននាក់")
+
+    if len(parts) != 2 or numbers(question):
+        return None
+
+    subject, action = parts
+
+    if len(subject) < 6 or len(action) < 6:
+        return None
+
+    action = action.removeprefix("ត្រូវបាន")
+
+    # Match the requested subject, quantity and action.
+    pattern = re.compile(
+        re.escape(subject)
+        + r"ចំនួន([០-៩0-9,]+នាក់)"
+        + re.escape(action)
+    )
+
+    # Also support active-voice source statements.
+    active_pattern = None
+
+    if action.startswith("បញ្ចូល"):
+        destination = action.removeprefix("បញ្ចូល")
+
+        if destination:
+            active_pattern = re.compile(
+                r"បញ្ចូល"
+                + re.escape(subject)
+                + r"ចំនួន([០-៩0-9,]+នាក់)"
+                + r"(?:ចូល)?"
+                + re.escape(destination)
+            )
+
+    matches = []
+
+    for passage in passages:
+        for sentence in re.split(r"[។\n]+", passage["text"]):
+            context = normalize(sentence)
+            found = list(pattern.findall(context))
+
+            if active_pattern:
+                found.extend(active_pattern.findall(context))
+
+            for quantity in found:
+                matches.append((quantity + "។", [passage]))
+
+    if len(matches) != 1:
+        return None
+
+    return matches[0]
+
+
 def generate(model, question, passages):
     passages = matching_money_passages(question, passages)
 
@@ -418,7 +476,8 @@ def generate(model, question, passages):
         return ABSTAIN, []
 
     direct = (
-        direct_headcount(question, passages)
+        subject_headcount(question, passages)
+        or direct_headcount(question, passages)
         or percentage_sentence(question, passages)
     )
 
