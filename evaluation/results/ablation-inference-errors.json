@@ -1,0 +1,10 @@
+[
+  {
+    "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៩?",
+    "error": "{\"error\":\"prediction aborted, token repeat limit reached\"}"
+  },
+  {
+    "question": "តើលេខគណនីធនាគារផ្ទាល់ខ្លួនរបស់គ្រួសារងាយរងគ្រោះម្នាក់ៗជាលេខអ្វី?",
+    "error": "{\"error\":\"prediction aborted, token repeat limit reached\"}"
+  }
+]
