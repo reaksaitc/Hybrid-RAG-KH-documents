@@ -1,0 +1,929 @@
+{
+  "backend": "hybrid",
+  "model": "qwen2.5:3b",
+  "passage_count": 13,
+  "top_k": 1,
+  "metrics": {
+    "numeric_questions": 12,
+    "reference_numbers_present_count": 3,
+    "answerable_questions": 30,
+    "unanswerable_questions": 10,
+    "hit_at_1_count": 22,
+    "mrr": 0.861111111111111,
+    "exact_answer_match_count": 0,
+    "cited_reference_evidence_count": 18,
+    "correct_abstention_count": 3
+  },
+  "questions": [
+    {
+      "reference_numbers_present": true,
+      "question_id": "independent-001",
+      "question": "តើក្នុង PISA-D ឆ្នាំ២០១៩ កុមារអាយុ១៥ឆ្នាំមានចំណេះដឹងអប្បបរមាលើអំណានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "៨%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពីរង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។ លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+      "passage_id": "teacher-policy-action-plan-p8-learning-outcomes",
+      "category": "numerical",
+      "evidence_rank": 1,
+      "generated_answer": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពីរង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "independent-002",
+      "question": "តើលទ្ធផល NLA ឆ្នាំ២០២១ លើគណិតវិទ្យារបស់សិស្សថ្នាក់ទី៦ មានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "២៦%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពីរង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។ លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+      "passage_id": "teacher-policy-action-plan-p8-learning-outcomes",
+      "category": "numerical",
+      "evidence_rank": 1,
+      "generated_answer": "លទ្ធផល NLA ឆ្នាំ២០២១ លើគណិតវិទ្យារបស់សិស្សថ្នាក់ទី៦ មានភាគរយ ២៦% ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": true,
+      "question_id": "independent-003",
+      "question": "តើ PISA-D ឆ្នាំ២០១៩ បង្ហាញអត្រាចំណេះដឹងអប្បបរមាលើអំណាន និងគណិតវិទ្យាប៉ុន្មានភាគរយរៀងគ្នា?",
+      "answerable": true,
+      "reference_answer": "អំណាន ៨% និងគណិតវិទ្យា ១០%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពីរង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។ លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+      "passage_id": "teacher-policy-action-plan-p8-learning-outcomes",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "PISA-D ឆ្នាំ២០១៩ បង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-004",
+      "question": "តើលទ្ធផល NLA ឆ្នាំ២០២១ របស់សិស្សថ្នាក់ទី៦ លើអំណាន និងគណិតវិទ្យាមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "អំណាន ៥៦% និងគណិតវិទ្យា ២៦%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "ទិន្នន័យពីកម្មវិធីអន្តរជាតិស្តីពីរង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (PISA-D) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើគណិតវិទ្យា។ លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (NLA) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+      "passage_id": "teacher-policy-action-plan-p8-learning-outcomes",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-005",
+      "question": "នៅឆ្នាំ២០២១ តើគ្រូបង្រៀនកម្ពុជាដែលមិនមានសញ្ញាបត្របរិញ្ញាបត្រមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "៦៤.៤៦%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "នៅឆ្នាំ២០២១ ប្រទេសកម្ពុជាមានគ្រូបង្រៀនចំនួន ៦៤.៤៦% ដែលមិនមានសញ្ញាបត្របរិញ្ញាបត្រ ហើយប្រហែលជា ១ ភាគ ៤ នៃគ្រូបង្រៀនបឋមសិក្សា និងជិតពាក់កណ្តាលនៃគ្រូបង្រៀនមធ្យមសិក្សាមិនមានគុណវុឌ្ឍិស្របតាមស្តង់ដាគ្រូបង្រៀន។ សម្រាប់គ្រឹះស្ថានអប់រំគ្រូបង្រៀន គ្រូឧទ្ទេសនៅតាមសាលាគរុកោសល្យនិងវិក្រឹតការខេត្តចំនួន២០% និងគ្រូឧទ្ទេសនៅតាមមជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគចំនួន ១៣% ពុំមានសញ្ញាបត្របរិញ្ញាបត្រ។",
+      "passage_id": "teacher-policy-action-plan-p8-qualifications",
+      "category": "numerical",
+      "evidence_rank": 1,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-006",
+      "question": "តើគ្រូឧទ្ទេសនៅសាលាគរុកោសល្យនិងវិក្រឹតការខេត្តដែលពុំមានបរិញ្ញាបត្រមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "២០%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "នៅឆ្នាំ២០២១ ប្រទេសកម្ពុជាមានគ្រូបង្រៀនចំនួន ៦៤.៤៦% ដែលមិនមានសញ្ញាបត្របរិញ្ញាបត្រ ហើយប្រហែលជា ១ ភាគ ៤ នៃគ្រូបង្រៀនបឋមសិក្សា និងជិតពាក់កណ្តាលនៃគ្រូបង្រៀនមធ្យមសិក្សាមិនមានគុណវុឌ្ឍិស្របតាមស្តង់ដាគ្រូបង្រៀន។ សម្រាប់គ្រឹះស្ថានអប់រំគ្រូបង្រៀន គ្រូឧទ្ទេសនៅតាមសាលាគរុកោសល្យនិងវិក្រឹតការខេត្តចំនួន២០% និងគ្រូឧទ្ទេសនៅតាមមជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគចំនួន ១៣% ពុំមានសញ្ញាបត្របរិញ្ញាបត្រ។",
+      "passage_id": "teacher-policy-action-plan-p8-qualifications",
+      "category": "numerical",
+      "evidence_rank": 1,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-007",
+      "question": "តើគ្រូឧទ្ទេសនៅមជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគដែលពុំមានបរិញ្ញាបត្រមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "១៣%",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "នៅឆ្នាំ២០២១ ប្រទេសកម្ពុជាមានគ្រូបង្រៀនចំនួន ៦៤.៤៦% ដែលមិនមានសញ្ញាបត្របរិញ្ញាបត្រ ហើយប្រហែលជា ១ ភាគ ៤ នៃគ្រូបង្រៀនបឋមសិក្សា និងជិតពាក់កណ្តាលនៃគ្រូបង្រៀនមធ្យមសិក្សាមិនមានគុណវុឌ្ឍិស្របតាមស្តង់ដាគ្រូបង្រៀន។ សម្រាប់គ្រឹះស្ថានអប់រំគ្រូបង្រៀន គ្រូឧទ្ទេសនៅតាមសាលាគរុកោសល្យនិងវិក្រឹតការខេត្តចំនួន២០% និងគ្រូឧទ្ទេសនៅតាមមជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគចំនួន ១៣% ពុំមានសញ្ញាបត្របរិញ្ញាបត្រ។",
+      "passage_id": "teacher-policy-action-plan-p8-qualifications",
+      "category": "numerical",
+      "evidence_rank": 1,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-008",
+      "question": "តើយុទ្ធសាស្ត្រទី១ នៃផែនការគ្រូបង្រៀនផ្តោតលើអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការគ្រប់គ្រងគ្រូបង្រៀន",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី១៖ ការគ្រប់គ្រងគ្រូបង្រៀន ផ្តោតលើការអនុវត្តការគ្រប់គ្រងគ្រូបង្រៀនដើម្បីធានាថាគោលនយោបាយ និងផែនការអប់រំត្រូវបានអនុវត្តប្រកបដោយស័ក្តិសិទ្ធិភាព និងប្រសិទ្ធភាព។",
+      "passage_id": "teacher-policy-action-plan-p9-management",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី១ នៃផែនការគ្រូបង្រៀនផ្តោតលើការអនុវត្តការគ្រប់គ្រងគ្រូបង្រៀនដើម្បីធានាថាគោលនយោបាយ និងផែនការអប់រំត្រូវបានអនុវត្តប្រកបដោយស័ក្តិសិទ្ធិភាព និងប្រសិទ្ធភាព។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-management"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p9-management"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-009",
+      "question": "តើយុទ្ធសាស្ត្របរិវត្តកម្មភាពជាអ្នកដឹកនាំផ្តោតលើអ្នកណា?",
+      "answerable": true,
+      "reference_answer": "អ្នកដឹកនាំអប់រំ",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី២៖ បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ផ្តោតលើអ្នកដឹកនាំអប់រំ។ អ្នកដឹកនាំតាមបែបបរិវត្តកម្ម ត្រូវបានគាំទ្រតាមរយៈកម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ។",
+      "passage_id": "teacher-policy-action-plan-p9-leadership",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី២៖ បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ផ្តោតលើអ្នកដឹកនាំអប់រំ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-leadership"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p9-leadership"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-010",
+      "question": "តើអ្នកដឹកនាំតាមបែបបរិវត្តកម្មត្រូវបានគាំទ្រតាមរយៈអ្វី?",
+      "answerable": true,
+      "reference_answer": "កម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី២៖ បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ផ្តោតលើអ្នកដឹកនាំអប់រំ។ អ្នកដឹកនាំតាមបែបបរិវត្តកម្ម ត្រូវបានគាំទ្រតាមរយៈកម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ។",
+      "passage_id": "teacher-policy-action-plan-p9-leadership",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "អ្នកដឹកនាំតាមបែបបរិវត្តកម្មត្រូវបានគាំទ្រតាមរយៈកម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-leadership"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p9-leadership"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-011",
+      "question": "តើយុទ្ធសាស្ត្រទី៣ នៃផែនការគ្រូបង្រៀននិយាយអំពីអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការអប់រំគ្រូបង្រៀនសតវត្សរ៍ទី២១",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី៣៖ ការអប់រំគ្រូបង្រៀន ផ្តោតលើការអប់រំគ្រូបង្រៀនសតវត្សរ៍ទី២១។ មូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀន គឺការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀនដើម្បីក្លាយជាគ្រូបង្រៀន។",
+      "passage_id": "teacher-policy-action-plan-p9-teacher-education",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៣នៃផែនការគ្រូបង្រៀននិយាស់អំពីការអប់រំគ្រូបង្រៀនសតវត្សរ៍ទី២១។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-teacher-education"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p9-teacher-education"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-012",
+      "question": "តើមូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀនរួមមានអ្វីខ្លះ?",
+      "answerable": true,
+      "reference_answer": "ការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀនដើម្បីក្លាយជាគ្រូបង្រៀន",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី៣៖ ការអប់រំគ្រូបង្រៀន ផ្តោតលើការអប់រំគ្រូបង្រៀនសតវត្សរ៍ទី២១។ មូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀន គឺការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀនដើម្បីក្លាយជាគ្រូបង្រៀន។",
+      "passage_id": "teacher-policy-action-plan-p9-teacher-education",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "មូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀនគឺការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀនដើម្បីក្លាយជាគ្រូបង្រៀន។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-teacher-education"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p9-teacher-education"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-013",
+      "question": "តើយុទ្ធសាស្ត្រទី៤ ផ្តោតលើអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី៤៖ អត្តសញ្ញាណនិងការអភិវឌ្ឍគ្រូបង្រៀន ផ្តោតលើការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន។ គ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចក្នុងការរៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព។",
+      "passage_id": "teacher-policy-action-plan-p9-identity",
+      "category": "fact",
+      "evidence_rank": 3,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-4-6"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-014",
+      "question": "តើគ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចអ្វីខ្លះទាក់ទងនឹងកម្មវិធីសិក្សា និងមេរៀន?",
+      "answerable": true,
+      "reference_answer": "រៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 9,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទី៤៖ អត្តសញ្ញាណនិងការអភិវឌ្ឍគ្រូបង្រៀន ផ្តោតលើការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន។ គ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចក្នុងការរៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព។",
+      "passage_id": "teacher-policy-action-plan-p9-identity",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "គ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចក្នុងការរៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-identity"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p9-identity"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-015",
+      "question": "តើគោលការណ៍និងការអនុវត្តអ្វីខ្លះគាំទ្រយុទ្ធសាស្ត្រទាំង៤ នៃផែនការគ្រូបង្រៀន?",
+      "answerable": true,
+      "reference_answer": "ការបរិវត្តកម្មអប់រំ ការធានាគុណភាពប្រកបដោយចីរភាព និងការអប់រំឌីជីថល",
+      "document_id": "teacher-policy-action-plan",
+      "pdf_page": 8,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រទាំង៤ ត្រូវបានគាំទ្រដោយគោលការណ៍ និងការអនុវត្តការបរិវត្តកម្មអប់រំ ការធានាគុណភាពប្រកបដោយចីរភាព និងការអប់រំឌីជីថល។",
+      "passage_id": "teacher-policy-action-plan-p8-principles",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "គោលការណ៍និងការអនុវត្តអ្វីខ្លះគាំទ្រយុទ្ធសាស្ត្រទាំង៤ គឺការបរិវត្តកម្មអប់រំ ការធានាគុណភាពប្រកបដោយចីរភាព និងការអប់រំឌីជីថល។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-principles"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-principles"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-016",
+      "question": "តើយុទ្ធសាស្ត្រទី១ នៃផែនការអប់រំបរិយាបន្នផ្តោតលើអ្វី?",
+      "answerable": true,
+      "reference_answer": "កសាងក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំបរិយាបន្ន",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ១៖ កសាងក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំបរិយាបន្ន។ យុទ្ធសាស្ត្រ ២៖ អភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់អត្តសញ្ញាណកុមារមានពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ។ យុទ្ធសាស្ត្រ ៣៖ ធានាឱ្យមានការទទួលបានការអប់រំប្រកបដោយគុណភាព និងបរិយាបន្នដល់ជនមានពិការភាព រួមទាំងកុមារនិងវ័យជំទង់មានពិការភាព។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-1-3",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី១ នៃផែនការអប់រំបរិយាបន្នគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-017",
+      "question": "តើប្រព័ន្ធប្រមូលទិន្នន័យក្នុងយុទ្ធសាស្ត្រទី២ មានគោលបំណងអ្វី?",
+      "answerable": true,
+      "reference_answer": "កំណត់អត្តសញ្ញាណកុមារមានពិការភាព",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ១៖ កសាងក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំបរិយាបន្ន។ យុទ្ធសាស្ត្រ ២៖ អភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់អត្តសញ្ញាណកុមារមានពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ។ យុទ្ធសាស្ត្រ ៣៖ ធានាឱ្យមានការទទួលបានការអប់រំប្រកបដោយគុណភាព និងបរិយាបន្នដល់ជនមានពិការភាព រួមទាំងកុមារនិងវ័យជំទង់មានពិការភាព។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-1-3",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី២ មានគោលបំណងដែលអភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់អត្តសញ្ញាណកុមារមានពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-018",
+      "question": "តើយុទ្ធសាស្ត្រទី២ ត្រូវអភិវឌ្ឍប្រព័ន្ធអ្វី និងសហការជាមួយអ្នកណា?",
+      "answerable": true,
+      "reference_answer": "ប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មាន ដោយសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ១៖ កសាងក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំបរិយាបន្ន។ យុទ្ធសាស្ត្រ ២៖ អភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់អត្តសញ្ញាណកុមារមានពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ។ យុទ្ធសាស្ត្រ ៣៖ ធានាឱ្យមានការទទួលបានការអប់រំប្រកបដោយគុណភាព និងបរិយាបន្នដល់ជនមានពិការភាព រួមទាំងកុមារនិងវ័យជំទង់មានពិការភាព។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-1-3",
+      "category": "multiple",
+      "evidence_rank": 2,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-019",
+      "question": "តើយុទ្ធសាស្ត្រទី៤ នៃផែនការអប់រំបរិយាបន្នផ្តោតលើកុមារក្រុមណាខ្លះ?",
+      "answerable": true,
+      "reference_answer": "កុមារមានពិការភាព និងកុមារមានតម្រូវការពិសេស",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៤៖ ធានាគុណភាពការអប់រំបរិយាបន្ន ដល់កុមារមានពិការភាព និងកុមារមានតម្រូវការពិសេស។ យុទ្ធសាស្ត្រ ៥៖ អភិវឌ្ឍគំរូប្លង់ស្តង់ដាជាសកល សម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។ យុទ្ធសាស្ត្រ ៦៖ ជំរុញឱ្យមានធនធានហិរញ្ញវត្ថុ និងពិពិធភាពសម្រាប់គាំទ្រគ្រួសារងាយរងគ្រោះដែលមានកូនមានពិការភាព និងកុមារមានតម្រូវការអប់រំពិសេស។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-4-6",
+      "category": "multiple",
+      "evidence_rank": 2,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-020",
+      "question": "តើគំរូប្លង់ស្តង់ដាជាសកលក្នុងយុទ្ធសាស្ត្រទី៥ ប្រើសម្រាប់អ្វីខ្លះ?",
+      "answerable": true,
+      "reference_answer": "ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៤៖ ធានាគុណភាពការអប់រំបរិយាបន្ន ដល់កុមារមានពិការភាព និងកុមារមានតម្រូវការពិសេស។ យុទ្ធសាស្ត្រ ៥៖ អភិវឌ្ឍគំរូប្លង់ស្តង់ដាជាសកល សម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។ យុទ្ធសាស្ត្រ ៦៖ ជំរុញឱ្យមានធនធានហិរញ្ញវត្ថុ និងពិពិធភាពសម្រាប់គាំទ្រគ្រួសារងាយរងគ្រោះដែលមានកូនមានពិការភាព និងកុមារមានតម្រូវការអប់រំពិសេស។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-4-6",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "គំរូប្លង់ស្តង់ដាជាសកលប្រើសម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-021",
+      "question": "តើយុទ្ធសាស្ត្រទី៦ ជំរុញធនធានប្រភេទអ្វី?",
+      "answerable": true,
+      "reference_answer": "ធនធានហិរញ្ញវត្ថុ និងពិពិធភាព",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៤៖ ធានាគុណភាពការអប់រំបរិយាបន្ន ដល់កុមារមានពិការភាព និងកុមារមានតម្រូវការពិសេស។ យុទ្ធសាស្ត្រ ៥៖ អភិវឌ្ឍគំរូប្លង់ស្តង់ដាជាសកល សម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។ យុទ្ធសាស្ត្រ ៦៖ ជំរុញឱ្យមានធនធានហិរញ្ញវត្ថុ និងពិពិធភាពសម្រាប់គាំទ្រគ្រួសារងាយរងគ្រោះដែលមានកូនមានពិការភាព និងកុមារមានតម្រូវការអប់រំពិសេស។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-4-6",
+      "category": "fact",
+      "evidence_rank": 2,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៦ជំរុញធនធាន ៤៥០។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-4-6"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-4-6"
+      ],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-022",
+      "question": "តើយុទ្ធសាស្ត្រទី៨ លើកកម្ពស់ការយល់ដឹងពីអ្វី?",
+      "answerable": true,
+      "reference_answer": "គោលនយោបាយស្តីពីការអប់រំបរិយាបន្ន",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៧៖ អភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន។ យុទ្ធសាស្ត្រ ៨៖ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ន។ យុទ្ធសាស្ត្រ ៩៖ ពង្រឹងចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួមគ្រប់អ្នកពាក់ព័ន្ធទាំងអស់។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-7-9",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៨ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ន។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-023",
+      "question": "តើយុទ្ធសាស្ត្រទី៧ អភិវឌ្ឍសមត្ថភាពអ្នកណាខ្លះ?",
+      "answerable": true,
+      "reference_answer": "គ្រូ និងគណៈគ្រប់គ្រងសាលារៀន",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៧៖ អភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន។ យុទ្ធសាស្ត្រ ៨៖ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ន។ យុទ្ធសាស្ត្រ ៩៖ ពង្រឹងចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួមគ្រប់អ្នកពាក់ព័ន្ធទាំងអស់។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-7-9",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៧ អភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-024",
+      "question": "តើយុទ្ធសាស្ត្រទី៩ ពង្រឹងអ្វីខ្លះរបស់អ្នកពាក់ព័ន្ធ?",
+      "answerable": true,
+      "reference_answer": "ចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួម",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 21,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៧៖ អភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន។ យុទ្ធសាស្ត្រ ៨៖ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ន។ យុទ្ធសាស្ត្រ ៩៖ ពង្រឹងចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួមគ្រប់អ្នកពាក់ព័ន្ធទាំងអស់។",
+      "passage_id": "inclusive-education-action-plan-p21-strategies-7-9",
+      "category": "multiple",
+      "evidence_rank": 1,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៩ ពង្រឹងអ្វីខ្លះរបស់អ្នកពាក់ព័ន្ធគឺ ពង្រឹងចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួមគ្រប់អ្នកពាក់ព័ន្ធទាំងអស់។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-025",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៤?",
+      "answerable": true,
+      "reference_answer": "១.៤១០",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 29,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៤៖ ១.៤១០។ យុទ្ធសាស្ត្រ ៥៖ ២.៤៩៤។ យុទ្ធសាស្ត្រ ៦៖ ៤៥០។",
+      "passage_id": "inclusive-education-action-plan-p29-budget-4-6",
+      "category": "numerical",
+      "evidence_rank": 2,
+      "generated_answer": "យុទ្ធសាស្ត្រ ៤៖ ធានាគុណភាពការអប់រំបរិយាបន្ន ដល់កុមារមានពិការភាព និងកុមារមានតម្រូវការពិសេស។ យុទ្ធសាស្ត្រ ៥៖ អភិវឌ្ឍគំរូប្លង់ស្តង់ដាជាសកល សម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-026",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៥?",
+      "answerable": true,
+      "reference_answer": "២.៤៩៤",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 29,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៤៖ ១.៤១០។ យុទ្ធសាស្ត្រ ៥៖ ២.៤៩៤។ យុទ្ធសាស្ត្រ ៦៖ ៤៥០។",
+      "passage_id": "inclusive-education-action-plan-p29-budget-4-6",
+      "category": "numerical",
+      "evidence_rank": 2,
+      "generated_answer": "យុទ្ធសាស្ត្រ ៥៖ អភិវឌ្ឍគំរូប្លង់ស្តង់ដាជាសកល សម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-027",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៦?",
+      "answerable": true,
+      "reference_answer": "៤៥០",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 29,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៤៖ ១.៤១០។ យុទ្ធសាស្ត្រ ៥៖ ២.៤៩៤។ យុទ្ធសាស្ត្រ ៦៖ ៤៥០។",
+      "passage_id": "inclusive-education-action-plan-p29-budget-4-6",
+      "category": "numerical",
+      "evidence_rank": 2,
+      "generated_answer": "យុទ្ធសាស្ត្រ ៦៖ ជំរុញឱ្យមានធនធានហិរញ្ញវត្ថុ និងពិពិធភាពសម្រាប់គាំទ្រគ្រួសារងាយរងគ្រោះដែលមានកូនមានពិការភាព និងកុមារមានតម្រូវការអប់រំពិសេស។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-028",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៧?",
+      "answerable": true,
+      "reference_answer": "៥.៧៥៨",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 29,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៧៖ ៥.៧៥៨។ យុទ្ធសាស្ត្រ ៨៖ ១,៦០០។ យុទ្ធសាស្ត្រ ៩៖ ៨៦០។ សរុប ៤០.១០៣។",
+      "passage_id": "inclusive-education-action-plan-p29-budget-7-9",
+      "category": "numerical",
+      "evidence_rank": 1,
+      "generated_answer": "តារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខ ៨៦០ សម្រាប់យុទ្ធសាស្ត្រទី៨。",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-7-9"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-7-9"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": false,
+      "question_id": "independent-029",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៩?",
+      "answerable": true,
+      "reference_answer": "៨៦០",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 29,
+      "supporting_excerpt": "យុទ្ធសាស្ត្រ ៧៖ ៥.៧៥៨។ យុទ្ធសាស្ត្រ ៨៖ ១,៦០០។ យុទ្ធសាស្ត្រ ៩៖ ៨៦០។ សរុប ៤០.១០៣។",
+      "passage_id": "inclusive-education-action-plan-p29-budget-7-9",
+      "category": "numerical",
+      "evidence_rank": 2,
+      "generated_answer": "យុទ្ធសាស្ត្រ ៩៖ ពង្រឹងចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួមគ្រប់អ្នកពាក់ព័ន្ធទាំងអស់។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-7-9"
+      ],
+      "cited_reference_evidence": false,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-030",
+      "question": "តើរបាយការណ៍វាយតម្លៃផែនការអប់រំបរិយាបន្នចុងក្រោយជារបាយការណ៍អ្វី?",
+      "answerable": true,
+      "reference_answer": "របាយការណ៍វាយតម្លៃបញ្ចប់",
+      "document_id": "inclusive-education-action-plan",
+      "pdf_page": 29,
+      "supporting_excerpt": "ការពិនិត្យតាមដាន និងវាយតម្លៃផែនការសកម្មភាពនេះ ត្រូវបានរៀបចំទៅតាមពេលវេលា សម្រាប់របាយការណ៍ត្រួតពិនិត្យការងារប្រចាំឆមាស ប្រចាំឆ្នាំ និងរបាយការណ៍វាយតម្លៃបញ្ចប់។",
+      "passage_id": "inclusive-education-action-plan-p29-monitoring",
+      "category": "fact",
+      "evidence_rank": 1,
+      "generated_answer": "របាយការណ៍វាយតម្លៃផែនការអប់រំបរិយាបន្នចុងក្រោយជារបាយការណ៍ត្រួតពិនិត្យការងារប្រចាំឆ្នាំ。",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p29-monitoring"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p29-monitoring"
+      ],
+      "cited_reference_evidence": true,
+      "exact_answer_match": false,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-031",
+      "question": "តើលេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់អ្នកចូលរួម PISA-D ឆ្នាំ២០១៩ ម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "teacher-policy-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-032",
+      "question": "តើលេខអត្តសញ្ញាណប័ណ្ណរបស់គ្រូឧទ្ទេសដែលពុំមានបរិញ្ញាបត្រម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "teacher-policy-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "គ្រូឧទ្ទេសដែលពុំមានបរិញ្ញាបត្រម្នាក់ៗជាលេខ ១៣% ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-033",
+      "question": "តើពិន្ទុគណិតវិទ្យាផ្ទាល់ខ្លួនរបស់សិស្សឈ្មោះ សុខ ដារ៉ា ក្នុង NLA ឆ្នាំ២០២១ ប៉ុន្មាន?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "teacher-policy-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "សិស្សឈ្មោះ សុខ ដារ៉ា ក្នុង NLA ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់គាត់ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-learning-outcomes"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-034",
+      "question": "តើលេខវិក្កយបត្រទិញសៀវភៅសម្រាប់វគ្គអភិវឌ្ឍវិជ្ជាជីវៈគ្រូបង្រៀនជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "teacher-policy-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "គ្រូបង្រៀនជាភាគ្រៀម ១ ភាគ ៤ នៃគ្រូបង្រៀនបឋមសិក្សា ក្នុងឆ្នាំ ២០២១ ជាចំនួន ៦៤.៤៦% ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_passage_ids": [
+        "teacher-policy-action-plan-p8-qualifications"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-035",
+      "question": "តើលេខបន្ទប់សណ្ឋាគាររបស់អ្នកដឹកនាំអប់រំដែលចូលរួមវគ្គបណ្តុះបណ្តាលជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "teacher-policy-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "teacher-policy-action-plan-p9-leadership"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-036",
+      "question": "តើលេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់កុមារមានពិការភាពម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "inclusive-education-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "កុមារមានពិការភាពម្នាក់ៗជាចំនួន២។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-037",
+      "question": "តើលេខគណនីធនាគារផ្ទាល់ខ្លួនរបស់គ្រួសារងាយរងគ្រោះម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "inclusive-education-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_passage_ids": [],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": true
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-038",
+      "question": "តើឈ្មោះអ្នកម៉ៅការសាងសង់អគារសិក្សានៅភូមិរបស់ខ្ញុំជាអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "inclusive-education-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "អ្នកម៉ៅការសាងសង់អគារសិក្សានៅភូមិរបស់ខ្ញុំមានឈ្មោះអភិវឌ្ឍគំរូប្លង់ស្តង់ដាជាសកល។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-4-6"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-039",
+      "question": "តើលេខវិក្កយបត្រសម្រាប់ការចំណាយលើយុទ្ធសាស្ត្រទី៧ ជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "inclusive-education-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "លេខវិក្កយបត្រសម្រាប់ការចំណាយលើយុទ្ធសាស្ត្រទី៧ គឺ ៥.៧៥៨។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-7-9"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p29-budget-7-9"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    },
+    {
+      "reference_numbers_present": null,
+      "question_id": "independent-040",
+      "question": "តើពិន្ទុប្រឡងផ្ទាល់ខ្លួនរបស់កុមារឈ្មោះ ចាន់ សុភា ដែលទទួលការអប់រំបរិយាបន្នមានប៉ុន្មាន?",
+      "answerable": false,
+      "reference_answer": null,
+      "document_id": null,
+      "pdf_page": null,
+      "supporting_excerpt": null,
+      "passage_id": null,
+      "category": "unanswerable",
+      "target_document_id": "inclusive-education-action-plan",
+      "evidence_rank": null,
+      "generated_answer": "យុទ្ធសាស្ត្រ ២៖ អភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់អត្តសញ្ញាណកុមារមានពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ។",
+      "retrieved_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_passage_ids": [
+        "inclusive-education-action-plan-p21-strategies-1-3"
+      ],
+      "cited_reference_evidence": null,
+      "exact_answer_match": null,
+      "abstained": false
+    }
+  ]
+}
