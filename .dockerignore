@@ -13,3 +13,6 @@ venv/
 *.tmp
 .DS_Store
 Thumbs.db
+data/pdfs/
+data/processed/
+evaluation/

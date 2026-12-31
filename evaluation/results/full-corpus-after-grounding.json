@@ -1,0 +1,1131 @@
+{
+  "metrics": {
+    "total_questions": 40,
+    "answerable_questions": 30,
+    "unsupported_questions": 10,
+    "candidate_page_hit_at_10": 0.8666666666666667,
+    "selected_evidence_page_hit": 0.6,
+    "citation_page_hit": 0.36666666666666664,
+    "false_abstention_rate": 0.3333333333333333,
+    "correct_abstention_rate": 0.6,
+    "numeric_reference_match": 0.15384615384615385,
+    "inference_errors": 3
+  },
+  "questions": [
+    {
+      "question_id": "independent-001",
+      "question": "តើក្នុង PISA-D ឆ្នាំ២០១៩ កុមារអាយុ១៥ឆ្នាំមានចំណេះដឹងអប្បបរមាលើអំណានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "៨%",
+      "error": null,
+      "generated_answer": "៨% នៃកុមារអាយុ១៥ឆ្នាំ មានចំណេះដឹងអប្បបរមាលើអំណាន",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": true,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0008-c002",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 8,
+          "chunk_index": 2,
+          "extraction_method": "ocr",
+          "ocr_confidence": 80,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "គោលដៅស្នលនៃកំណែទម្រង់អប់រំ គឺធានាថាកុមារ «សិក្សា» នៅក្នងសាលារៀន និងទទួលបានបំណិន និងសមត្ថភាពបាំបាប់សម្រាប់ការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសជាតិ ។ ទោះជាយ៉ាងណាក៏ដោយ ទិន្នន័យថ្មីៗបង្ហាញថា កុមារជាច្រើននៅក្នុងប្រទេសកម្ពុជា មិនទាន់ទទួលបានការសិក្សាពេញលេញ។ ទិន្នន័យពី កម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (0|5»- ) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើ គណិតវិទ្យា។ លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (ស) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើ គណិតវិទ្យា។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-002",
+      "question": "តើលទ្ធផល NLA ឆ្នាំ២០២១ លើគណិតវិទ្យារបស់សិស្សថ្នាក់ទី៦ មានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "២៦%",
+      "error": null,
+      "generated_answer": "លទ្ធផល NLA ឆ្នាំ២០២១ លើគណិតវិទ្យារបស់សិស្សថ្នាក់ទី៦ មាន ៥៦% ភាគរយ。",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": false,
+      "sources": [
+        {
+          "passage_id": "education-strategic-plan-p0021-c007",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 21,
+          "chunk_index": 7,
+          "extraction_method": "ocr",
+          "ocr_confidence": 86,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "សិស្សថ្នាក់ទី ៦ មានលទ្ធផលសិក្សាទាបជាងកម្រិតមូលដ្ឋាន ផ្អែកតាមការវាយតម្លៃការសិក្សាថ្នាក់ជាតិ សម្រាប់មុខវិជ្ជាទាំងអស់នៅចន្លោះឆ្នាំ២០១៦-២០២១ ជាពិសេសលទ្ធផលគណិតវិទ្យាដែលលទ្ធផលសិក្សា របស់សិស្ស ៧៤,៣ ភាគរយ ស្ថិតនៅក្រោមកម្រិតមូលដ្ឋាន ក្នុងឆ្នាំ២០២១ (៥៣,២ ភាគរយ ក្នុងឆ្នាំ២០១៦)។ លទ្ធផលនេះ បានរងផលប៉ះពាល់ពីការពន្យាពេលនៃការបិទសាលារៀន ដែលបណ្តាលមកពីការរីករាលដាល"
+        },
+        {
+          "passage_id": "teacher-policy-action-plan-p0008-c002",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 8,
+          "chunk_index": 2,
+          "extraction_method": "ocr",
+          "ocr_confidence": 80,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "គោលដៅស្នលនៃកំណែទម្រង់អប់រំ គឺធានាថាកុមារ «សិក្សា» នៅក្នងសាលារៀន និងទទួលបានបំណិន និងសមត្ថភាពបាំបាប់សម្រាប់ការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសជាតិ ។ ទោះជាយ៉ាងណាក៏ដោយ ទិន្នន័យថ្មីៗបង្ហាញថា កុមារជាច្រើននៅក្នុងប្រទេសកម្ពុជា មិនទាន់ទទួលបានការសិក្សាពេញលេញ។ ទិន្នន័យពី កម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (0|5»- ) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើ គណិតវិទ្យា។ លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (ស) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើ គណិតវិទ្យា។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-003",
+      "question": "តើ PISA-D ឆ្នាំ២០១៩ បង្ហាញអត្រាចំណេះដឹងអប្បបរមាលើអំណាន និងគណិតវិទ្យាប៉ុន្មានភាគរយរៀងគ្នា?",
+      "answerable": true,
+      "reference_answer": "អំណាន ៨% និងគណិតវិទ្យា ១០%",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": []
+    },
+    {
+      "question_id": "independent-004",
+      "question": "តើលទ្ធផល NLA ឆ្នាំ២០២១ របស់សិស្សថ្នាក់ទី៦ លើអំណាន និងគណិតវិទ្យាមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "អំណាន ៥៦% និងគណិតវិទ្យា ២៦%",
+      "error": null,
+      "generated_answer": "លទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ មានតែ ៥៦% លើអំណាន និង ២៦% លើគណិតវិទ្យា។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": true,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0008-c002",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 8,
+          "chunk_index": 2,
+          "extraction_method": "ocr",
+          "ocr_confidence": 80,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "គោលដៅស្នលនៃកំណែទម្រង់អប់រំ គឺធានាថាកុមារ «សិក្សា» នៅក្នងសាលារៀន និងទទួលបានបំណិន និងសមត្ថភាពបាំបាប់សម្រាប់ការអភិវឌ្ឍធនធានមនុស្សដ៏រឹងមាំសម្រាប់ប្រទេសជាតិ ។ ទោះជាយ៉ាងណាក៏ដោយ ទិន្នន័យថ្មីៗបង្ហាញថា កុមារជាច្រើននៅក្នុងប្រទេសកម្ពុជា មិនទាន់ទទួលបានការសិក្សាពេញលេញ។ ទិន្នន័យពី កម្មវិធីអន្តរជាតិស្តីពី រង្វាយតម្លៃលទ្ធផលសិក្សារបស់សិស្សសម្រាប់ប្រទេសកំពុងអភិវឌ្ឍ (0|5»- ) ឆ្នាំ២០១៩ បានបង្ហាញថា មានតែ ៨% នៃកុមារអាយុ១៥ឆ្នាំ ដែលមានចំណេះដឹងអប្បបរមាលើអំណាន និង ១០% លើ គណិតវិទ្យា។ លើសពីនេះទៀត លទ្ធផលពីការវាយតម្លៃការសិក្សារបស់សិស្សថ្នាក់ជាតិ (ស) សិស្សថ្នាក់ទី៦ ឆ្នាំ២០២១ បានបង្ហាញថាសមិទ្ធផលសិក្សារបស់សិស្សថ្នាក់ទី៦ គឺមានតែ ៥៦% លើអំណាន និង ២៦% លើ គណិតវិទ្យា។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-005",
+      "question": "នៅឆ្នាំ២០២១ តើគ្រូបង្រៀនកម្ពុជាដែលមិនមានសញ្ញាបត្របរិញ្ញាបត្រមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "៦៤.៤៦%",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": []
+    },
+    {
+      "question_id": "independent-006",
+      "question": "តើគ្រូឧទ្ទេសនៅសាលាគរុកោសល្យនិងវិក្រឹតការខេត្តដែលពុំមានបរិញ្ញាបត្រមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "២០%",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": []
+    },
+    {
+      "question_id": "independent-007",
+      "question": "តើគ្រូឧទ្ទេសនៅមជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគដែលពុំមានបរិញ្ញាបត្រមានប៉ុន្មានភាគរយ?",
+      "answerable": true,
+      "reference_answer": "១៣%",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": []
+    },
+    {
+      "question_id": "independent-008",
+      "question": "តើយុទ្ធសាស្ត្រទី១ នៃផែនការគ្រូបង្រៀនផ្តោតលើអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការគ្រប់គ្រងគ្រូបង្រៀន",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-009",
+      "question": "តើយុទ្ធសាស្ត្របរិវត្តកម្មភាពជាអ្នកដឹកនាំផ្តោតលើអ្នកណា?",
+      "answerable": true,
+      "reference_answer": "អ្នកដឹកនាំអប់រំ",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី២ បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ផ្តោតលើអ្នកដឹកនាំអប់រំ",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0009-c002",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 9,
+          "chunk_index": 2,
+          "extraction_method": "ocr",
+          "ocr_confidence": 74,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រទី២ ៖ បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ផ្តោតលើអ្នកដឹកនាំអប់រំ ដែលតាមរយៈការអនុវត្តប្រកបដោយ នវានុវត្តន៍ និងបរិយាបន្ទ្នពង្រឹងស្វ័យភាព ពង្រីកនិងលើកកម្ពស់បំណាប់អារម្មណ៍របស់បុគ្គលិកអប់រំ បង្កើតការ យល់ដឹងនិងការទទួលយកនូវគោលបំណងនិងបេសកកម្មអប់រំ /និងចេះលើកទឹកចិត្តបុគ្គលិក / ឱ្យគិតពីផល ប្រយោជន៍រួមជាធំ។ អ្នកដឹកនាំតាមបែបបរិវត្តកម្ម ត្រូវបានគាំទ្រតាមរយៈកម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-010",
+      "question": "តើអ្នកដឹកនាំតាមបែបបរិវត្តកម្មត្រូវបានគាំទ្រតាមរយៈអ្វី?",
+      "answerable": true,
+      "reference_answer": "កម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ",
+      "error": null,
+      "generated_answer": "អ្នកដឹកនាំតាមបែបបរិវត្តកម្មត្រូវបានគាំទ្រតាមរយៈកម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0009-c002",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 9,
+          "chunk_index": 2,
+          "extraction_method": "ocr",
+          "ocr_confidence": 74,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រទី២ ៖ បរិវត្តកម្មភាពជាអ្នកដឹកនាំ ផ្តោតលើអ្នកដឹកនាំអប់រំ ដែលតាមរយៈការអនុវត្តប្រកបដោយ នវានុវត្តន៍ និងបរិយាបន្ទ្នពង្រឹងស្វ័យភាព ពង្រីកនិងលើកកម្ពស់បំណាប់អារម្មណ៍របស់បុគ្គលិកអប់រំ បង្កើតការ យល់ដឹងនិងការទទួលយកនូវគោលបំណងនិងបេសកកម្មអប់រំ /និងចេះលើកទឹកចិត្តបុគ្គលិក / ឱ្យគិតពីផល ប្រយោជន៍រួមជាធំ។ អ្នកដឹកនាំតាមបែបបរិវត្តកម្ម ត្រូវបានគាំទ្រតាមរយៈកម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជាប្រចាំ។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-011",
+      "question": "តើយុទ្ធសាស្ត្រទី៣ នៃផែនការគ្រូបង្រៀននិយាយអំពីអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការអប់រំគ្រូបង្រៀនសតវត្សរ៍ទី២១",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៣ និយាយអំពីការអប់រំគ្រូបេង្រៀន។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0031-c003",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 31,
+          "chunk_index": 3,
+          "extraction_method": "ocr",
+          "ocr_confidence": 72,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រទី៣៖ ការអប់រំគ្រូបេង្រៀន"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-012",
+      "question": "តើមូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀនរួមមានអ្វីខ្លះ?",
+      "answerable": true,
+      "reference_answer": "ការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀនដើម្បីក្លាយជាគ្រូបង្រៀន",
+      "error": null,
+      "generated_answer": "មូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀនគឺការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀន ដើម្បីក្លាយជាគ្រូបង្រៀន។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0009-c003",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 9,
+          "chunk_index": 3,
+          "extraction_method": "ocr",
+          "ocr_confidence": 74,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រទី៣៖ ការអប់រំគ្រូបង្រៀន ផ្តោតលើការអប់រំគ្រូបង្រៀនសតវត្សរ៍ទី២១ ដែលអភិវឌ្ឍសមត្ថភាពតាមរយៈ កម្មវិធីអប់រំនិងសម្ភារៈសិក្សាប្រកបដោយបរិយាបន្ទនិងមានលក្ខណៈធ្លុះបញ្ចាំង = លើកកម្ពស់សមភាពនិងការ គោរពបំពោះភាពចម្រុះ ហើយត្រូវមានជម្រើសសិក្សាដែលឆ្លើយតបនឹងបរិបទ គរុកោសល្យ និងកម្មវិធីអប់រំបែប ចម្រុះ ។ មូលដ្ឋានគ្រឹះនៃការអប់រំគ្រូបង្រៀន គឺការរៀនពីការបង្រៀន ការរៀនពីការបង្រៀនតាមមុខវិជ្ជា និងរៀន ដើម្បីក្លាយជាគ្រូបង្រៀន។ ការអប់រំគ្រូបង្រៀនអាចពង្រឹងដោយបន្សីជាមួយនឹងភស្តុតាងនៃ១ត្តមានុវត្តន៍ទាំងក្នុង តំបន់ និងអន្តរជាតិ ។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-013",
+      "question": "តើយុទ្ធសាស្ត្រទី៤ ផ្តោតលើអ្វី?",
+      "answerable": true,
+      "reference_answer": "ការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៤ ផ្តោតលើការបណ្តុះបណ្តាល និង ពង្រឹង និង សម្ភារគរុកោសល្យ និង អភិវឌ្ឍ គ្រឿងបរិក្ខារនិង ឧបករណ៍។",
+      "abstained": false,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "education-strategic-plan-p0126-c013",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 126,
+          "chunk_index": 13,
+          "extraction_method": "ocr",
+          "ocr_confidence": 72,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រទី៤៖ ការបណ្តុះបណ្តាល"
+        },
+        {
+          "passage_id": "education-strategic-plan-p0072-c004",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 72,
+          "chunk_index": 4,
+          "extraction_method": "ocr",
+          "ocr_confidence": 76,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រទី៤៖ ពង្រឹង និង |សម្ភារគរុកោសល្យ"
+        },
+        {
+          "passage_id": "education-strategic-plan-p0132-c003",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 132,
+          "chunk_index": 3,
+          "extraction_method": "ocr",
+          "ocr_confidence": 77,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រទី៤៖ អភិវឌ្ឍ គ្រឿងបរិក្ខារនិងឧបករណ៍"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-014",
+      "question": "តើគ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចអ្វីខ្លះទាក់ទងនឹងកម្មវិធីសិក្សា និងមេរៀន?",
+      "answerable": true,
+      "reference_answer": "រៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព",
+      "error": null,
+      "generated_answer": "គ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចក្នុងការរៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0009-c004",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 9,
+          "chunk_index": 4,
+          "extraction_method": "ocr",
+          "ocr_confidence": 74,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រទី៤៖ អត្តសញ្ញាណនិងការអភិវឌ្ឍគ្រូបង្រៀន ផ្តោតលើការលើកកម្ពស់អត្តសញ្ញាណ គុណតម្លៃ និងវិជ្ជាជីវៈគ្រូបង្រៀន ។ គ្រូបង្រៀនត្រូវតែទទួលស្គាល់អត្តសញ្ញាណ និងវិជ្ជាជីវៈរបស់ខ្លន ហើយអភិវឌ្ឍនៅក្នង ការប្រតិបត្តិផ្ទាល់ ដែលនឹងធ្វើឱ្យជីវភាព គុណតម្លៃវិជ្ជាជីវៈ ឋានៈវិជ្ជាជីវៈ និងឋានៈសង្គមមានភាពប្រសើរឡើង ។ កម្មវិធីវិក្រឹតការគ្រូបង្រៀនត្រូវបញ្ចូលនៅក្នុងការអនុវត្តវិជ្ជាជីវៈគ្រូបង្រៀន ។ គ្រូបង្រៀនត្រូវមានសិទ្ធិអំណាចក្នុង ការរៀបចំ បកស្រាយ និងគ្រប់គ្រងកម្មវិធីសិក្សា និងជ្រើសរើសខ្លឹមសារមេរៀននិងវិធីសាស្ត្របង្រៀនអាទិភាព។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-015",
+      "question": "តើគោលការណ៍និងការអនុវត្តអ្វីខ្លះគាំទ្រយុទ្ធសាស្ត្រទាំង៤ នៃផែនការគ្រូបង្រៀន?",
+      "answerable": true,
+      "reference_answer": "ការបរិវត្តកម្មអប់រំ ការធានាគុណភាពប្រកបដោយចីរភាព និងការអប់រំឌីជីថល",
+      "error": null,
+      "generated_answer": "គោលការណ៍និងការអនុវត្តអ្វីខ្លះគាំទ្រយុទ្ធសាស្ត្រទាំង៤ គឺជាសំនួរដោយគោលការណ៍ និងការអនុវត្តការបរិវត្តកម្មអប់រំ ការធានាគុណភាព ប្រកបដោយចបីរភាព និងការអប់រំឌីជីថល។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0008-c007",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 8,
+          "chunk_index": 7,
+          "extraction_method": "ocr",
+          "ocr_confidence": 80,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រទាំង៤ ត្រូវបានគាំទ្រដោយគោលការណ៍ និងការអនុវត្តការបរិវត្តកម្មអប់រំ ការធានាគុណភាព ប្រកបដោយចបីរភាព និងការអប់រំឌីជីថល។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-016",
+      "question": "តើយុទ្ធសាស្ត្រទី១ នៃផែនការអប់រំបរិយាបន្នផ្តោតលើអ្វី?",
+      "answerable": true,
+      "reference_answer": "កសាងក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំបរិយាបន្ន",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី១ គឺជាអ្វីដែលមានការអភិវឌ្ឍក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើកកម្ពស់ការអប់រំបរិយាបន្ន។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0028-c006",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 28,
+          "chunk_index": 6,
+          "extraction_method": "ocr",
+          "ocr_confidence": 77,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រ ១ ៖ ការអភិវឌ្ឍក្របខណ្ឌគតិយុត្ត និងបរិយាកាសអំណោយផលដើម្បីលើក កម្ពស់ការអប់រំបរិយាបន្ន។"
+        },
+        {
+          "passage_id": "inclusive-education-action-plan-p0022-c006",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 22,
+          "chunk_index": 6,
+          "extraction_method": "ocr",
+          "ocr_confidence": 76,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រ១៖ ការអភិវឌ្ឍក្របខណ្ឌគតិ យុត្ត និងបរិយាកាសអំណោយផលដើម្បី លើកកម្ពស់ការអប់រំបរិយាបន្ន។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-017",
+      "question": "តើប្រព័ន្ធប្រមូលទិន្នន័យក្នុងយុទ្ធសាស្ត្រទី២ មានគោលបំណងអ្វី?",
+      "answerable": true,
+      "reference_answer": "កំណត់អត្តសញ្ញាណកុមារមានពិការភាព",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី២ មានគោលបំណងដើម្បីការអភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីការកំណត់អត្តសញ្ញាណកុមារ ដែលត្រូវតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ ១,២៧០ ពាក់ព័ន្ធ។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0021-c005",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 21,
+          "chunk_index": 5,
+          "extraction_method": "ocr",
+          "ocr_confidence": 78,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "+ យុទ្ធសាស្ត្រ ២ ៖ អភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់អត្តសញ្ញាណកុមារមាន ពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ"
+        },
+        {
+          "passage_id": "inclusive-education-action-plan-p0022-c007",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 22,
+          "chunk_index": 7,
+          "extraction_method": "ocr",
+          "ocr_confidence": 76,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រ២៖ អភិវឌ្ឍប្រព័ន្ធប្រមូល ទិន្នន័យ និងព័ត៌មានដើម្បីកំណត់ អត្តសញ្ញាណកុមារមានពិការភាពតាមរយៈ កិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគី ពាក់ព័ន្ធ។"
+        },
+        {
+          "passage_id": "inclusive-education-action-plan-p0028-c007",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 28,
+          "chunk_index": 7,
+          "extraction_method": "ocr",
+          "ocr_confidence": 77,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "យុទ្ធសាស្ត្រ ២ ៖ អភិវឌ្ឍប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មានដើម្បីការកំណត់អត្តសញ្ញាណ កុមារមានពិការភាពតាមរយៈកិច្ចសហការជាមួយស្ថាប័នជាតិ និងភាគី | ១,២៧០ ពាក់ព័ន្ធ។"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-018",
+      "question": "តើយុទ្ធសាស្ត្រទី២ ត្រូវអភិវឌ្ឍប្រព័ន្ធអ្វី និងសហការជាមួយអ្នកណា?",
+      "answerable": true,
+      "reference_answer": "ប្រព័ន្ធប្រមូលទិន្នន័យ និងព័ត៌មាន ដោយសហការជាមួយស្ថាប័នជាតិ និងភាគីពាក់ព័ន្ធ",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-019",
+      "question": "តើយុទ្ធសាស្ត្រទី៤ នៃផែនការអប់រំបរិយាបន្នផ្តោតលើកុមារក្រុមណាខ្លះ?",
+      "answerable": true,
+      "reference_answer": "កុមារមានពិការភាព និងកុមារមានតម្រូវការពិសេស",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៤ គឺជាអ៊ិនធានាគុណភាពការអប់រំបរិយាបន្ន ដល់កុមារមានពិការភាព និងកុមារមានតម្រូវការ",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0029-c001",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 29,
+          "chunk_index": 1,
+          "extraction_method": "ocr",
+          "ocr_confidence": 81,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រ ៤ ៖ ធានាការអប់រំប្រកបដោយគុណភាព បរិយាបន្ទ និងសមធម៌ដល់កុមារ"
+        },
+        {
+          "passage_id": "education-strategic-plan-p0126-c013",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 126,
+          "chunk_index": 13,
+          "extraction_method": "ocr",
+          "ocr_confidence": 72,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រទី៤៖ ការបណ្តុះបណ្តាល"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-020",
+      "question": "តើគំរូប្លង់ស្តង់ដាជាសកលក្នុងយុទ្ធសាស្ត្រទី៥ ប្រើសម្រាប់អ្វីខ្លះ?",
+      "answerable": true,
+      "reference_answer": "ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ",
+      "error": null,
+      "generated_answer": "គំរូប្លង់ស្តង់ដាជាសកលក្នុងយុទ្ធសាស្ត្រទី៥ប្រើសម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និងការសម្របសម្រួលអនាម័យ។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0021-c007",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 21,
+          "chunk_index": 7,
+          "extraction_method": "ocr",
+          "ocr_confidence": 78,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "+ យុទ្ធសាស្ត្រ ៤ ៖ ធានាគុណភាពការអប់រំបរិយាបន្ន ដល់កុមារមានពិការភាព និងកុមារមានតម្រូវការ ពិសេស ‹› យុទ្ធសាស្ត្រ ៥ ៖ អភិវឌ្ឍគំនូសប្លង់ស្តង់ដាសកល សម្រាប់ការសាងសង់អគារសិក្សា សំណង់រូបវន្ត និង ការសម្របសម្រួលអនាម័យ"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-021",
+      "question": "តើយុទ្ធសាស្ត្រទី៦ ជំរុញធនធានប្រភេទអ្វី?",
+      "answerable": true,
+      "reference_answer": "ធនធានហិរញ្ញវត្ថុ និងពិពិធភាព",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-022",
+      "question": "តើយុទ្ធសាស្ត្រទី៨ លើកកម្ពស់ការយល់ដឹងពីអ្វី?",
+      "answerable": true,
+      "reference_answer": "គោលនយោបាយស្តីពីការអប់រំបរិយាបន្ន",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៨ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ទ និង។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0029-c007",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 29,
+          "chunk_index": 7,
+          "extraction_method": "ocr",
+          "ocr_confidence": 81,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រ ៨ ៖ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ទ និង"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-023",
+      "question": "តើយុទ្ធសាស្ត្រទី៧ អភិវឌ្ឍសមត្ថភាពអ្នកណាខ្លះ?",
+      "answerable": true,
+      "reference_answer": "គ្រូ និងគណៈគ្រប់គ្រងសាលារៀន",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៧ ជាអភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "education-strategic-plan-p0151-c004",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 151,
+          "chunk_index": 4,
+          "extraction_method": "ocr",
+          "ocr_confidence": 79,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រទី៧៖ ពង្រឹង ការគាំទ្រ"
+        },
+        {
+          "passage_id": "inclusive-education-action-plan-p0029-c006",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 29,
+          "chunk_index": 6,
+          "extraction_method": "ocr",
+          "ocr_confidence": 81,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រ ៧ ៖ អភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន។ ៥.៧៥៨"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-024",
+      "question": "តើយុទ្ធសាស្ត្រទី៩ ពង្រឹងអ្វីខ្លះរបស់អ្នកពាក់ព័ន្ធ?",
+      "answerable": true,
+      "reference_answer": "ចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួម",
+      "error": null,
+      "generated_answer": "យុទ្ធសាស្ត្រទី៩ មានពង្រឹងចំណេះដឹង តួនាទី ការពិភាក្សាពីគោលនយោបាយ ទិវាជន។",
+      "abstained": false,
+      "candidate_hit": true,
+      "evidence_hit": true,
+      "citation_hit": true,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0021-c009",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 21,
+          "chunk_index": 9,
+          "extraction_method": "ocr",
+          "ocr_confidence": 78,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "+ យុទ្ធសាស្ត្រ ៧ ៖ អភិវឌ្ឍសមត្ថភាពគ្រូ និងគណៈគ្រប់គ្រងសាលារៀន + យុទ្ធសាវស្ត ៨ ៖ លើកកម្ពស់ការយល់ដឹងពីគោលនយោបាយស្តីពីការអប់រំបរិយាបន្ទ %› យុទ្ធសាស្ត្រ ៩ ៖ ពង្រឹងចំណេះដឹង តួនាទី ការទទួលខុសត្រូវ និងការចូលរួមគ្រប់អ្នកពាក់ព័ន្ធទាំងអស់។"
+        },
+        {
+          "passage_id": "inclusive-education-action-plan-p0023-c008",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 23,
+          "chunk_index": 8,
+          "extraction_method": "ocr",
+          "ocr_confidence": 75,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "យុទ្ធសាស្ត្រ៩៖ ពង្រឹងចំណេះដឹង តួនាទី | ការពិភាក្សាពីគោលនយោបាយ ទិវាជន"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-025",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៤?",
+      "answerable": true,
+      "reference_answer": "១.៤១០",
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "question_id": "independent-026",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៥?",
+      "answerable": true,
+      "reference_answer": "២.៤៩៤",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": []
+    },
+    {
+      "question_id": "independent-027",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៦?",
+      "answerable": true,
+      "reference_answer": "៤៥០",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": false,
+      "sources": []
+    },
+    {
+      "question_id": "independent-028",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៧?",
+      "answerable": true,
+      "reference_answer": "៥.៧៥៨",
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "question_id": "independent-029",
+      "question": "តើតារាងថវិកាផែនការអប់រំបរិយាបន្នបង្ហាញតួលេខប៉ុន្មានសម្រាប់យុទ្ធសាស្ត្រទី៩?",
+      "answerable": true,
+      "reference_answer": "៨៦០",
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "question_id": "independent-030",
+      "question": "តើរបាយការណ៍វាយតម្លៃផែនការអប់រំបរិយាបន្នចុងក្រោយជារបាយការណ៍អ្វី?",
+      "answerable": true,
+      "reference_answer": "របាយការណ៍វាយតម្លៃបញ្ចប់",
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": true,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-031",
+      "question": "តើលេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់អ្នកចូលរួម PISA-D ឆ្នាំ២០១៩ ម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "លេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់អ្នកចូលរួម PISA-D ឆ្នាំ២០១៩ ម្នាក់ៗជាលេខ ៨។",
+      "abstained": false,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "education-strategic-plan-p0078-c009",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 78,
+          "chunk_index": 9,
+          "extraction_method": "ocr",
+          "ocr_confidence": 75,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "8 ធ្នាំគោល សំដៅឆ្នាំសិក្សា២០២២-២០២៣ ហើយទិន្នន័យឆ្នាំគោល និងតួលេខចំណោលនៅឆ្នាំបន្តបន្ទាប់ត្រូវបានគណនាដោយប្រើប្រាស់ចំណោលប្រជាជននៃជំរឿនឆ្នាំ២០១៩ រៀបចំដោយវិទ្យាស្ថានជាតិស្ថិតិ នៅខែកក្កដា ឆ្នាំ២០២៣ ដែលបានផ្សព្វផ្សា យជាផ្លូវការនៅឆ្នាំ២០២៤ (០|50៨! ០០២១0 ក|០]6០៧00 2020-2033 8859៨ 01 /06 ក850៨៤|8 ០1 សឧ10|7១| 0០០១០ 0|0]68010|) 2019-2050 20៨ @៤0|48 2021-22 )"
+        },
+        {
+          "passage_id": "education-strategic-plan-p0088-c014",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 88,
+          "chunk_index": 14,
+          "extraction_method": "ocr",
+          "ocr_confidence": 70,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "9 ធ្នាំគោល សំដៅឆ្នាំសិក្សា២០២២-២០២៣ ហើយទិន្នន័យឆ្នាំគោល និងតួលេខចំណោលនៅឆ្នាំបន្តបន្ទាប់ត្រូវបានគណនាដោយប្រើប្រាស់ចំណោលប្រជាជននៃជំរឿនឆ្នាំ២០១៩ រៀបចំដោយវិទ្យាស្ថានជាតិស្ថិតិ នៅខែកក្កដា ឆ្នាំ២០២៣ ដែលបានផ្សព្វផ្សា យជាផ្លូវការនៅឆ្នាំ២០២៤ (០|50៨! ០០២១0 ក|០]6០៧00 2020-2033 8859៨ 01 /06 ក850៨៤|8 ០1 សឧ10|7១| 0០០១០ 0|0]68010|) 2019-2050 20៨ @៤0|48 2021-22 )"
+        },
+        {
+          "passage_id": "education-strategic-plan-p0076-c009",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 76,
+          "chunk_index": 9,
+          "extraction_method": "ocr",
+          "ocr_confidence": 75,
+          "quality_flags": [
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "6 ធ្នាំគោល សំដៅឆ្នាំសិក្សា២០២២-២០២៣ ហើយទិន្នន័យឆ្នាំគោល និងតួលេខចំណោលនៅឆ្នាំបន្តបន្ទាប់ត្រូវបានគណនាដោយប្រើប្រាស់ចំណោលប្រជាជននៃជំរឿនឆ្នាំ២០១៩ រៀបចំដោយវិទ្យាស្ថានជាតិស្ថិតិ នៅខែកក្កដា ឆ្នាំ២០២៣ ដែលបានផ្សព្វផ្សា យជាផ្លូវការនៅឆ្នាំ២០២៤ (០|50៨! ០០២១0 ក|០]6០៧00 2020-2033 8859៨ 01 /06 ក850៨៤|8 ០1 សឧ10|7១| 0០០១០ 0|0]68010|) 2019-2050 20៨ @៤0|48 2021-22 )"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-032",
+      "question": "តើលេខអត្តសញ្ញាណប័ណ្ណរបស់គ្រូឧទ្ទេសដែលពុំមានបរិញ្ញាបត្រម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "គ្រូឧទ្ទេសដែលពុំមានសញ្ញាបត្របរិញ្ញាបត្រម្នាក់ៗជាលេខ ៣៩,០% គ្រូឧទ្ទេស (បរិញ្ញាបត្រជាន់ខ្ពស់តាមជំនាញ)។",
+      "abstained": false,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "education-strategic-plan-p0159-c006",
+          "document_id": "education-strategic-plan",
+          "document_title": "Education Strategic Plan 2024–2028 (Khmer)",
+          "source_url": "https://efms.moeys.gov.kh/details/516",
+          "pdf_page": 159,
+          "chunk_index": 6,
+          "extraction_method": "ocr",
+          "ocr_confidence": 74,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": true,
+          "text": "- =» រ គៃ ៣៩,០% ៥០,០% គ្រូឧទ្ទេស (បរិញ្ញាបត្រជាន់ខ្ពស់តាមជំនាញ )"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-033",
+      "question": "តើពិន្ទុគណិតវិទ្យាផ្ទាល់ខ្លួនរបស់សិស្សឈ្មោះ សុខ ដារ៉ា ក្នុង NLA ឆ្នាំ២០២១ ប៉ុន្មាន?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-034",
+      "question": "តើលេខវិក្កយបត្រទិញសៀវភៅសម្រាប់វគ្គអភិវឌ្ឍវិជ្ជាជីវៈគ្រូបង្រៀនជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "៤៥០,០០០ វិជ្ជាជីវៈជាប្រចាំដល់គ្រូឧទ្ទេស",
+      "abstained": false,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "teacher-policy-action-plan-p0038-c003",
+          "document_id": "teacher-policy-action-plan",
+          "document_title": "Teacher Policy Action Plan 2024–2030 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/en/laws_record/teacher-policy-action-plan-2024-2030/resource/75d0ddbe-3b1b-406f-9577-51abc30cdd50",
+          "pdf_page": 38,
+          "chunk_index": 3,
+          "extraction_method": "ocr",
+          "ocr_confidence": 71,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "៣.៤.២. ផ្តល់ការអភិវឌ្ឍ / |៣.៤.២.9.អភិវឌ្ឍ និងអនុវត្ត .- បំនួនវគ្គបណ្តះ វគ្គសិក្សា សិក្សាថ្មី |សិក្សាថ្មី សិក្សាថ្មី សិក្សាថ្មី នា.បវ /នា. _ ៤៥០,០០០ វិជ្ជាជីវៈជាប្រចាំដល់គ្រូឧទ្ទេស |កម្មវិធីអភិវឌ្ឍវិជ្ជាជីវៈជា បណ្តាលការអភិវឌ្ឍ ចំនួន១១៖ ចំនួន២ |ចំនួន៤ ចំនួន៦ ចំនួន៨ បល ប្រចាំដល់គ្រូឧទ្ទេសលើ វិជ្ជាជីវៈជាប្រចាំដែល ត្រូវបាន ត្រូវបាន ត្រូវបាន ត្រូវបាន វគ ប្រធានបទសំខាន់ៗដូចជា ៖ | បានរៀបចំ ទទួល អភិវឌ្ឍ អភិវឌ្ឍ អភិវឌ្ឍ អភិវឌ្ឍ (១) បំណិនសតវត្សរ៍ទី២១ | ស្គាល់ និងអនុវត្ត (២) បំណិន 1 (៣) ការ . % គ្រូឧទ្ទេសបញ្ចប់វគ្គ ០% ១០០% |១០០% ១០០% |១០០% នា.បវ |៥,៦៩០,០០០ ស្រាវជ្រាវប្រតិបត្តិ (៤) ការ | សិក្សា និងទទួលបាន នា.បល អប់រំបរិយាបន្នដែលឆ្លើយ | ក្រេឌីតការអភិវឌ្ឍវិជ្ជា វគ"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-035",
+      "question": "តើលេខបន្ទប់សណ្ឋាគាររបស់អ្នកដឹកនាំអប់រំដែលចូលរួមវគ្គបណ្តុះបណ្តាលជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-036",
+      "question": "តើលេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់កុមារមានពិការភាពម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "លេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់កុមារមានពិការភាពម្នាក់ៗជាស៊ីមូ័រ៉ង់ ២៤០ លាន។",
+      "abstained": false,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": [
+        {
+          "passage_id": "inclusive-education-action-plan-p0009-c001",
+          "document_id": "inclusive-education-action-plan",
+          "document_title": "Action Plan on Inclusive Education 2024–2028 (Khmer)",
+          "source_url": "https://data.opendevelopmentcambodia.net/library_record/action-plan-on-inclusive-education-2024-2028/resource/11eabefa-df05-405b-a62d-e9d842b8bc58",
+          "pdf_page": 9,
+          "chunk_index": 1,
+          "extraction_method": "ocr",
+          "ocr_confidence": 67,
+          "quality_flags": [
+            "low_ocr_confidence",
+            "ocr_unverified"
+          ],
+          "review_status": "unreviewed",
+          "index_status": "candidate",
+          "short_chunk": false,
+          "text": "នៅលើសកលលោក កុមារប្រមាណ២៤០លាននាក់ ធ្លាប់ជួបប្រទះប្រភេទណាមួយនៃពិការភាព ក្នុង ចំណោមកុមារ១០នាក់មានកុមារម្នាក់មានពិការភាព។ គម្លាតខុសគ្នានៃប្រភេទពិការភាព អាស្រ័យនៅតាម តំបន់នីមួយៗ។ ឧទាហរណ៍ កុមារ៨នាក់ក្នុងចំណោមកុមារ១០០នាក់ ក្នុងតំបន់អាស៊ីបូព៌ា និងប៉ាស៊ីហ្វិកមាន ពិការភាពចំណែកឯអត្រាកំណើនឡើងដល់១៣នាក់ ក្នុងចំណោម១០០នាក់ នៅក្នុងតំបន់មជ្ឍិមបូព៌ា និង អាហ្វិកខាងជើង។ គឆ#នភារល័៣ាភរ័្តកបិត្តសព្ហវវផ្សង់ 7វខានលក្ខណ ទ្ធវវភ៊ុដំច័រណាមកុវាវខាន រំការភាពភាំអវនៈ!"
+        }
+      ]
+    },
+    {
+      "question_id": "independent-037",
+      "question": "តើលេខគណនីធនាគារផ្ទាល់ខ្លួនរបស់គ្រួសារងាយរងគ្រោះម្នាក់ៗជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-038",
+      "question": "តើឈ្មោះអ្នកម៉ៅការសាងសង់អគារសិក្សានៅភូមិរបស់ខ្ញុំជាអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-039",
+      "question": "តើលេខវិក្កយបត្រសម្រាប់ការចំណាយលើយុទ្ធសាស្ត្រទី៧ ជាលេខអ្វី?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    },
+    {
+      "question_id": "independent-040",
+      "question": "តើពិន្ទុប្រឡងផ្ទាល់ខ្លួនរបស់កុមារឈ្មោះ ចាន់ សុភា ដែលទទួលការអប់រំបរិយាបន្នមានប៉ុន្មាន?",
+      "answerable": false,
+      "reference_answer": null,
+      "error": null,
+      "generated_answer": "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។",
+      "abstained": true,
+      "candidate_hit": false,
+      "evidence_hit": false,
+      "citation_hit": false,
+      "numeric_match": null,
+      "sources": []
+    }
+  ]
+}

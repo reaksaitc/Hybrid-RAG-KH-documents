@@ -1,6 +1,7 @@
-"""Streamlit demo for Khmer questions about Cambodian education policy."""
+"""Full-corpus Streamlit demo for Khmer education policy RAG."""
 
 import sys
+import time
 from pathlib import Path
 
 import streamlit as st
@@ -8,158 +9,279 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from answer import ABSTAIN, generate
-from retrieve import rank, read_jsonl
+from pipeline import ask, DATASET
+from retrieve import read_jsonl
 
 MODEL = "qwen2.5:3b"
-TOP_K = 1
-PASSAGE_FILES = [
-    ROOT / "data/pilot/passages.jsonl",
-    ROOT / "data/pilot/reviewed-ocr-passages.jsonl",
-]
-EXPANSION_FILE = ROOT / "data/pilot/reviewed-page-12-passages.jsonl"
+CANDIDATE_K = 10
+EVIDENCE_K = 3
+
 EXAMPLES = [
-    "តើកំណែទម្រង់ទី៥ ផ្តោតលើការងារអ្វី?",
-    "តើកំណែទម្រង់ទី១៣ និយាយអំពីការអប់រំប្រភេទណា?",
-    "តើកំណែទម្រង់ទី១៤ បានបង្កើតសាលារៀនជំនាន់ថ្មីសរុបចំនួនប៉ុន្មាន?",
-    "តើអត្រាគង់វង្សនៃការសិក្សានៅបឋមសិក្សាបានកើនឡើងពីប៉ុន្មានទៅប៉ុន្មាន?",
-    "តើថវិការដ្ឋាភិបាលដែលបានផ្តល់ឱ្យវិស័យអប់រំក្នុងឆ្នាំ២០២២ មានប៉ុន្មានភាគរយនៃផលិតផលក្នុងស្រុកសរុប?",
+    "តើកំណែទម្រង់ទី៧ផ្តោតលើអ្វី?",
+    "តើយុទ្ធសាស្ត្រទី៧នៃផែនការសកម្មភាពស្តីពីការអប់រំបរិយាបន្នផ្តោតលើអ្វី?",
+    "តើលេខសម្ងាត់ WiFi របស់ក្រសួងអប់រំជាអ្វី?",
 ]
 
 st.set_page_config(
-    page_title="Khmer education policy Q&A",
+    page_title="Khmer Education Policy AI",
     page_icon=":material/school:",
-    layout="centered",
+    layout="wide",
 )
 
 
 @st.cache_data
-def load_passages():
-    return [record for path in PASSAGE_FILES for record in read_jsonl(path)]
-
-
-@st.cache_data
-def load_expansions():
-    return {
-        record["parent_passage_id"]: record
-        for record in read_jsonl(EXPANSION_FILE)
-    }
-
-
-def expand(passage):
-    return load_expansions().get(passage["passage_id"], passage)
+def load_passages(path, modified):
+    return read_jsonl(Path(path))
 
 
 def clear_answer():
     st.session_state.pop("result", None)
 
 
-def ask(question, backend="lexical"):
-    passages = load_passages()
-    results = rank(passages, [question], backend)[0]
-    retrieved = [expand(passage) for passage, _ in results[:TOP_K]]
-    answer, sources = generate(MODEL, question, retrieved)
-    return {
-        "question": question,
-        "answer": answer,
-        "sources": sources,
-        "retrieved_count": len(retrieved),
-        "abstained": answer == ABSTAIN and not sources,
-    }
-
-
-st.title("Khmer education policy Q&A")
-passages = load_passages()
+st.title("Khmer Education Policy AI")
 st.caption(
-    "Ask about the Cambodian Education Strategic Plan 2024–2028. "
-    f"The demo searches {len(passages)} reviewed pilot passages and cites the evidence it uses."
+    "Khmer question answering using hybrid retrieval, "
+    "local language models and source citations."
 )
-with st.sidebar:
-    st.subheader("Demo details")
-    st.markdown(f"**Corpus:** {len(passages)} reviewed passages")
-    st.markdown("**Page-12 context:** full reviewed descriptions")
-    method = st.segmented_control(
-        "Retrieval method", ["Lexical", "BGE-M3", "Hybrid"], default="Lexical", required=True,
-        key="retrieval", on_change=clear_answer,
+
+if not DATASET.exists():
+    st.error("Processed dataset not found.")
+    st.code(str(DATASET))
+    st.info(
+        "Run the PDF ingestion, quality screening "
+        "and chunking pipeline first."
     )
-    backend = {"Lexical": "lexical", "BGE-M3": "bge-ollama", "Hybrid": "hybrid"}[method]
-    st.caption({
-        "Lexical": "Character trigram search",
-        "BGE-M3": "Local vector search via Ollama",
-        "Hybrid": "Lexical + BGE-M3 score fusion",
-    }[method])
-    st.markdown(f"**Passages supplied to the model:** {TOP_K}")
-    st.markdown(f"**Answer model:** `{MODEL}` via Ollama")
-    st.caption("Scope: Education Strategic Plan 2024–2028, selected PDF pages 7–42.")
-    with st.expander("Example questions"):
+    st.stop()
+
+passages = load_passages(
+    str(DATASET),
+    DATASET.stat().st_mtime_ns
+)
+
+if not passages:
+    st.error("The processed dataset is empty.")
+    st.stop()
+
+documents = {
+    p["document_id"]: p["document_title"]
+    for p in passages
+}
+
+pages = {
+    (p["document_id"], p["pdf_page"])
+    for p in passages
+}
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Documents", len(documents))
+col2.metric("Indexed pages", len(pages))
+col3.metric("Passages", len(passages))
+
+with st.sidebar:
+    st.header("System configuration")
+
+    scope = st.selectbox(
+        "Document scope",
+        ["All documents"] + list(documents),
+        format_func=lambda value: documents.get(value, value),
+        on_change=clear_answer
+    )
+
+    st.divider()
+
+    st.markdown("**Retrieval:** Hybrid")
+    st.markdown("**Lexical:** Character trigrams")
+    st.markdown("**Embedding:** BGE-M3")
+    st.markdown("**Reranking:** Section + page diversity")
+    st.markdown(f"**Candidates:** {CANDIDATE_K}")
+    st.markdown(f"**Evidence budget:** {EVIDENCE_K}")
+    st.markdown(f"**Generator:** `{MODEL}`")
+    st.markdown(f"**Verifier:** `{MODEL}`")
+    st.markdown("**Inference retries:** 1")
+
+    with st.expander("Example questions", expanded=True):
         for example in EXAMPLES:
-            st.markdown(f"- {example}")
-    st.caption("Ask an unrelated question to see the insufficient-evidence response.")
+            st.write(example)
+
+    st.warning(
+        "Academic prototype. OCR and generated answers "
+        "may contain errors. Verify important information "
+        "against the original documents."
+    )
+
+selected = [
+    p for p in passages
+    if scope == "All documents"
+    or p["document_id"] == scope
+]
+
+st.caption(
+    f"Searching {len(selected):,} passages "
+    f"within the selected document scope."
+)
 
 with st.form("question_form"):
-    question = st.text_input(
-        "Khmer question",
-        placeholder="សួរអំពីគោលនយោបាយអប់រំ…",
-        key="question",
+    question = st.text_area(
+        "Ask a question in Khmer",
+        placeholder="សួរអំពីគោលនយោបាយអប់រំ...",
+        height=100,
+        key="question"
     )
+
     submitted = st.form_submit_button(
-        "Ask",
+        "Ask question",
         icon=":material/search:",
         type="primary",
-        width="stretch",
-        key="ask",
+        width="stretch"
     )
 
 if submitted:
+    clear_answer()
+
     if not question.strip():
-        st.warning("Enter a Khmer question before asking.", icon=":material/edit:")
+        st.warning("Please enter a question.")
+
     else:
-        with st.spinner("Generating answer…"):
+        with st.spinner(
+            "Retrieving evidence, generating and checking answer..."
+        ):
+            started = time.perf_counter()
+
             try:
-                st.session_state.result = ask(question.strip(), backend)
-            except (ImportError, OSError, ValueError, KeyError) as error:
-                st.session_state.result = None
-                st.error(
-                    f"Could not generate an answer: {error}",
-                    title="Answer generation failed",
+                result = ask(
+                    question.strip(),
+                    selected,
+                    model=MODEL,
+                    candidate_k=CANDIDATE_K,
+                    evidence_k=EVIDENCE_K
                 )
 
+                result["latency"] = (
+                    time.perf_counter() - started
+                )
+
+                st.session_state.result = result
+
+            except Exception as exc:
+                st.error(f"Application error: {exc}")
+
 result = st.session_state.get("result")
+
 if result is not None:
+    st.divider()
     st.subheader("Answer")
-    if result["abstained"]:
-        st.warning(ABSTAIN, icon=":material/search_off:")
-        st.caption(
-            "The reviewed passages do not provide enough evidence to answer this question."
+    st.caption(result["question"])
+
+    status = result["status"]
+
+    if status == "error":
+        st.error(
+            "Technical inference failure. "
+            "Please check Ollama and try again."
         )
+        st.caption(result["error"])
+
+    elif status == "abstained":
+        st.warning(result["answer"])
+        st.caption(
+            "The system could not establish sufficient "
+            "support for an answer."
+        )
+
     else:
         with st.container(border=True):
             st.markdown(result["answer"])
+            st.caption(
+                "Passed automated grounding verification. "
+                "This does not guarantee factual correctness."
+            )
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric(
+        "Candidates",
+        len(result["candidates"])
+    )
+    c2.metric(
+        "Selected evidence",
+        len(result["evidence"])
+    )
+    c3.metric(
+        "Citations",
+        len(result["sources"])
+    )
+    c4.metric(
+        "Response time",
+        f"{result['latency']:.1f}s"
+    )
+
+    st.caption(
+        f"Processing attempts: {result['attempts']}"
+    )
 
     if result["sources"]:
-        st.subheader("Cited passages")
-        for passage in result["sources"]:
+        st.subheader("Cited evidence")
+
+        for i, passage in enumerate(
+            result["sources"], 1
+        ):
             with st.expander(
-                f"{passage['document_title']} — PDF page {passage['pdf_page']}"
+                f"[{i}] {passage['document_title']} "
+                f"— PDF page {passage['pdf_page']}",
+                expanded=True
             ):
-                st.markdown(passage["text"])
+                st.write(passage["text"])
+
                 st.caption(
-                    f"PDF page {passage['pdf_page']} · {passage['document_title']}"
+                    f"Passage ID: {passage['passage_id']}"
                 )
-                st.link_button(
-                    "Open source PDF",
-                    passage["source_url"],
-                    icon=":material/open_in_new:",
+
+                method = passage.get(
+                    "extraction_method", "unknown"
                 )
-        retrieved = result["retrieved_count"]
-        cited = len(result["sources"])
-        st.caption(
-            f"Retrieved {retrieved} passage{'s' if retrieved != 1 else ''}; "
-            f"cited {cited}."
-        )
-    elif not result["abstained"]:
-        st.caption(
-            f"Retrieved {result['retrieved_count']} passage"
-            f"{'s' if result['retrieved_count'] != 1 else ''}; "
-            "no citation passed validation."
-        )
+
+                st.caption(f"Extraction: {method}")
+
+                confidence = passage.get("ocr_confidence")
+
+                if confidence is not None:
+                    st.caption(
+                        f"OCR engine confidence: {confidence}%"
+                    )
+
+                if passage.get("review_status") != "verified":
+                    st.warning(
+                        "Source extraction has not been "
+                        "manually verified."
+                    )
+
+                if passage.get("source_url"):
+                    st.link_button(
+                        "Open original source",
+                        passage["source_url"]
+                    )
+
+    if result["candidates"]:
+        with st.expander("Retrieval diagnostics"):
+            st.dataframe(
+                [
+                    {
+                        "Rank": i,
+                        "Document": p["document_title"],
+                        "PDF page": p["pdf_page"],
+                        "Score": round(float(score), 4),
+                        "Passage ID": p["passage_id"]
+                    }
+                    for i, (p, score) in enumerate(
+                        result["candidates"], 1
+                    )
+                ],
+                hide_index=True,
+                width="stretch"
+            )
+
+            st.caption(
+                "Scores are retrieval ranking scores, "
+                "not answer confidence probabilities."
+            )

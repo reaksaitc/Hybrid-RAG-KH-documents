@@ -236,8 +236,19 @@ def parse_result(result, evidence, question):
 
     answer = answer.strip()
 
+    percentage_only = (
+        ("ភាគរយ" in question or "%" in question)
+        and re.fullmatch(
+            r"[០-៩0-9]+(?:[.,][០-៩0-9]+)?\s*%\s*[។.]?",
+            answer
+        )
+    )
+
     if (
-        not re.search(r"[\u1780-\u17B3]", answer)
+        (
+            not re.search(r"[\u1780-\u17B3]", answer)
+            and not percentage_only
+        )
         or echoes_question(answer, question)
     ):
         return None
@@ -481,6 +492,18 @@ def subject_headcount(question, passages):
     return matches[0]
 
 
+
+NUMERIC_FOCUSED_RETRY = (
+    "For a numerical question, return only the requested "
+    "quantity with its correct unit when sufficient. "
+    "Do not repeat the question or its interrogative words. "
+    "Do not change the population, year, category, "
+    "or meaning stated in the evidence. "
+    "Use the passage that directly supports the answer. "
+    "If there is no sufficient evidence, abstain."
+)
+
+
 def generate(model, question, passages):
     passages = matching_money_passages(question, passages)
 
@@ -518,6 +541,18 @@ def generate(model, question, passages):
 
     instruction = ""
 
+    if (
+        ("ភាគរយ" in question or "%" in question)
+        and not asks_for_range(question)
+    ):
+        instruction = (
+            "For a single percentage question, return only "
+            "the requested percentage with its unit. "
+            "Do not repeat the question. "
+            "Match the exact population and year. "
+            "Abstain if the evidence is insufficient."
+        )
+
     for _ in range(2):
         parsed = parse_result(
             ask_model(model, question, filtered_evidence, instruction),
@@ -531,18 +566,18 @@ def generate(model, question, passages):
             if not instruction:
                 return parsed
 
+            if numeric:
+                instruction += " " + NUMERIC_FOCUSED_RETRY
+
         elif numeric:
             instruction = NUMERIC_RETRY
 
         else:
             break
 
-    if numeric:
-        fallback = extract_answer(model, question, passages)
-
-        if fallback and not numeric_issue(question, *fallback):
-            return fallback
-
+    # Do not accept an extracted numerical sentence solely
+    # because its numbers appear in the retrieved passages.
+    # Evidence must directly support the requested information.
     return ABSTAIN, []
 
 
