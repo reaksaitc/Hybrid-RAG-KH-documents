@@ -461,3 +461,53 @@ R03 answer-correctness acceptance remains unresolved.
 Phase 10 status: COMPLETED WITH DOCUMENTED LIMITATIONS.
 
 Next: Phase 11 - Controlled oracle evidence evaluation.
+
+## Phase 11 Continuity Checkpoint - PCC-02
+
+Recorded: 2027-01-01T17:46:06.200286+00:00
+Base commit: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+
+This section supersedes older progress and next-task entries.
+
+Checkpoint base commit: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+Branch: reaksa
+
+| Task | Status |
+|---|---|
+| Phase 10 benchmark V2 | COMPLETE |
+| Phase 11 inventory | COMPLETE |
+| Phase 11 protocol | COMPLETE |
+| P11-D01 generation diagnostics | COMPLETE |
+| E02 raw OCR oracle dataset | COMPLETE |
+| E03 source-corrected oracle dataset | COMPLETE |
+| Oracle evidence freeze | COMPLETE |
+| P11-D02 unit-aware evaluator | LOCAL TESTS PASS |
+| P11-D03 experimental runner | PENDING |
+| Integration testing | PENDING |
+| Pilot experiment | PENDING |
+| Full experiment | PENDING |
+| Research analysis | PENDING |
+
+### Implementation verification
+
+P11-D01:
+- Commit bb02c7b, published.
+- 20 new tests and 18 existing tests passed.
+- 1920 mocked compatibility comparisons reported by Codex.
+- No live experimental validation yet.
+
+Oracle evidence:
+- Starting checkpoint for P11-D02: cbf6db9c.
+- E02: 30 questions, 20 unique passages, 32 assignments.
+- E03: 30 questions, 18 unique passages, 30 assignments.
+- Both datasets frozen.
+
+P11-D02:
+- 43 new tests.
+- 81 total tests passed locally in 0.081 seconds.
+- Two new files, 690 lines reported.
+- Committed locally; remote publication must be verified.
+
+Next action: Verify remote synchronization, then prepare P11-D03.
+
+Documentation checkpoint PCC-02 prepared.

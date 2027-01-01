@@ -648,3 +648,124 @@ to Codex with a narrowly scoped implementation prompt.
 
 Do not modify the historical benchmark.
 Do not introduce R04 changes before controlled diagnostics.
+
+## Phase 11 Continuity Checkpoint - PCC-02
+
+Recorded: 2027-01-01T17:46:06.200286+00:00
+Base commit: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+
+### READ THIS SECTION FIRST
+
+This is the latest continuity checkpoint.
+It supersedes all older next-task instructions.
+
+Repository:
+https://github.com/reaksaitc/Hybrid-RAG-KH-documents
+
+Upstream:
+https://github.com/doeunbunheng/Hybrid-RAG-KH-documents
+
+Local workspace:
+D:/Hybrid-RAG-KH-documents
+
+Branch: reaksa
+Checkpoint base HEAD: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+
+### Collaboration rules
+
+- User is Project Leader with final approval authority.
+- ChatGPT plans, analyzes, reviews and recommends.
+- Codex handles narrowly scoped complex implementation.
+- Conserve Codex usage.
+- One executable task at a time.
+- Provide copy-paste-ready Git Bash commands.
+- Prefer automated edits over manual patching.
+- Require Codex to provide a complete copy-paste-ready report.
+- Do not create branches or restart completed work.
+- Do not commit or push without authorization.
+
+### Environment
+
+Windows, Git Bash, Python 3.12.9 virtual environment,
+native Ollama, Docker and CPU inference.
+
+Local models: bge-m3 and qwen2.5:3b.
+Cross-encoder: BAAI/bge-reranker-v2-m3, locally cached.
+Limited RAM requires sequential model loading.
+Do not download additional models without approval.
+
+### Current architecture
+
+Local PDFs in data/pdfs/.
+Processed corpus and embedding cache in data/processed/.
+Document registry in data/sources.json.
+
+Download -> OCR -> quality screening -> chunking ->
+hybrid retrieval -> semantic reranking -> context filtering ->
+Qwen generation -> numerical grounding -> verification.
+
+R01 lightweight configuration and R03 enhanced configuration
+are preserved. Database integration is not implemented.
+
+### Current checkpoint
+
+P11-D01 generation diagnostics completed at bb02c7b.
+
+Oracle evidence frozen and published before P11-D02.
+P11-D02 starting commit: cbf6db9c.
+
+P11-D02 unit-aware evaluator:
+81/81 tests passed locally.
+Committed locally; remote publication must be verified.
+
+### EXACT NEXT TASK
+
+Verify remote synchronization, then prepare P11-D03.
+
+P11-D03 must implement the controlled experimental runner
+for E01, E02 and E03 only.
+
+Before implementation:
+- Inspect existing pipeline and evaluation code.
+- Inspect frozen evidence schemas and manifests.
+- Verify the accepted evaluator interface.
+- Define how to collect diagnostics and final verification
+  outcomes consistently.
+- Predeclare the numerical formatting policy.
+- Keep scalar numeric scoring distinct from semantic scoring.
+- Preserve unsupported and ambiguous evaluation outcomes.
+- Establish safe checkpointing and result completeness checks.
+- Scope changes and tests explicitly.
+
+Use Codex for complex runner implementation and mocked tests.
+Do not run the full live experiment before integration tests
+and an approved pilot.
+
+### Frozen artifacts
+
+- evaluation/development-questions-v2.jsonl
+- evaluation/development-v2-manifest.json
+- evaluation/oracle-ocr-evidence-v1.jsonl
+- evaluation/oracle-verified-evidence-v1.jsonl
+- evaluation/oracle-evidence-manifest-v1.json
+- evaluation/E03-source-review.md
+
+All four content fingerprints were checked during PCC-02.
+
+### Outstanding research limitations
+
+No live oracle results yet.
+No fresh independent held-out benchmark yet.
+No final configuration selected.
+OCR and numerical reasoning limitations remain.
+Docker targeted answer correctness remains unresolved.
+
+Proposed E04/E05 stronger GPT comparisons and database-backed
+architecture are not yet authorized implementation tasks.
+
+### Transfer instructions
+
+Open a new chat in the same ChatGPT Project.
+Provide the latest five documentation files.
+Read HANDOFF.md first, then reconcile the Git working state.
+Continue from the latest verified checkpoint.

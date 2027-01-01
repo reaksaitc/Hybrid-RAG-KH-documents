@@ -890,3 +890,116 @@ original benchmark and must not be relabeled as V2 results.
 
 The revised benchmark is for development experiments,
 not independent final evaluation.
+
+## Phase 11 Continuity Checkpoint - PCC-02
+
+Recorded: 2027-01-01T17:46:06.200286+00:00
+Base commit: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+
+### Phase 11 experimental protocol
+
+Compare E01 normal R03 retrieval, E02 raw OCR oracle and
+E03 source-corrected oracle using the same Qwen2.5:3B model
+and controlled generation and verification settings.
+
+All three primary comparison arms use the same 30 answerable
+development V2 questions. Unsupported questions require a
+separate evaluation protocol.
+
+Record selected and filtered evidence, raw generation,
+parsed answers, validation decisions, retry reasons,
+pre-verifier and post-verifier answers, errors and latency.
+
+### Oracle evidence preparation
+
+Corpus: 3221 passages from 377 original PDF pages,
+with 321 indexed pages.
+
+Candidate evidence: 50 passages across five PDF pages.
+
+E02:
+- 30 question records.
+- 20 unique original passages.
+- 32 passage assignments.
+- Nine records with annotated evidence issues.
+- Original OCR unchanged.
+
+E03:
+- 30 question records.
+- 18 unique source-corrected passages.
+- 30 passage assignments.
+- Five original PDF pages reviewed.
+- Reconstructed table rows and restored monetary units.
+
+E03 is a targeted source-correction dataset, not a certified
+verbatim transcription.
+
+### Evidence quality findings
+
+- PISA-D assessment abbreviation corrupted by OCR.
+- Q025 budget row fragmented across two chunks.
+- Q026 amount corrupted: expected 2494 million KHR.
+- Q027 OCR contains 50 instead of expected 450 million KHR.
+- Q028 digits preserved but monetary unit missing.
+- Q029 OCR contains 60 instead of expected 860 million KHR.
+- Q029 also contains a distracting total budget value.
+- Monetary header on PDF page 28 is not retained in usable
+  form in the indexed candidate passages.
+- Page 29 OCR confidence of 81 does not guarantee accuracy.
+
+### P11-D01 diagnostics
+
+Optional keyword-only diagnostics parameter added to generate().
+Return contract remains (answer, sources).
+38 local tests passed, including 20 new diagnostic tests.
+Mocked behavior verification does not establish live accuracy.
+
+### P11-D02 numerical evaluator
+
+File: evaluation/unit_aware.py
+
+Supports Khmer and Arabic digits, Decimal arithmetic,
+percentage units, KHR and million KHR conversion,
+format ambiguity, missing units and conflicting quantities.
+
+Public interface:
+evaluate_numeric_answer(answer, reference,
+                        monetary_dot_thousands=False)
+
+Use an explicit, predeclared formatting convention.
+Never resolve ambiguous values by matching the reference.
+
+Reference-format smoke checks:
+- 10 supported scalar comparisons.
+- 2 unsupported numerical multi-value comparisons.
+- 28 not-applicable records.
+
+These are parsing checks, not model accuracy results.
+
+Local tests: 81/81 passed.
+
+Numerical correctness does not establish semantic correctness,
+year association, population association or entailment.
+
+### Experimental limitations
+
+- Development benchmark is not independent held-out data.
+- Ten unsupported labels remain provisional.
+- Historical R01-R03 metrics precede some implementation and
+  benchmark corrections.
+- E02 and E03 differ in evidence length and composition.
+- E03 combines OCR correction and context reconstruction.
+- Oracle performance is not yet measured.
+- Enhanced Docker infrastructure works but its targeted
+  numerical answer-correctness test failed.
+- No final generator or R04 configuration has been selected.
+
+### Future comparative research
+
+Proposed E04: stronger model with the same E03 evidence.
+Proposed E05: commercial document assistant with original PDFs.
+
+These comparisons may distinguish generator capability from
+broader end-to-end system performance. They are not yet
+approved or executed. Provider-specific processing,
+settings and reproducibility limitations must be documented.

@@ -356,3 +356,54 @@ over improving scores on previously studied questions.
 
 Update these documents at major checkpoints so that
 development can continue across multiple conversations.
+
+## Phase 11 Continuity Checkpoint - PCC-02
+
+Recorded: 2027-01-01T17:46:06.200286+00:00
+Base commit: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+
+This checkpoint supersedes earlier next-task instructions.
+
+### Current roadmap
+
+- Phase 10: Completed with documented limitations.
+- Phase 11.1: Implementation inventory completed.
+- Phase 11.2: Controlled experimental protocol completed.
+- P11-D01: Generation diagnostics completed.
+- Oracle evidence preparation: Completed and frozen.
+- P11-D02: Unit-aware evaluator locally verified.
+- P11-D03: Oracle experimental runner pending.
+- Integration testing: Pending.
+- Pilot experiment: Pending.
+- Full controlled experiment: Pending.
+- Research analysis and R04 recommendations: Pending.
+
+### Controlled configurations
+
+| ID | Generator | Evidence |
+|---|---|---|
+| E01 | Qwen2.5:3B | Normal R03 retrieval |
+| E02 | Qwen2.5:3B | Manually selected raw OCR |
+| E03 | Qwen2.5:3B | Source-corrected oracle evidence |
+| E04 | Stronger GPT model | Same evidence as E03; proposed |
+| E05 | GPT document assistant | Original PDFs; proposed |
+
+E04 and E05 require separate approval, privacy and cost review.
+Complete E01-E03 before expanding the research scope.
+
+### Future architecture proposal
+
+Current storage uses local PDFs, JSONL passages and cached
+embeddings. A future database-backed architecture could use:
+
+- MinIO for original documents.
+- PostgreSQL for metadata and extracted text.
+- pgvector for indexed semantic retrieval.
+- FastAPI for AI processing.
+- Optional NestJS and Next.js application services.
+
+This is a proposal, not an approved implementation task.
+Prioritize accuracy experiments before infrastructure expansion.
+
+Phases 12-18 remain conditional on measured results.
+Do not select a final configuration prematurely.

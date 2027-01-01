@@ -819,3 +819,58 @@ Do not compare V2 metrics directly against historical
 V1 metrics without a controlled reevaluation.
 
 Any future benchmark corrections require a new version.
+
+## Phase 11 Continuity Checkpoint - PCC-02
+
+Recorded: 2027-01-01T17:46:06.200286+00:00
+Base commit: 91a20b36e52f07af6fcb68a39a9dc93f258be86e
+
+### Phase 11 decision register supplement
+
+D031 - Controlled oracle protocol
+Status: ACTIVE.
+Compare E01-E03 before introducing R04 changes.
+
+D032 - Optional generation diagnostics
+Status: ACTIVE.
+Preserve existing production behavior and return contracts.
+Diagnostics remain optional and caller-owned.
+
+D033 - Oracle evidence freeze
+Status: ACTIVE.
+Preserve E02 and E03 with their SHA-256 fingerprints.
+Future corrections require a new version.
+E03 is approved for controlled development experiments,
+not certified transcription.
+
+D034 - Standalone unit-aware evaluator
+Status: ACTIVE FOR LOCAL VERIFICATION.
+Keep research evaluation separate from production grounding.
+Use explicit numerical formatting policies.
+Return unsupported or ambiguous outcomes conservatively.
+
+D035 - Codex completion reports
+Status: ACTIVE.
+Every Codex assignment must require one self-contained,
+copy-paste-ready completion report containing:
+task ID, verdict, starting checkpoint, changed files,
+interfaces, acceptance evidence, test counts, limitations,
+blockers, diff statistics and final Git status.
+
+Codex must stop before commit or push unless authorized.
+
+D036 - Stronger LLM comparison
+Status: PROPOSED.
+Consider E04 with equivalent evidence and E05 with original
+documents. External models and APIs require explicit approval.
+
+D037 - Database-backed document architecture
+Status: PROPOSED.
+Consider MinIO, PostgreSQL and pgvector after accuracy
+diagnostics. Do not expand infrastructure scope prematurely.
+
+D038 - Documentation continuity
+Status: ACTIVE.
+Update PLAN, TRACKING, RESEARCH, DECISIONS and HANDOFF at
+major checkpoints and before transferring conversations.
+Preserve previous research history.
