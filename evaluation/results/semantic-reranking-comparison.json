@@ -1,0 +1,210 @@
+{
+  "metrics": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "device": "cpu",
+    "questions": 30,
+    "candidate_k": 10,
+    "baseline": {
+      "page_hit_at_1": 0.4,
+      "page_hit_at_3": 0.7,
+      "page_hit_at_5": 0.9,
+      "page_hit_at_8": 0.9666666666666667,
+      "page_hit_at_10": 0.9666666666666667,
+      "mrr_at_10": 0.5883333333333333
+    },
+    "reranker": {
+      "page_hit_at_1": 0.6,
+      "page_hit_at_3": 0.8333333333333334,
+      "page_hit_at_5": 0.9,
+      "page_hit_at_8": 0.9666666666666667,
+      "page_hit_at_10": 0.9666666666666667,
+      "mrr_at_10": 0.7311507936507937
+    },
+    "model_loading_seconds": 5.635,
+    "reranking_seconds": 125.747,
+    "mean_latency_seconds": 4.192,
+    "process_ram_gb": 2.89
+  },
+  "rank_changes": [
+    {
+      "question_id": "independent-001",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 6.59
+    },
+    {
+      "question_id": "independent-002",
+      "before_rank": 2,
+      "after_rank": 2,
+      "latency_seconds": 4.428
+    },
+    {
+      "question_id": "independent-003",
+      "before_rank": 4,
+      "after_rank": 1,
+      "latency_seconds": 5.179
+    },
+    {
+      "question_id": "independent-004",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 5.144
+    },
+    {
+      "question_id": "independent-005",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 8.105
+    },
+    {
+      "question_id": "independent-006",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 7.815
+    },
+    {
+      "question_id": "independent-007",
+      "before_rank": 2,
+      "after_rank": 1,
+      "latency_seconds": 6.474
+    },
+    {
+      "question_id": "independent-008",
+      "before_rank": 5,
+      "after_rank": 1,
+      "latency_seconds": 4.106
+    },
+    {
+      "question_id": "independent-009",
+      "before_rank": 2,
+      "after_rank": 1,
+      "latency_seconds": 3.38
+    },
+    {
+      "question_id": "independent-010",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 3.326
+    },
+    {
+      "question_id": "independent-011",
+      "before_rank": 8,
+      "after_rank": 1,
+      "latency_seconds": 2.593
+    },
+    {
+      "question_id": "independent-012",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 4.918
+    },
+    {
+      "question_id": "independent-013",
+      "before_rank": null,
+      "after_rank": null,
+      "latency_seconds": 2.865
+    },
+    {
+      "question_id": "independent-014",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 4.947
+    },
+    {
+      "question_id": "independent-015",
+      "before_rank": 1,
+      "after_rank": 2,
+      "latency_seconds": 5.048
+    },
+    {
+      "question_id": "independent-016",
+      "before_rank": 3,
+      "after_rank": 4,
+      "latency_seconds": 3.801
+    },
+    {
+      "question_id": "independent-017",
+      "before_rank": 1,
+      "after_rank": 2,
+      "latency_seconds": 2.331
+    },
+    {
+      "question_id": "independent-018",
+      "before_rank": 5,
+      "after_rank": 2,
+      "latency_seconds": 2.671
+    },
+    {
+      "question_id": "independent-019",
+      "before_rank": 2,
+      "after_rank": 1,
+      "latency_seconds": 3.631
+    },
+    {
+      "question_id": "independent-020",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 3.395
+    },
+    {
+      "question_id": "independent-021",
+      "before_rank": 2,
+      "after_rank": 1,
+      "latency_seconds": 2.819
+    },
+    {
+      "question_id": "independent-022",
+      "before_rank": 8,
+      "after_rank": 1,
+      "latency_seconds": 2.456
+    },
+    {
+      "question_id": "independent-023",
+      "before_rank": 3,
+      "after_rank": 2,
+      "latency_seconds": 2.481
+    },
+    {
+      "question_id": "independent-024",
+      "before_rank": 1,
+      "after_rank": 1,
+      "latency_seconds": 2.56
+    },
+    {
+      "question_id": "independent-025",
+      "before_rank": 1,
+      "after_rank": 4,
+      "latency_seconds": 3.469
+    },
+    {
+      "question_id": "independent-026",
+      "before_rank": 4,
+      "after_rank": 7,
+      "latency_seconds": 3.784
+    },
+    {
+      "question_id": "independent-027",
+      "before_rank": 4,
+      "after_rank": 8,
+      "latency_seconds": 4.47
+    },
+    {
+      "question_id": "independent-028",
+      "before_rank": 3,
+      "after_rank": 3,
+      "latency_seconds": 4.397
+    },
+    {
+      "question_id": "independent-029",
+      "before_rank": 2,
+      "after_rank": 3,
+      "latency_seconds": 4.371
+    },
+    {
+      "question_id": "independent-030",
+      "before_rank": 4,
+      "after_rank": 1,
+      "latency_seconds": 4.189
+    }
+  ]
+}
