@@ -2,6 +2,8 @@
 
 import sys
 import json
+import argparse
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +15,19 @@ from answer import ABSTAIN, numbers
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate-k", type=int, default=10)
+    parser.add_argument("--evidence-k", type=int, default=3)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "evaluation/results/full-corpus-evaluation.json"
+    )
+    args = parser.parse_args()
+
+    if not 1 <= args.evidence_k <= args.candidate_k:
+        parser.error("Invalid candidate or evidence budget")
+
     passages = read_jsonl(
         ROOT / "data/processed/passages.jsonl"
     )
@@ -21,9 +36,14 @@ def main():
         ROOT / "evaluation/independent-questions.jsonl"
     )
 
-    output = (
-        ROOT / "evaluation/results/full-corpus-evaluation.json"
-    )
+    output = args.output
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    print("Candidate K:", args.candidate_k)
+    print("Evidence K:", args.evidence_k)
+    print("Output:", output)
+
+    started = time.perf_counter()
 
     records = []
 
@@ -43,8 +63,15 @@ def main():
             "error": None
         }
 
+        question_started = time.perf_counter()
+
         try:
-            result = ask(q["question"], passages)
+            result = ask(
+                q["question"],
+                passages,
+                candidate_k=args.candidate_k,
+                evidence_k=args.evidence_k
+            )
 
             if result["status"] == "error":
                 raise RuntimeError(result["error"])
@@ -90,6 +117,10 @@ def main():
             record["error"] = str(exc)
             print("ERROR:", str(exc), flush=True)
 
+        record["latency_seconds"] = round(
+            time.perf_counter() - question_started, 3
+        )
+
         records.append(record)
 
         output.write_text(
@@ -122,10 +153,19 @@ def main():
         )
 
     metrics = {
+        "candidate_k": args.candidate_k,
+        "evidence_k": args.evidence_k,
         "total_questions": len(records),
+        "total_seconds": round(
+            time.perf_counter() - started, 3
+        ),
+        "mean_latency_seconds": round(
+            sum(r["latency_seconds"] for r in records)
+            / len(records), 3
+        ) if records else None,
         "answerable_questions": len(answerable),
         "unsupported_questions": len(unsupported),
-        "candidate_page_hit_at_10": rate(
+        f"candidate_page_hit_at_{args.candidate_k}": rate(
             answerable, "candidate_hit"
         ),
         "selected_evidence_page_hit": rate(
