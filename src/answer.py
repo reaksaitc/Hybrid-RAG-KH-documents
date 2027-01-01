@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import unicodedata
+from time import perf_counter
 from urllib.request import Request, urlopen
 
 from retrieve import BACKENDS, ROOT, rank, read_jsonl
@@ -113,7 +114,7 @@ def build_prompt(question, evidence, instruction=""):
     )
 
 
-def ask_model(model, question, evidence, instruction=""):
+def ask_model(model, question, evidence, instruction="", *, _record=None):
     request = Request(
         f"{OLLAMA_BASE_URL}/api/generate",
         data=json.dumps(
@@ -134,9 +135,20 @@ def ask_model(model, question, evidence, instruction=""):
     with urlopen(request, timeout=180) as response:
         payload = json.load(response)
 
+    if _record is not None:
+        _record("model_response", raw_response=(
+            payload.get("response") if isinstance(payload, dict) else None
+        ))
+
     try:
         return json.loads(payload["response"])
-    except (KeyError, json.JSONDecodeError):
+    except (KeyError, json.JSONDecodeError) as error:
+        if _record is not None:
+            _record(
+                "exception", operation="model_response_decode",
+                exception_type=type(error).__name__, message=str(error),
+                handled=True,
+            )
         return None
 
 
@@ -506,17 +518,64 @@ NUMERIC_FOCUSED_RETRY = (
 )
 
 
-def generate(model, question, passages, enhanced=False):
+def generate(model, question, passages, enhanced=False, *, diagnostics=None):
+    """Return (answer, sources); optionally append JSON-safe events to a list.
+
+    Diagnostics are disabled when None. An explicitly supplied list (including
+    an empty list) receives in-memory snapshots only; nothing is logged or saved.
+    Events may contain source text and raw model output. Callers control storage.
+    Latency is total wall time in seconds, including filtering and validation.
+    Each event has an event name, a 1-based attempt (or None), and a route.
+    Validation statuses are passed, failed, skipped, or not_applicable.
+    """
+    if diagnostics is not None and not isinstance(diagnostics, list):
+        raise TypeError("diagnostics must be a list or None")
+
+    started = perf_counter() if diagnostics is not None else None
+    attempt = 0
+    route = None
+    status = "error"
+    abstention_reason = None
+    last_rejection = None
+    operation = "initialization"
+
+    def record(event, **fields):
+        if diagnostics is not None:
+            # Snapshot only selected fields, never arbitrary passage metadata.
+            diagnostics.append(json.loads(json.dumps(
+                {"event": event, "attempt": attempt or None,
+                 "route": route, **fields},
+                ensure_ascii=False, default=str,
+            )))
+
+    def complete(result, final_status, reason=None):
+        nonlocal status, abstention_reason
+        status = final_status
+        abstention_reason = reason
+        return result
 
     def validation_issue(answer, sources):
         issue = numeric_issue(question, answer, sources)
+        record(
+            "standard_numerical_validation",
+            status="failed" if issue else "passed", reason=issue,
+        )
 
         if issue:
+            record("enhanced_grounding_validation", status="skipped",
+                   reason="standard_validation_failed")
             return issue
 
         if enhanced:
             supported = validate_percentage_association(
                 question, answer, sources
+            )
+            record(
+                "enhanced_grounding_validation",
+                status=("not_applicable" if supported is None else
+                        "passed" if supported else "failed"),
+                result=supported,
+                reason="outside_supported_scope" if supported is None else None,
             )
 
             if supported is False:
@@ -526,98 +585,176 @@ def generate(model, question, passages, enhanced=False):
                     "requested attribute with its own percentage "
                     "and year. Abstain if evidence is insufficient."
                 )
+        else:
+            record("enhanced_grounding_validation", status="skipped",
+                   reason="enhanced_disabled")
 
         return None
 
-    passages = matching_money_passages(question, passages)
-
-    if not passages:
-        return ABSTAIN, []
-
-    direct = (
-        subject_headcount(question, passages)
-        or direct_headcount(question, passages)
-        or percentage_sentence(question, passages)
-    )
-
-    if direct and not validation_issue(*direct):
-        return direct
-
-    # Improvement 1: Short citation mapping.
-    # Give the LLM simple temporary IDs such as P1, P2, P3.
-    # The original passage objects and document metadata remain unchanged.
-    filtered_passages = filter_passages(question, passages)
-
-    evidence = {
-        f"P{i}": passage
-        for i, passage in enumerate(passages, start=1)
-    }
-
-    filtered_evidence = {
-        f"P{i}": passage
-        for i, passage in enumerate(filtered_passages, start=1)
-    }
-
-    numeric = (
-        asks_for_number(question)
-        and any(numbers(p["text"]) for p in passages)
-    )
-
-    instruction = ""
-
-    intent = detect_intent(question) if enhanced else None
-
-    if enhanced and intent == "multiple_values":
-        instruction = (
-            "Return all requested values with their corresponding "
-            "attribute labels and correct units. Do not omit or "
-            "exchange values between attributes. If any requested "
-            "value lacks evidence, abstain."
-        )
-
-    elif (
-        ("ភាគរយ" in question or "%" in question)
-        and not asks_for_range(question)
-    ):
-        instruction = (
-            "For a single percentage question, return only "
-            "the requested percentage with its unit. "
-            "Do not repeat the question. "
-            "Match the exact population and year. "
-            "Abstain if the evidence is insufficient."
-        )
-
-    for _ in range(2):
-        parsed = parse_result(
-            ask_model(model, question, filtered_evidence, instruction),
-            evidence,
-            question,
-        )
-
-        if parsed:
-            instruction = validation_issue(*parsed)
-
-            if not instruction:
-                return parsed
-
-            if numeric:
-                instruction += " " + NUMERIC_FOCUSED_RETRY
-
-        elif numeric:
-            instruction = NUMERIC_RETRY
-        else:
-            break
-
-        if enhanced and intent == "multiple_values":
-            instruction += (
-                " Include every requested value with its "
-                "corresponding attribute label."
+    try:
+        if diagnostics is not None:
+            record(
+                "generation_started", question_intent=detect_intent(question),
+                original_passage_ids=[p.get("passage_id") for p in passages],
+                enhanced=enhanced,
             )
 
-    # Do not accept an extracted numerical sentence solely
-    # because its numbers appear in the retrieved passages.
-    # Evidence must directly support the requested information.
-    return ABSTAIN, []
+        operation = "evidence_selection"
+        passages = matching_money_passages(question, passages)
+        if diagnostics is not None:
+            record("evidence_selected",
+                   passage_ids=[p.get("passage_id") for p in passages])
+
+        if not passages:
+            return complete((ABSTAIN, []), "abstained", "no_matching_evidence")
+
+        operation = "direct_extraction"
+        direct = None
+        for extractor_name, extractor in (
+            ("subject_headcount", subject_headcount),
+            ("direct_headcount", direct_headcount),
+            ("percentage_sentence", percentage_sentence),
+        ):
+            direct = extractor(question, passages)
+            if direct:
+                route = extractor_name
+                break
+        if diagnostics is not None:
+            record(
+                "direct_extraction", status="candidate" if direct else "not_applicable",
+                answer=direct[0] if direct else None,
+                passage_ids=[p.get("passage_id") for p in direct[1]] if direct else [],
+            )
+
+        operation = "direct_validation"
+        if direct and not validation_issue(*direct):
+            record("context_filtered", status="skipped", reason="direct_extraction")
+            return complete(direct, "success")
+
+        route = "model"
+        operation = "context_filtering"
+        # Improvement 1: Short citation mapping.
+        # Give the LLM simple temporary IDs such as P1, P2, P3.
+        # The original passage objects and document metadata remain unchanged.
+        filtered_passages = filter_passages(question, passages)
+
+        evidence = {
+            f"P{i}": passage
+            for i, passage in enumerate(passages, start=1)
+        }
+
+        filtered_evidence = {
+            f"P{i}": passage
+            for i, passage in enumerate(filtered_passages, start=1)
+        }
+        if diagnostics is not None:
+            record("context_filtered", status="applied", passages=[
+                {"citation_id": key, "passage_id": p.get("passage_id"),
+                 "text": p["text"]}
+                for key, p in filtered_evidence.items()
+            ])
+
+        numeric = (
+            asks_for_number(question)
+            and any(numbers(p["text"]) for p in passages)
+        )
+
+        instruction = ""
+
+        intent = detect_intent(question) if enhanced else None
+
+        if enhanced and intent == "multiple_values":
+            instruction = (
+                "Return all requested values with their corresponding "
+                "attribute labels and correct units. Do not omit or "
+                "exchange values between attributes. If any requested "
+                "value lacks evidence, abstain."
+            )
+
+        elif (
+            ("ភាគរយ" in question or "%" in question)
+            and not asks_for_range(question)
+        ):
+            instruction = (
+                "For a single percentage question, return only "
+                "the requested percentage with its unit. "
+                "Do not repeat the question. "
+                "Match the exact population and year. "
+                "Abstain if the evidence is insufficient."
+            )
+
+        for _ in range(2):
+            attempt = _ + 1
+            record("attempt_started", instruction=instruction)
+            operation = "model_generation"
+            if diagnostics is None:
+                response = ask_model(model, question, filtered_evidence, instruction)
+            else:
+                response = ask_model(
+                    model, question, filtered_evidence, instruction, _record=record,
+                )
+            operation = "response_parsing"
+            parsed = parse_result(response, evidence, question)
+            if diagnostics is not None:
+                record(
+                    "response_parsed", decoded_response=response,
+                    parsed_response={"answer": parsed[0], "passage_ids": [
+                        p.get("passage_id") for p in parsed[1]
+                    ]} if parsed else None,
+                    parsed_citation_ids=(response.get("citations")
+                                         if isinstance(response, dict) else None),
+                    status="passed" if parsed else "failed",
+                )
+
+            if not parsed:
+                last_rejection = (
+                    "model_unanswerable" if isinstance(response, dict)
+                    and response.get("answerable") is False else "invalid_response"
+                )
+                for event in ("standard_numerical_validation", "enhanced_grounding_validation"):
+                    record(event, status="skipped", reason="response_not_parsed")
+
+            if parsed:
+                operation = "answer_validation"
+                instruction = validation_issue(*parsed)
+
+                if not instruction:
+                    return complete(parsed, "success")
+
+                last_rejection = instruction
+                if numeric:
+                    instruction += " " + NUMERIC_FOCUSED_RETRY
+
+            elif numeric:
+                instruction = NUMERIC_RETRY
+            else:
+                record("attempt_rejected", reason=last_rejection)
+                break
+
+            if enhanced and intent == "multiple_values":
+                instruction += (
+                    " Include every requested value with its "
+                    "corresponding attribute label."
+                )
+            record("attempt_rejected", reason=last_rejection)
+            if attempt < 2:
+                record("retry", reason=last_rejection, next_attempt=attempt + 1,
+                       instruction=instruction)
+
+        # Do not accept an extracted numerical sentence solely
+        # because its numbers appear in the retrieved passages.
+        # Evidence must directly support the requested information.
+        return complete((ABSTAIN, []), "abstained", last_rejection)
+    except Exception as error:
+        record("exception", operation=operation,
+               exception_type=type(error).__name__, message=str(error), handled=False)
+        raise
+    finally:
+        if diagnostics is not None:
+            record("generation_finished", status=status,
+                   abstention_reason=abstention_reason,
+                   attempts=attempt, last_rejection=last_rejection,
+                   latency_seconds=perf_counter() - started)
 
 
 def main():
