@@ -861,3 +861,32 @@ Do not weaken validation merely to increase answer coverage.
 
 Enhanced Docker inference infrastructure is functional,
 but the targeted answer-correctness acceptance test failed.
+
+## Phase 10 - Source and Benchmark Review Findings
+
+Development benchmark V2 contains 40 questions.
+
+Thirty answerable references were reviewed against original
+PDF pages. Ten unsupported labels remain provisional.
+
+Eight questions received explicit document scope.
+Five budget references received monetary units and
+normalized numerical values.
+
+Important research findings:
+
+1. OCR corrupted the PISA-D assessment name.
+2. Correct numerical values can survive OCR entity corruption.
+3. Inclusive Education budget table spans PDF pages 28 and 29.
+4. The monetary unit appears on page 28.
+5. Page-isolated chunking risks losing table header context.
+6. Unsupported keyword screening returned zero exact matches.
+7. Zero matches do not establish exhaustive absence.
+
+V2 structural validation passed.
+
+Historical R01-R03 results remain associated with the
+original benchmark and must not be relabeled as V2 results.
+
+The revised benchmark is for development experiments,
+not independent final evaluation.

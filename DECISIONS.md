@@ -801,3 +801,21 @@ Development workflow:
 Continue the current ChatGPT conversation until its
 practical limit, using persistent project documentation
 to support future conversation continuity.
+
+## D030 - Freeze Development Benchmark V2
+
+Status: ACTIVE
+
+Preserve the historical benchmark unchanged.
+
+Use development-questions-v2.jsonl for upcoming
+controlled oracle experiments and R04 development.
+
+Use development-v2-manifest.json to verify integrity.
+
+Unsupported labels remain provisional.
+
+Do not compare V2 metrics directly against historical
+V1 metrics without a controlled reevaluation.
+
+Any future benchmark corrections require a new version.

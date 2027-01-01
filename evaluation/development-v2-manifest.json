@@ -1,0 +1,39 @@
+{
+  "benchmark_version": "development-v2",
+  "status": "frozen_for_controlled_experiments",
+  "dataset_type": "development",
+  "created_date": "2027-01-01",
+  "historical_benchmark": {
+    "path": "evaluation/independent-questions.jsonl",
+    "sha256": "3b7e74c7c6ca9d1f59efe7da131e25989f125836c45a768103d20a5f7b6fe096"
+  },
+  "revised_benchmark": {
+    "path": "evaluation/development-questions-v2.jsonl",
+    "sha256": "d36c4c310b8152e84b608218a9cb75bbfb3379d56095d940e249b86ba3a5139b"
+  },
+  "statistics": {
+    "total_questions": 40,
+    "answerable": 30,
+    "unsupported": 10,
+    "numerical": 10,
+    "multiple": 10,
+    "fact": 10,
+    "unanswerable": 10
+  },
+  "verification": {
+    "source_reviewed": 30,
+    "provisional_unsupported": 10,
+    "document_scope_revisions": 8,
+    "budget_unit_revisions": 5,
+    "structural_validation": "PASS"
+  },
+  "limitations": [
+    "Not an independent held-out benchmark",
+    "Unsupported labels remain provisional",
+    "Answerable references concentrated on four primary PDF pages",
+    "Education Strategic Plan has no direct reference questions",
+    "Budget evidence requires cross-page context",
+    "Unit-aware evaluation implementation remains pending",
+    "Historical R01-R03 metrics are not directly comparable with V2"
+  ]
+}
