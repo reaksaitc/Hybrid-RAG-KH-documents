@@ -1,0 +1,11 @@
+services:
+  rag-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.enhanced
+    environment:
+      RERANKER_CACHE_DIR: /models/reranker
+      HF_HUB_OFFLINE: "1"
+      PYTHONUTF8: "1"
+    volumes:
+      - ./.venv/reranker-cache:/models/reranker

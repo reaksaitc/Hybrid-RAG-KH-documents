@@ -1,0 +1,64 @@
+{
+  "checkpoint": "R03",
+  "dataset_type": "development",
+  "total_questions": 40,
+  "answerable_questions": 30,
+  "unsupported_questions": 10,
+  "configurations": {
+    "R01": {
+      "candidate_k": 10,
+      "evidence_k": 3,
+      "total_questions": 40,
+      "total_seconds": 174.937,
+      "mean_latency_seconds": 4.372,
+      "answerable_questions": 30,
+      "unsupported_questions": 10,
+      "candidate_page_hit_at_10": 0.8666666666666667,
+      "selected_evidence_page_hit": 0.6,
+      "citation_page_hit": 0.36666666666666664,
+      "false_abstention_rate": 0.3,
+      "correct_abstention_rate": 0.6,
+      "numeric_reference_match": 0.15384615384615385,
+      "inference_errors": 3
+    },
+    "R02": {
+      "total_questions": 40,
+      "candidate_k": 10,
+      "evidence_k": 3,
+      "candidate_page_hit_at_10": 0.9666666666666667,
+      "selected_evidence_page_hit": 0.8333333333333334,
+      "citation_page_hit": 0.5333333333333333,
+      "false_abstention_rate": 0.23333333333333334,
+      "correct_abstention_rate": 0.5,
+      "numeric_reference_match": 0.15384615384615385,
+      "inference_errors": 0,
+      "mean_generation_seconds": 3.91,
+      "mean_reranking_seconds": 4.37,
+      "evaluation_seconds": 156.479
+    },
+    "R03": {
+      "configuration": "R03",
+      "enhanced_grounding": true,
+      "total_questions": 40,
+      "candidate_k": 10,
+      "evidence_k": 3,
+      "candidate_page_hit_at_10": 0.9666666666666667,
+      "selected_evidence_page_hit": 0.8333333333333334,
+      "citation_page_hit": 0.4666666666666667,
+      "false_abstention_rate": 0.3333333333333333,
+      "correct_abstention_rate": 0.7,
+      "numeric_reference_match": 0.15384615384615385,
+      "inference_errors": 0,
+      "mean_generation_seconds": 3.132,
+      "mean_reranking_seconds": 4.37,
+      "evaluation_seconds": 125.401
+    }
+  },
+  "limitations": [
+    "Original source verification incomplete",
+    "Benchmark used for iterative development",
+    "Historical results precede retry-control correction",
+    "Not independent held-out evaluation",
+    "Docker targeted answer correctness test failed"
+  ]
+}

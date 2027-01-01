@@ -10,6 +10,8 @@ from urllib.request import Request, urlopen
 from retrieve import BACKENDS, ROOT, rank, read_jsonl
 from config import OLLAMA_BASE_URL
 from context_filter import filter_passages
+from question_intent import detect_intent
+from numeric_grounding import validate_percentage_association
 
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
@@ -504,7 +506,29 @@ NUMERIC_FOCUSED_RETRY = (
 )
 
 
-def generate(model, question, passages):
+def generate(model, question, passages, enhanced=False):
+
+    def validation_issue(answer, sources):
+        issue = numeric_issue(question, answer, sources)
+
+        if issue:
+            return issue
+
+        if enhanced:
+            supported = validate_percentage_association(
+                question, answer, sources
+            )
+
+            if supported is False:
+                return (
+                    "The answer has an incorrect or incomplete "
+                    "attribute-value association. Match every "
+                    "requested attribute with its own percentage "
+                    "and year. Abstain if evidence is insufficient."
+                )
+
+        return None
+
     passages = matching_money_passages(question, passages)
 
     if not passages:
@@ -516,7 +540,7 @@ def generate(model, question, passages):
         or percentage_sentence(question, passages)
     )
 
-    if direct and not numeric_issue(question, *direct):
+    if direct and not validation_issue(*direct):
         return direct
 
     # Improvement 1: Short citation mapping.
@@ -541,7 +565,17 @@ def generate(model, question, passages):
 
     instruction = ""
 
-    if (
+    intent = detect_intent(question) if enhanced else None
+
+    if enhanced and intent == "multiple_values":
+        instruction = (
+            "Return all requested values with their corresponding "
+            "attribute labels and correct units. Do not omit or "
+            "exchange values between attributes. If any requested "
+            "value lacks evidence, abstain."
+        )
+
+    elif (
         ("ភាគរយ" in question or "%" in question)
         and not asks_for_range(question)
     ):
@@ -561,7 +595,7 @@ def generate(model, question, passages):
         )
 
         if parsed:
-            instruction = numeric_issue(question, *parsed)
+            instruction = validation_issue(*parsed)
 
             if not instruction:
                 return parsed
@@ -571,9 +605,14 @@ def generate(model, question, passages):
 
         elif numeric:
             instruction = NUMERIC_RETRY
-
         else:
             break
+
+        if enhanced and intent == "multiple_values":
+            instruction += (
+                " Include every requested value with its "
+                "corresponding attribute label."
+            )
 
     # Do not accept an extracted numerical sentence solely
     # because its numbers appear in the retrieved passages.

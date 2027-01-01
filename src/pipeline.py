@@ -9,6 +9,7 @@ from pathlib import Path
 from retrieve import read_jsonl, rank
 from rerank import select_candidates, section_aware_rank
 from answer import generate, ABSTAIN, asks_for_number
+from semantic_rerank import semantic_rerank
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,10 @@ DATASET = ROOT / "data/processed/passages.jsonl"
 
 
 def _ask_once(question, passages, model="qwen2.5:3b",
-              candidate_k=10, evidence_k=3):
+              candidate_k=10, evidence_k=3, configuration="R01"):
+
+    if configuration not in ("R01", "R03"):
+        raise ValueError("Unsupported configuration")
 
     if not question.strip():
         raise ValueError("Question cannot be empty")
@@ -37,6 +41,13 @@ def _ask_once(question, passages, model="qwen2.5:3b",
         top_k=candidate_k
     )
 
+    reranking = None
+
+    if configuration == "R03":
+        candidates, reranking = semantic_rerank(
+            question, candidates
+        )
+
     evidence = [
         passage
         for passage, _ in candidates[:evidence_k]
@@ -45,7 +56,8 @@ def _ask_once(question, passages, model="qwen2.5:3b",
     answer, sources = generate(
         model,
         question,
-        evidence
+        evidence,
+        enhanced=(configuration == "R03")
     )
 
     if (
@@ -56,7 +68,8 @@ def _ask_once(question, passages, model="qwen2.5:3b",
         answer, sources = generate(
             model,
             question,
-            evidence[:1]
+            evidence[:1],
+            enhanced=(configuration == "R03")
         )
 
     if answer != ABSTAIN:
@@ -69,6 +82,8 @@ def _ask_once(question, passages, model="qwen2.5:3b",
             else "answered"
         ),
         "error": None,
+        "configuration": configuration,
+        "reranking": reranking,
         "question": question,
         "answer": answer,
         "sources": sources,
@@ -79,7 +94,8 @@ def _ask_once(question, passages, model="qwen2.5:3b",
 
 
 def ask(question, passages, model="qwen2.5:3b",
-        candidate_k=10, evidence_k=3):
+        candidate_k=10, evidence_k=3,
+        configuration="R01"):
     """Run the pipeline with bounded recovery for inference failures."""
 
     for attempt in range(2):
@@ -89,7 +105,8 @@ def ask(question, passages, model="qwen2.5:3b",
                 passages,
                 model,
                 candidate_k,
-                evidence_k
+                evidence_k,
+                configuration
             )
 
             result["attempts"] = attempt + 1
@@ -109,6 +126,8 @@ def ask(question, passages, model="qwen2.5:3b",
 
         return {
             "status": "error",
+            "configuration": configuration,
+            "reranking": None,
             "error": error,
             "question": question,
             "answer": "",
@@ -125,6 +144,11 @@ def main():
     parser.add_argument("--model", default="qwen2.5:3b")
     parser.add_argument("--candidate-k", type=int, default=10)
     parser.add_argument("--evidence-k", type=int, default=3)
+    parser.add_argument(
+        "--configuration",
+        choices=["R01", "R03"],
+        default="R01"
+    )
     args = parser.parse_args()
 
     passages = read_jsonl(DATASET)
@@ -136,9 +160,11 @@ def main():
         passages,
         args.model,
         args.candidate_k,
-        args.evidence_k
+        args.evidence_k,
+        args.configuration
     )
 
+    print("CONFIGURATION:", result["configuration"])
     print("\nSTATUS:", result["status"])
     print("ATTEMPTS:", result["attempts"])
 

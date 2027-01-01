@@ -81,6 +81,22 @@ col3.metric("Passages", len(passages))
 with st.sidebar:
     st.header("System configuration")
 
+    configuration = st.selectbox(
+        "RAG configuration",
+        ["R01", "R03"],
+        format_func=lambda value: {
+            "R01": "R01 - Lightweight Hybrid RAG",
+            "R03": "R03 - Enhanced Hybrid RAG"
+        }[value],
+        on_change=clear_answer
+    )
+
+    if configuration == "R03":
+        st.info(
+            "Enhanced semantic reranking and numerical "
+            "grounding. Higher memory and latency requirements."
+        )
+
     scope = st.selectbox(
         "Document scope",
         ["All documents"] + list(documents),
@@ -94,6 +110,13 @@ with st.sidebar:
     st.markdown("**Lexical:** Character trigrams")
     st.markdown("**Embedding:** BGE-M3")
     st.markdown("**Reranking:** Section + page diversity")
+
+    if configuration == "R03":
+        st.markdown("**Semantic reranker:** BGE Reranker V2 M3")
+        st.markdown("**Numerical grounding:** Enhanced")
+    else:
+        st.markdown("**Semantic reranker:** Disabled")
+        st.markdown("**Numerical grounding:** Standard")
     st.markdown(f"**Candidates:** {CANDIDATE_K}")
     st.markdown(f"**Evidence budget:** {EVIDENCE_K}")
     st.markdown(f"**Generator:** `{MODEL}`")
@@ -154,7 +177,8 @@ if submitted:
                     selected,
                     model=MODEL,
                     candidate_k=CANDIDATE_K,
-                    evidence_k=EVIDENCE_K
+                    evidence_k=EVIDENCE_K,
+                    configuration=configuration
                 )
 
                 result["latency"] = (
@@ -172,6 +196,23 @@ if result is not None:
     st.divider()
     st.subheader("Answer")
     st.caption(result["question"])
+    st.caption(
+        f"Configuration: {result['configuration']}"
+    )
+
+    reranking = result.get("reranking")
+
+    if reranking:
+        with st.expander("Semantic reranking diagnostics"):
+            st.write("Model:", reranking["model"])
+            st.metric(
+                "Model loading",
+                f"{reranking['loading_seconds']:.2f}s"
+            )
+            st.metric(
+                "Reranking inference",
+                f"{reranking['inference_seconds']:.2f}s"
+            )
 
     status = result["status"]
 
