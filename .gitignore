@@ -3,3 +3,10 @@ __pycache__/
 *.py[cod]
 /data/pdfs/
 /data/processed/
+
+# Local detailed research reports
+/evaluation/results/enhanced-grounding-e2e.json
+/evaluation/results/evidence-k3.json
+/evaluation/results/evidence-k5.json
+/evaluation/results/evidence-k8.json
+/evaluation/results/semantic-reranking-e2e.json

@@ -426,3 +426,21 @@ Observed failure causes:
 
 The current research checkpoint must retain these
 limitations explicitly.
+
+## R03 Checkpoint Publication
+
+- [x] R03 research checkpoint committed.
+- [x] Remote reaksa branch synchronized.
+- [x] Annotated tag r03-research-v1 published.
+- [x] Aggregate evaluation metrics preserved.
+- [x] Raw evaluation reports excluded from Git.
+
+Checkpoint commit: 62ef697
+Checkpoint tag: r03-research-v1
+
+PCC-01 status: COMPLETED.
+
+Next active research task:
+Phase 10.1 - Original source and benchmark verification.
+
+R03 answer-correctness acceptance remains unresolved.

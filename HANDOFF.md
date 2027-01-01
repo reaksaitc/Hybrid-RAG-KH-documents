@@ -612,3 +612,20 @@ Keep simple commands and source verification manual.
 
 The established workflow remains:
 Execute -> Send output -> Analyze -> Verify -> Next step.
+
+## Latest Published Checkpoint
+
+Branch: reaksa
+Published research commit: 62ef697
+Published tag: r03-research-v1
+
+Remote synchronization confirmed.
+
+Current continuity checkpoint: COMPLETED.
+
+Next task:
+Phase 10.1 - Original source and benchmark verification.
+
+Continue the existing human-Codex collaboration workflow.
+Do not restart completed experiments.
+Do not treat R03 as the final selected configuration.
