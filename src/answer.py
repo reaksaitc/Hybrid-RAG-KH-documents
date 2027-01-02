@@ -86,6 +86,11 @@ def asks_for_number(question):
 
 
 def build_prompt(question, evidence, instruction=""):
+    # Keep the monetary format contract even when a retry replaces instruction.
+    monetary_instruction = (
+        MONETARY_RETRY if _monetary_requirements(question)
+        and MONETARY_RETRY not in (instruction or "") else ""
+    )
     return (
         "Answer the Khmer question using only the facts stated in the passages. "
         "Return JSON with keys answer, citations, and answerable. "
@@ -101,6 +106,7 @@ def build_prompt(question, evidence, instruction=""):
         "and return empty citations. "
         "Citations must be a list of passage IDs that directly support the answer. "
         + (instruction + " " if instruction else "")
+        + (monetary_instruction + " " if monetary_instruction else "")
         + "\n"
         + json.dumps(
             {
@@ -230,24 +236,26 @@ def extract_answer(model, question, passages):
     return None
 
 
-def parse_result(result, evidence, question):
-    if not isinstance(result, dict) or result.get("answerable") is False:
-        return None
+def _response_rejection(result, evidence, question):
+    """Explain parser rejection without changing the public parse return type."""
+    if not isinstance(result, dict):
+        return "response_not_object"
+    if result.get("answerable") is False:
+        return "model_unanswerable"
+    if "answerable" not in result:
+        return "missing_answerable"
+    if result["answerable"] is not True:
+        return "answerable_not_boolean_true"
 
     answer = result.get("answer")
     citations = result.get("citations")
 
-    if (
-        not isinstance(answer, str)
-        or not answer.strip()
-        or not isinstance(citations, list)
-        or not citations
-        or any(
-            not isinstance(key, str) or key not in evidence
-            for key in citations
-        )
-    ):
-        return None
+    if not isinstance(answer, str) or not answer.strip():
+        return "invalid_answer"
+    if not isinstance(citations, list) or not citations:
+        return "invalid_citations"
+    if any(not isinstance(key, str) or key not in evidence for key in citations):
+        return "unknown_or_invalid_citation_id"
 
     answer = answer.strip()
 
@@ -259,18 +267,20 @@ def parse_result(result, evidence, question):
         )
     )
 
-    if (
-        (
-            not re.search(r"[\u1780-\u17B3]", answer)
-            and not percentage_only
-        )
-        or echoes_question(answer, question)
-    ):
+    if not re.search(r"[\u1780-\u17B3]", answer) and not percentage_only:
+        return "answer_not_khmer"
+    if echoes_question(answer, question):
+        return "question_echo"
+    return None
+
+
+def parse_result(result, evidence, question):
+    if _response_rejection(result, evidence, question):
         return None
 
-    return answer, [
+    return result["answer"].strip(), [
         evidence[key]
-        for key in dict.fromkeys(citations)
+        for key in dict.fromkeys(result["citations"])
     ]
 
 
@@ -278,6 +288,92 @@ MONEY_UNITS = {
     "ដុល្លារ": r"ដុល្លារ|USD|\$",
     "រៀល": r"រៀល|KHR|៛",
 }
+
+MONETARY_INITIAL = (
+    "For this single-value monetary question, return only the supported monetary "
+    "amount with its correct currency and magnitude unit. Do not unnecessarily "
+    "repeat document-period years, strategy identifiers, question wording or "
+    "interrogative words. Abstain if the evidence is insufficient."
+)
+MONETARY_RETRY = (
+    "For monetary answers, explicitly state the requested currency and any "
+    "explicitly requested magnitude unit beside the supported amount, using "
+    "units stated in the cited evidence. Never infer missing units or convert "
+    "currencies or scales. Preserve every requested value and relationship "
+    "for range or multiple-value questions."
+)
+_MONETARY_UNIT = re.compile(
+    r"(?<![a-z])(?:(?P<scale>លាន\s*លាន|ពាន់\s*លាន|ប៊ីលាន|ពាន់|លាន|"
+    r"trillions?|billions?|millions?|thousands?)\s*)?"
+    r"(?P<currency>រៀល|៛|ដុល្លារ|\$|khr|riels?|usd|(?:us\s*)?dollars?)(?![a-z])"
+)
+_SCALE_NAMES = {"ពាន់": "thousand", "លាន": "million", "ពាន់លាន": "billion",
+                "ប៊ីលាន": "billion", "លានលាន": "trillion"}
+MONETARY_FORMAT_RETRIES = {
+    "missing_monetary_currency": "The monetary amount lacks an explicit requested currency beside it. " + MONETARY_RETRY,
+    "mismatched_monetary_currency": "The monetary answer uses an incorrect or unexpected currency. " + MONETARY_RETRY,
+    "missing_monetary_magnitude": "The monetary amount lacks its explicitly requested magnitude unit. " + MONETARY_RETRY,
+    "mismatched_monetary_magnitude": "The monetary answer uses an incorrect magnitude unit. " + MONETARY_RETRY,
+}
+
+
+def _monetary_text(text):
+    text = unicodedata.normalize("NFKC", text).translate(KHMER_DIGITS).casefold()
+    return re.sub(r"\s+", " ", re.sub(r"[\u200b\u200c\u200d\ufeff]", "", text))
+
+
+def _monetary_units(text, *, amounts_only=False):
+    text = _monetary_text(text)
+    amounts = list(NUMBER_RE.finditer(text)) if amounts_only else []
+    units = set()
+    for match in _MONETARY_UNIT.finditer(text):
+        if amounts_only and not any(
+            (n.end() <= match.start() and re.fullmatch(r"\s*[(\[]?\s*", text[n.end():match.start()]))
+            or (match.end() <= n.start() and re.fullmatch(r"[\s()\[\]:៖=]*", text[match.end():n.start()]))
+            for n in amounts
+        ):
+            continue
+        currency = match["currency"]
+        currency = "KHR" if currency in {"រៀល", "៛", "khr", "riel", "riels"} else "USD"
+        scale = re.sub(r"\s", "", match["scale"] or "")
+        scale = _SCALE_NAMES.get(scale, scale.rstrip("s")) or None
+        units.add((currency, scale))
+    return units
+
+
+def _monetary_requirements(question):
+    return _monetary_units(question) if asks_for_number(question) else set()
+
+
+def _monetary_format_issue(question, answer):
+    """Format only: no conversion, scale arithmetic or strategy entailment."""
+    required = _monetary_requirements(question)
+    if not required:
+        return None
+    stated = _monetary_units(answer)
+    actual = _monetary_units(answer, amounts_only=True)
+    currencies = {currency for currency, _ in required}
+    if {currency for currency, _ in stated} - currencies:
+        return MONETARY_FORMAT_RETRIES["mismatched_monetary_currency"]
+    if currencies - {currency for currency, _ in actual}:
+        return MONETARY_FORMAT_RETRIES["missing_monetary_currency"]
+    for currency, scale in required:
+        if scale is None:
+            continue
+        scales = {unit for cur, unit in actual if cur == currency}
+        if scales - {None, scale}:
+            return MONETARY_FORMAT_RETRIES["mismatched_monetary_magnitude"]
+        if scale not in scales or None in scales:
+            return MONETARY_FORMAT_RETRIES["missing_monetary_magnitude"]
+    return None
+
+
+def _numeric_rejection_reason(issue):
+    for reason, instruction in MONETARY_FORMAT_RETRIES.items():
+        if issue == instruction:
+            return reason
+    return {UNSUPPORTED_RETRY: "unsupported_numerical_value", NUMERIC_RETRY: "missing_requested_number",
+            RANGE_RETRY: "incomplete_range"}.get(issue)
 
 
 def matching_money_passages(question, passages):
@@ -385,7 +481,7 @@ def numeric_issue(question, answer, citations):
     elif asks_for_range(question) and len(values) < 2:
         return RANGE_RETRY
 
-    return None
+    return _monetary_format_issue(question, answer)
 
 
 def percentage_sentence(question, passages):
@@ -561,6 +657,7 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
         record(
             "standard_numerical_validation",
             status="failed" if issue else "passed", reason=issue,
+            rejection_reason=_numeric_rejection_reason(issue),
         )
 
         if issue:
@@ -675,6 +772,7 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
         instruction = ""
 
         intent = detect_intent(question) if enhanced else None
+        monetary = _monetary_requirements(question)
 
         if enhanced and intent == "multiple_values":
             instruction = (
@@ -683,6 +781,11 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
                 "exchange values between attributes. If any requested "
                 "value lacks evidence, abstain."
             )
+
+        elif (len({currency for currency, _ in monetary}) == 1
+              and len({scale for _, scale in monetary if scale is not None}) <= 1
+              and detect_intent(question) == "single_value"):
+            instruction = MONETARY_INITIAL
 
         elif (
             ("ភាគរយ" in question or "%" in question)
@@ -698,7 +801,8 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
 
         for _ in range(2):
             attempt = _ + 1
-            record("attempt_started", instruction=instruction)
+            record("attempt_started", instruction=instruction,
+                   monetary_format_instruction=MONETARY_RETRY if monetary else None)
             operation = "model_generation"
             if diagnostics is None:
                 response = ask_model(model, question, filtered_evidence, instruction)
@@ -708,6 +812,7 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
                 )
             operation = "response_parsing"
             parsed = parse_result(response, evidence, question)
+            parse_rejection = _response_rejection(response, evidence, question) if not parsed else None
             if diagnostics is not None:
                 record(
                     "response_parsed", decoded_response=response,
@@ -717,13 +822,11 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
                     parsed_citation_ids=(response.get("citations")
                                          if isinstance(response, dict) else None),
                     status="passed" if parsed else "failed",
+                    rejection_reason=parse_rejection,
                 )
 
             if not parsed:
-                last_rejection = (
-                    "model_unanswerable" if isinstance(response, dict)
-                    and response.get("answerable") is False else "invalid_response"
-                )
+                last_rejection = parse_rejection or "invalid_response"
                 for event in ("standard_numerical_validation", "enhanced_grounding_validation"):
                     record(event, status="skipped", reason="response_not_parsed")
 
