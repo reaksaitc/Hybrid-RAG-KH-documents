@@ -13,6 +13,7 @@ from config import OLLAMA_BASE_URL
 from context_filter import filter_passages
 from question_intent import detect_intent
 from numeric_grounding import validate_percentage_association
+from document_scope import monetary_year_filter
 
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
@@ -280,7 +281,7 @@ MONEY_UNITS = {
 
 
 def matching_money_passages(question, passages):
-    """Require the requested currency and explicit years in the same passage."""
+    """Require explicit currency and document-aware passage year constraints."""
 
     units = [
         pattern
@@ -295,6 +296,7 @@ def matching_money_passages(question, passages):
         r"ឆ្នាំ(?:សិក្សា)?\s*([0-9]{4})",
         question.translate(KHMER_DIGITS),
     )
+    matches_years = monetary_year_filter(question, years)
 
     return [
         passage
@@ -303,7 +305,7 @@ def matching_money_passages(question, passages):
             re.search(pattern, passage["text"], re.I)
             for pattern in units
         )
-        and set(years) <= numbers(passage["text"])
+        and matches_years(passage, numbers(passage["text"]))
     ]
 
 
