@@ -74,6 +74,7 @@ _IMPLEMENTATIONS = (
     "src/rerank.py", "src/semantic_rerank.py", "src/semantic_worker.py",
     "src/context_filter.py", "src/question_intent.py", "src/numeric_grounding.py",
     "src/config.py", "requirements-runtime.txt", "requirements-enhanced.txt",
+    "src/document_scope.py", "src/monetary_extraction.py", "data/sources.json",
 )
 _SCALAR_STATUSES = {"correct", "incorrect_value", "incorrect_unit", "missing_unit", "missing_value"}
 _FORBIDDEN = {"reference_answer", "expected_numeric_value", "expected_unit",
@@ -248,7 +249,18 @@ def _production_services():
     return SimpleNamespace(**{name: getattr(pipeline, name) for name in (
         "rank", "section_aware_rank", "select_candidates", "semantic_rerank",
         "generate", "verify_answer", "asks_for_number", "ABSTAIN",
+        "scope_ranked_results",
     )}, sleep=time.sleep)
+
+
+def _retrieval_scope(question, ranked, services):
+    # New production dependency is injectable. Older service bundles remain
+    # compatible and use the same pure helper, without loading inference services.
+    scope = getattr(services, "scope_ranked_results", None)
+    if scope is None:
+        sys.path.insert(0, str(ROOT / "src"))
+        from document_scope import scope_ranked_results as scope
+    return scope(question, ranked)
 
 
 def _model_data(value):
@@ -280,6 +292,7 @@ def _infer(question, configuration, passages, services):
     for transport_number in range(1, 3):
         attempt_started = time.perf_counter()
         attempt = {"number": transport_number, "ranked_ids": [], "ranked_metadata": [], "section_ranked_ids": [],
+                   "document_scope": None, "scoped_ranked_ids": [],
                    "candidates": [], "reranked_candidates": [], "initial_evidence": [],
                    "initial_evidence_ids": [], "generation_calls": [], "pre_verifier": None,
                    "verifier": {"execution": "skipped", "outcome": "not_applicable", "supported": None,
@@ -297,6 +310,19 @@ def _infer(question, configuration, passages, services):
                 attempt["ranked_metadata"] = [{"score": score, **{key: deepcopy(p[key]) for key in
                     ("passage_id", "document_id", "document_title", "source_url", "pdf_page", "source_pages", "original_passage_ids") if key in p}}
                     for p, score in ranked]
+                ranked, attempt["document_scope"] = _retrieval_scope(question, ranked, services)
+                attempt["scoped_ranked_ids"] = [p["passage_id"] for p, _ in ranked]
+                if not ranked and attempt["document_scope"]["status"] in {"resolved", "version_conflict"}:
+                    elapsed = time.perf_counter() - stage_started
+                    totals[stage] += elapsed
+                    attempt["stages"][stage] = {"status": "passed", "seconds": elapsed}
+                    abstention_reason = "document_scope_empty"
+                    for name in ("reranking", "generation", "verification"):
+                        attempt["stages"][name] = {"status": "skipped", "seconds": 0.0,
+                                                  "reason": abstention_reason}
+                    attempt["verifier"].update(outcome="skipped", reason=abstention_reason)
+                    final_answer, final_sources, final_error = services.ABSTAIN, [], None
+                    break
                 ranked = services.section_aware_rank(question, ranked)
                 attempt["section_ranked_ids"] = [p["passage_id"] for p, _ in ranked]
                 candidates = services.select_candidates(ranked, top_k=10)

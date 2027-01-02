@@ -1,4 +1,4 @@
-"""Conservative document-period support ONLY for monetary evidence filtering.
+"""Conservative registered document identity and publication-period support.
 
 Registry IDs and publication ranges come from data/sources.json, resolved from
 this module's location. The bilingual table supplies title aliases, not IDs or
@@ -15,6 +15,7 @@ Missing/ambiguous registry or metadata retains passage-text year requirements.
 Explicit Khmer/English observation years, including range endpoints and years
 also appearing in the document period, remain text requirements by occurrence.
 Currency checking and numerical token extraction stay in answer.py.
+Retrieval scoping has its own stricter policy; monetary_year_filter is unchanged.
 """
 
 import json
@@ -85,7 +86,10 @@ def _load_registry():
                 ending = r"(?![a-z])" if compact and compact[-1].isascii() else ""
                 patterns.append(re.compile(boundary + r"\s*".join(map(re.escape, compact)) + ending))
             registry[row["id"]] = {"period": period, "patterns": patterns,
-                "urls": {row[k] for k in ("url", "download_url") if isinstance(row.get(k), str)}}
+                "urls": {row[k] for k in ("url", "download_url") if isinstance(row.get(k), str)},
+                "retrieval_valid": row["id"] == row["id"].strip() and all(
+                    key not in row or (isinstance(row[key], str) and row[key].startswith(("https://", "http://")))
+                    for key in ("url", "download_url"))}
         return registry
     except (OSError, ValueError, TypeError):
         return {}
@@ -101,6 +105,126 @@ def _scope(text, registry):
                 if period:
                     periods.add((identity, period.groups(), period.start(), period.end()))
     return identities, periods
+
+
+_UNCERTAIN_RETRIEVAL = re.compile(
+    r"ប្រៀបធៀប|ធៀបនឹង|ខុសគ្នា|លើកលែង|ក្រៅពី|មិន|ឬ|ប្រហែល|ណាមួយ|មួយណា|"
+    r"ឯកសារផ្សេង|ផែនការផ្សេង|ជំនួស|ស្រដៀង|ដូចគ្នា|ខុសពី|កុំ|"
+    r"\b(?:compar\w*|versus|vs|unlike|differ\w*|similar\w*|between|exclud\w*|exclusions?|except|"
+    r"without|not|outside|or|either|whether|perhaps|maybe|possibly|uncertain|ambiguous|"
+    r"alternativ\w*|instead|ignor\w*|omit\w*|skip\w*|avoid\w*|never|discard\w*|disregard\w*|cannot)\b|"
+    r"\b\w+n['’]t\b|"
+    r"\b(?:other\s+than|rather\s+than|relative\s+to|apart\s+from|one\s+of|another\s+(?:document|plan)|"
+    r"other\s+(?:document|plan)|which\s+(?:document|plan|version|edition))\b"
+)
+_RETRIEVAL_PERIOD_AFTER = re.compile(
+    r"\s*(?:\(\s*)?(?:ឆ្នាំ\s*|(?:publication|document)\s+period\s*[:៖]?\s*)?"
+    r"([0-9]{4})\s*-\s*([0-9]{4})(?![0-9])"
+)
+_RETRIEVAL_VERSION_AFTER = re.compile(
+    r"\s*(?:\(\s*)?(?:ឆ្នាំ\s*|(?:publication|document)\s+period\s*[:៖]?\s*)?"
+    r"(?:[0-9]{4}(?![0-9])|(?:version|edition|revision|draft)\b)"
+)
+_RETRIEVAL_VERSION_GAP = re.compile(r"(?:[\s,;:៖។()[\]]|\.(?=\s|$)|\bkhmer\b)*")
+
+
+def _retrieval_versions(text, entry):
+    """Inspect attached versions, including punctuated tails after a period.
+
+    Only punctuation and the registered '(Khmer)' language annotation may
+    separate version expressions. Ordinary prose/observation years end this
+    attachment grammar. This does not change monetary publication exemptions.
+    """
+    periods, unsupported = set(), False
+    for pattern in entry["patterns"]:
+        for match in pattern.finditer(text):
+            suffix = text[match.end():]
+            while True:
+                suffix = suffix[_RETRIEVAL_VERSION_GAP.match(suffix).end():]
+                attached = _RETRIEVAL_PERIOD_AFTER.match(suffix)
+                if attached:
+                    periods.add(attached.groups())
+                    suffix = suffix[attached.end():]
+                    continue
+                if _RETRIEVAL_VERSION_AFTER.match(suffix):
+                    unsupported = True
+                break
+    return periods, unsupported
+
+
+def scope_ranked_results(question, results):
+    """Scope ranked pairs using question text and registered passage identity only.
+
+    Resolution states (never alter the input or passage objects/scores/order):
+    * registry_unavailable / unresolved_registry: retain global results when
+      registry identity or the target's registered period/URLs is unreliable.
+    * unscoped / uncertain / multiple_documents: retain global results for no
+      explicit title, comparative/exclusionary/ambiguous references, or multiple
+      registered identities (including indistinguishable registered versions).
+    * version_conflict: a unique explicit title with a conflicting attached
+      publication period returns EMPTY, never a different registered version.
+    * resolved: retain only the target ID with a recognized matching title AND
+      registered title period. Conflicting recognized URLs or malformed supplied
+      URL metadata reject a passage. Missing/unknown URLs alone do not establish
+      or contradict identity. No valid passage means EMPTY, without global fallback.
+
+    Publication periods follow a title through punctuation or '(Khmer)',
+    optionally introduced by 'ឆ្នាំ' / 'publication/document period'. All attached
+    version tails are inspected in questions AND passage titles. An unsupported
+    version expression stays uncertain/global. Observation years and generic
+    topics do not identify a document. Diagnostics
+    contain no benchmark/reference data and are JSON-serializable.
+    """
+    def finish(status, reason, retained, target=None):
+        return retained, {"status": status, "target_document_id": target, "reason": reason,
+                          "input_count": len(results), "retained_count": len(retained),
+                          "excluded_count": len(results) - len(retained)}
+
+    registry = _load_registry()
+    if not registry:
+        return finish("registry_unavailable", "missing_or_malformed_registry", results)
+    text = _normalize(question)
+    identities, _ = _scope(text, registry)
+    if not identities:
+        return finish("unscoped", "no_explicit_registered_title", results)
+    if _UNCERTAIN_RETRIEVAL.search(text):
+        return finish("uncertain", "comparative_exclusionary_or_ambiguous_reference", results)
+    if len(identities) != 1:
+        return finish("multiple_documents", "multiple_registered_identities", results)
+    target = next(iter(identities))
+    registered = registry[target]
+    if (not registered.get("retrieval_valid", True) or registered["period"] is None or not registered["patterns"]
+            or any(not url.startswith(("https://", "http://")) for url in registered["urls"])):
+        return finish("unresolved_registry", "unreliable_target_registry_metadata", results)
+    attached_periods, unsupported_version = _retrieval_versions(text, registered)
+    if any(period != registered["period"] for period in attached_periods):
+        return finish("version_conflict", "explicit_publication_period_conflicts_with_registry", [], target)
+    if unsupported_version:
+        return finish("uncertain", "unsupported_attached_document_version", results)
+
+    retained = []
+    for item in results:
+        passage, _ = item
+        if passage.get("document_id") != target:
+            continue
+        title = passage.get("document_title")
+        if not isinstance(title, str):
+            continue
+        normalized_title = _normalize(title)
+        title_ids, _ = _scope(normalized_title, registry)
+        title_periods, unsupported_title = _retrieval_versions(normalized_title, registered)
+        if (title_ids != {target} or not title_periods or unsupported_title
+                or any(period != registered["period"] for period in title_periods)):
+            continue
+        url = passage.get("source_url")
+        if url is not None and (not isinstance(url, str) or not url.startswith(("https://", "http://"))):
+            continue
+        url_ids = {identity for identity, entry in registry.items() if url in entry["urls"]}
+        if url_ids - {target}:
+            continue
+        retained.append(item)
+    return finish("resolved", "target_passages_retained" if retained else "no_valid_target_passages",
+                  retained, target)
 
 
 def monetary_year_filter(question, legacy_years):

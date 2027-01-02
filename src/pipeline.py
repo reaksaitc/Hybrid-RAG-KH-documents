@@ -10,6 +10,7 @@ from retrieve import read_jsonl, rank
 from rerank import select_candidates, section_aware_rank
 from answer import generate, ABSTAIN, asks_for_number
 from semantic_rerank import semantic_rerank
+from document_scope import scope_ranked_results
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,14 @@ def _ask_once(question, passages, model="qwen2.5:3b",
         [question],
         backend="hybrid"
     )[0]
+
+    results, document_scope = scope_ranked_results(question, results)
+    if not results and document_scope["status"] in {"resolved", "version_conflict"}:
+        return {
+            "status": "abstained", "error": None, "configuration": configuration,
+            "reranking": None, "question": question, "answer": ABSTAIN, "sources": [],
+            "candidates": [], "evidence": [], "document_scope": document_scope
+        }
 
     results = section_aware_rank(question, results)
 
@@ -88,7 +97,8 @@ def _ask_once(question, passages, model="qwen2.5:3b",
         "answer": answer,
         "sources": sources,
         "candidates": candidates,
-        "evidence": evidence
+        "evidence": evidence,
+        "document_scope": document_scope
     }
 
 
