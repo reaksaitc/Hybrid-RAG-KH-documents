@@ -37,6 +37,7 @@ class TestMonetaryContextPreservation(unittest.TestCase):
                      "សេចក្តីពន្យល់បន្ថែម។")}
         self.enterContext(patch("answer.urlopen", side_effect=AssertionError("live inference forbidden")))
         self.model = self.enterContext(patch("answer.ask_model", side_effect=lambda *a, **k: response()))
+        self.enterContext(patch("answer.extract_strategy_budget", return_value=None))
 
     @staticmethod
     def context_event(events):

@@ -14,6 +14,7 @@ from context_filter import filter_passages
 from question_intent import detect_intent
 from numeric_grounding import validate_percentage_association
 from document_scope import monetary_year_filter
+from monetary_extraction import extract_strategy_budget
 
 
 ABSTAIN = "រកមិនឃើញភស្តុតាងគ្រប់គ្រាន់ក្នុងឯកសារដើម្បីឆ្លើយសំណួរនេះទេ។"
@@ -713,6 +714,7 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
             ("subject_headcount", subject_headcount),
             ("direct_headcount", direct_headcount),
             ("percentage_sentence", percentage_sentence),
+            ("extract_strategy_budget", extract_strategy_budget),
         ):
             direct = extractor(question, passages)
             if direct:
