@@ -4,6 +4,7 @@ import sys
 import json
 import math
 import subprocess
+import time
 
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -13,6 +14,8 @@ from config import OLLAMA_BASE_URL
 
 WORKER = Path(__file__).with_name("semantic_worker.py")
 TIMEOUT = 300
+_UNLOAD_POLL_INTERVAL = 0.5
+_UNLOAD_POLL_BUDGET = 30.0
 
 
 def unload_ollama_model(model):
@@ -35,9 +38,15 @@ def unload_ollama_model(model):
 def loaded_ollama_models():
     """Return currently loaded Ollama model names."""
 
+    return _query_loaded_ollama_models(timeout=30)
+
+
+def _query_loaded_ollama_models(timeout):
+    """Query model names with a caller-supplied HTTP timeout."""
+
     with urlopen(
         f"{OLLAMA_BASE_URL}/api/ps",
-        timeout=30
+        timeout=timeout
     ) as response:
         payload = json.load(response)
 
@@ -48,17 +57,62 @@ def loaded_ollama_models():
 
 
 def release_ollama_memory():
-    """Unload active Ollama models before reranking."""
+    """Request unloading once per initial model, then confirm an empty list.
 
-    for model in loaded_ollama_models():
-        unload_ollama_model(model)
+    The 30-second monotonic polling budget starts AFTER initial discovery and
+    unload requests. It includes status-query time and sleeps (normally 0.5s).
+    Each status request is capped to the remaining budget; late confirmations
+    are rejected. urllib timeouts bound blocking socket operations, not the
+    whole request, so an in-flight request may overrun the deadline before the
+    post-request check runs. HTTP/connection exceptions propagate unchanged.
+
+    Initial discovery retains its 30s HTTP timeout and each unload request its
+    60s timeout; total operation duration can therefore exceed the polling
+    budget. No synchronization with other requests is performed.
+    """
 
     remaining = loaded_ollama_models()
 
-    if remaining:
-        raise RuntimeError(
-            f"Ollama models remain loaded: {remaining}"
-        )
+    if not remaining:
+        return
+
+    for model in dict.fromkeys(remaining):
+        unload_ollama_model(model)
+
+    deadline = time.monotonic() + _UNLOAD_POLL_BUDGET
+
+    while True:
+        budget_left = deadline - time.monotonic()
+
+        if budget_left <= 0:
+            break
+
+        observed = _query_loaded_ollama_models(timeout=min(30, budget_left))
+        checked_at = time.monotonic()
+
+        if checked_at > deadline:
+            raise RuntimeError(
+                f"Ollama unloading confirmation exceeded the "
+                f"{_UNLOAD_POLL_BUDGET:g}s polling budget; "
+                f"last remaining models: {remaining}; late model list: {observed}"
+            )
+
+        remaining = observed
+
+        if not remaining:
+            return
+
+        budget_left = deadline - checked_at
+
+        if budget_left <= 0:
+            break
+
+        time.sleep(min(_UNLOAD_POLL_INTERVAL, budget_left))
+
+    raise RuntimeError(
+        f"Ollama models remain loaded after the "
+        f"{_UNLOAD_POLL_BUDGET:g}s polling budget: {remaining}"
+    )
 
 
 def semantic_rerank(question, candidates):
