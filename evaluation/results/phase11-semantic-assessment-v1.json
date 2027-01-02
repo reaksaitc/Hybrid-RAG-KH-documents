@@ -1,0 +1,776 @@
+{
+  "experiment": "phase-11-full-v1",
+  "benchmark": "development-v2",
+  "implementation_commit": "a287a79",
+  "assessment_method": "ChatGPT semantic review",
+  "approval_status": "project_leader_approved",
+  "source_report": "data\\processed\\oracle-experiments\\full-v1.json",
+  "source_sha256": "b8916610df0cae83a71c1af7df57f2835fccf7805ba148976a12067f0f8bfa3e",
+  "rubric": {
+    "C": "Fully correct",
+    "P": "Partially correct",
+    "W": "Wrong",
+    "A": "Abstained",
+    "E": "Technical error"
+  },
+  "limitations": [
+    "Development benchmark only",
+    "No independent second human reviewer",
+    "Corrected oracle evidence requires source-level review",
+    "No generalization or unanswerable-question claims"
+  ],
+  "metrics": {
+    "E01": {
+      "total": 30,
+      "correct": 8,
+      "partial": 4,
+      "wrong": 7,
+      "abstained": 11,
+      "error": 0,
+      "strict_accuracy": 0.26666666666666666,
+      "weighted_accuracy": 0.3333333333333333
+    },
+    "E02": {
+      "total": 30,
+      "correct": 13,
+      "partial": 2,
+      "wrong": 0,
+      "abstained": 15,
+      "error": 0,
+      "strict_accuracy": 0.43333333333333335,
+      "weighted_accuracy": 0.4666666666666667
+    },
+    "E03": {
+      "total": 30,
+      "correct": 13,
+      "partial": 2,
+      "wrong": 0,
+      "abstained": 15,
+      "error": 0,
+      "strict_accuracy": 0.43333333333333335,
+      "weighted_accuracy": 0.4666666666666667
+    }
+  },
+  "records": [
+    {
+      "question_id": "independent-001",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "The answer has an incorrect or incomplete attribute-value association. Match every requested attribute with its own percentage and year. Abstain if evidence is insufficient."
+    },
+    {
+      "question_id": "independent-001",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "The answer has an incorrect or incomplete attribute-value association. Match every requested attribute with its own percentage and year. Abstain if evidence is insufficient."
+    },
+    {
+      "question_id": "independent-001",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-002",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "The previous answer used a number that does not appear in the passages. Answer again using only numbers copied exactly from the passages, or set answerable to false."
+    },
+    {
+      "question_id": "independent-002",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-002",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-003",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-003",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-003",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-004",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-004",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-004",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-005",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-005",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "Check whether the cited passage directly states the requested quantity and unit. If not, set answerable to false. Otherwise, Answer with that number and cite the passage that states it."
+    },
+    {
+      "question_id": "independent-005",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-006",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-006",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-006",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "Check whether the cited passage directly states the requested quantity and unit. If not, set answerable to false. Otherwise, Answer with that number and cite the passage that states it."
+    },
+    {
+      "question_id": "independent-007",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-007",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-007",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "Check whether the cited passage directly states the requested quantity and unit. If not, set answerable to false. Otherwise, Answer with that number and cite the passage that states it."
+    },
+    {
+      "question_id": "independent-008",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-008",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-008",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-009",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-009",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-009",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-010",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-010",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-010",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-011",
+      "configuration": "E01",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-011",
+      "configuration": "E02",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-011",
+      "configuration": "E03",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-012",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-012",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-012",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-013",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-013",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-013",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-014",
+      "configuration": "E01",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-014",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-014",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-015",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-015",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-015",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-016",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-016",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-016",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-017",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "invalid_response"
+    },
+    {
+      "question_id": "independent-017",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "model_unanswerable"
+    },
+    {
+      "question_id": "independent-017",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "model_unanswerable"
+    },
+    {
+      "question_id": "independent-018",
+      "configuration": "E01",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-018",
+      "configuration": "E02",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-018",
+      "configuration": "E03",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-019",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-019",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-019",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-020",
+      "configuration": "E01",
+      "grade": "P",
+      "score": 0.5,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-020",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-020",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-021",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-021",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-021",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-022",
+      "configuration": "E01",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-022",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-022",
+      "configuration": "E03",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-023",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-023",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "model_unanswerable"
+    },
+    {
+      "question_id": "independent-023",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "model_unanswerable"
+    },
+    {
+      "question_id": "independent-024",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-024",
+      "configuration": "E02",
+      "grade": "C",
+      "score": 1,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-024",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "model_unanswerable"
+    },
+    {
+      "question_id": "independent-025",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-025",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-025",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-026",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-026",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-026",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-027",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-027",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-027",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-028",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-028",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-028",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-029",
+      "configuration": "E01",
+      "grade": "W",
+      "score": 0,
+      "execution_status": "answered",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "independent-029",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-029",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "no_matching_evidence"
+    },
+    {
+      "question_id": "independent-030",
+      "configuration": "E01",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-030",
+      "configuration": "E02",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    },
+    {
+      "question_id": "independent-030",
+      "configuration": "E03",
+      "grade": "A",
+      "score": 0,
+      "execution_status": "abstained",
+      "abstention_reason": "verifier_rejected"
+    }
+  ]
+}

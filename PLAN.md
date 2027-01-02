@@ -407,3 +407,56 @@ Prioritize accuracy experiments before infrastructure expansion.
 
 Phases 12-18 remain conditional on measured results.
 Do not select a final configuration prematurely.
+
+## Phase 11 Research Completion Checkpoint - PCC-03
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation baseline: a287a79
+Project Leader: DIN Reaksa
+Status: Research assessment approved; checkpoint publication pending.
+
+### Approved semantic results
+
+| Configuration | Correct | Partial | Wrong | Abstained | Error | Strict | Weighted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E01 | 8 | 4 | 7 | 11 | 0 | 26.67% | 33.33% |
+| E02 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+| E03 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+
+E01: automatic hybrid retrieval and semantic reranking.
+E02: manually selected raw OCR oracle evidence.
+E03: manually corrected and reconstructed oracle evidence.
+
+All configurations used the frozen development V2 benchmark
+and the same generation and validation policies.
+
+Full experiment: 90/90 completed, zero technical errors.
+Scalar numerical correctness: E01 0/10, E02 1/10, E03 1/10.
+
+These are development-set results, not independent test results.
+Semantic grades were assigned by ChatGPT and approved by the
+Project Leader. A second independent human review is unavailable.
+E03 source corrections remain subject to source-level verification.
+
+### Revised development direction
+
+Phase 11 research execution and assessment are complete.
+Close Phase 11 after publishing PCC-03.
+
+Proposed R04 priorities, pending separate implementation approval:
+
+1. Monetary evidence eligibility and currency-unit handling.
+2. Document, strategy, entity and year scope.
+3. Structured response schema and type validation.
+4. Deterministic numerical and factual extraction.
+5. Question-aware answer verification.
+6. Controlled stronger-generator comparison.
+7. Table-aware OCR and evidence reconstruction.
+8. Semantic reranking latency optimization.
+
+Evaluate changes individually before R04 integration.
+Preserve the frozen development benchmark and historical reports.
+Reserve a fresh held-out benchmark for final evaluation.
+
+Do not treat accuracy targets as guaranteed outcomes.

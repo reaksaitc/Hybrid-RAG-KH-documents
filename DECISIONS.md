@@ -874,3 +874,50 @@ Status: ACTIVE.
 Update PLAN, TRACKING, RESEARCH, DECISIONS and HANDOFF at
 major checkpoints and before transferring conversations.
 Preserve previous research history.
+
+## Phase 11 Research Completion Checkpoint - PCC-03
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation baseline: a287a79
+Project Leader: DIN Reaksa
+Status: Research assessment approved; checkpoint publication pending.
+
+### Approved semantic results
+
+| Configuration | Correct | Partial | Wrong | Abstained | Error | Strict | Weighted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E01 | 8 | 4 | 7 | 11 | 0 | 26.67% | 33.33% |
+| E02 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+| E03 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+
+E01: automatic hybrid retrieval and semantic reranking.
+E02: manually selected raw OCR oracle evidence.
+E03: manually corrected and reconstructed oracle evidence.
+
+All configurations used the frozen development V2 benchmark
+and the same generation and validation policies.
+
+Full experiment: 90/90 completed, zero technical errors.
+Scalar numerical correctness: E01 0/10, E02 1/10, E03 1/10.
+
+These are development-set results, not independent test results.
+Semantic grades were assigned by ChatGPT and approved by the
+Project Leader. A second independent human review is unavailable.
+E03 source corrections remain subject to source-level verification.
+
+### Decisions following PCC-02
+
+- D039: Accept P11-D03 controlled experiment runner.
+- D040: Accept P11-F01 targeted Ollama lifecycle repair.
+- D041: Accept pilot-v2 technical validation.
+- D042: Execute full controlled oracle experiment.
+- D043: Accept the 90-record semantic assessment against
+  frozen development V2 references.
+- D044: Persist semantic grades separately from the original report.
+- D045: Publish PCC-03 and preserve historical experiment artifacts.
+
+Proposed R04 priorities are recorded for planning only.
+No individual R04 implementation task is authorized yet.
+
+Project Leader retains exclusive task and phase approval authority.

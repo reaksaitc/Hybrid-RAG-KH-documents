@@ -1003,3 +1003,100 @@ These comparisons may distinguish generator capability from
 broader end-to-end system performance. They are not yet
 approved or executed. Provider-specific processing,
 settings and reproducibility limitations must be documented.
+
+## Phase 11 Research Completion Checkpoint - PCC-03
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation baseline: a287a79
+Project Leader: DIN Reaksa
+Status: Research assessment approved; checkpoint publication pending.
+
+### Approved semantic results
+
+| Configuration | Correct | Partial | Wrong | Abstained | Error | Strict | Weighted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E01 | 8 | 4 | 7 | 11 | 0 | 26.67% | 33.33% |
+| E02 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+| E03 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+
+E01: automatic hybrid retrieval and semantic reranking.
+E02: manually selected raw OCR oracle evidence.
+E03: manually corrected and reconstructed oracle evidence.
+
+All configurations used the frozen development V2 benchmark
+and the same generation and validation policies.
+
+Full experiment: 90/90 completed, zero technical errors.
+Scalar numerical correctness: E01 0/10, E02 1/10, E03 1/10.
+
+These are development-set results, not independent test results.
+Semantic grades were assigned by ChatGPT and approved by the
+Project Leader. A second independent human review is unavailable.
+E03 source corrections remain subject to source-level verification.
+
+### Phase 11 research findings
+
+Automatic retrieval returned 19/30 answers.
+Each oracle configuration returned 15/30 answers.
+
+Expected document matches:
+- E01: 13/30.
+- E02: 15/30.
+- E03: 15/30.
+
+Expected page matches:
+- E01: 11/30.
+- E02: 15/30.
+- E03: 15/30.
+
+Mean measured processing times:
+- E01: 36.65 seconds.
+- E02: 2.06 seconds.
+- E03: 2.10 seconds.
+
+E01 mean reranking time: 25.19 seconds.
+Reranking accounted for approximately 68.7% of E01 latency.
+
+### Interpretation
+
+- Oracle evidence improved approved strict semantic accuracy.
+- Corrected OCR showed no net aggregate semantic improvement
+  over raw OCR oracle evidence in this experiment.
+- This does not establish that OCR correction is ineffective.
+- Retrieval is not the only bottleneck.
+- Monetary filtering can reject relevant evidence before inference.
+- Incorrect document scope can produce unrelated numerical answers.
+- Generator outputs exhibit attribute confusion, question repetition,
+  incomplete answers and inconsistent JSON fields and types.
+- Final verification requires additional validation.
+- Citation location matches do not establish citation entailment.
+- Oracle configurations bypass retrieval and are diagnostic controls,
+  not deployable end-to-end alternatives.
+
+### Infrastructure repair
+
+Pilot-v1 had three E01 model unloading errors.
+P11-F01 added bounded polling with a 0.5-second interval
+and a 30-second polling budget.
+Pilot-v2 and full-v1 completed without technical errors.
+Permanent elimination of intermittent errors is not established.
+
+### Research artifact fingerprints
+
+- `evaluation/results/phase11-semantic-assessment-v1.json`
+  - SHA256: `f80ca3a04c0b76f5c8349909ab6d31fae3f3b087f98004ced9f2b87802cc988b`
+- `data/processed/oracle-experiments/smoke-v1.json`
+  - SHA256: `9f209cab52f206319a688addc661c9d65142026c9cd53714aad5ddbcbc27ebb7`
+- `data/processed/oracle-experiments/pilot-v1.json`
+  - SHA256: `f6fe1fa6b81a317706d685ac3eb4e3badf5ad7f95c059cd6abc170cb6b2bb3a1`
+- `data/processed/oracle-experiments/pilot-v2.json`
+  - SHA256: `39b4e0a642c2b6d63ba5d14e2b5ae32761c53f34f26990953e859f5b861e1ed4`
+- `data/processed/oracle-experiments/full-v1.json`
+  - SHA256: `b8916610df0cae83a71c1af7df57f2835fccf7805ba148976a12067f0f8bfa3e`
+- `data/processed/oracle-experiments/full-v1-semantic-review.txt`
+  - SHA256: `41d8c614cf47a3119c68824e8a855fb18661dd4ac7520af590116982294ce424`
+
+Raw reports under data/processed are Git-ignored local artifacts.
+Their fingerprints do not constitute remote backups.
+Preserve separate copies for research reproducibility.

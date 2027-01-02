@@ -511,3 +511,56 @@ P11-D02:
 Next action: Verify remote synchronization, then prepare P11-D03.
 
 Documentation checkpoint PCC-02 prepared.
+
+## Phase 11 Research Completion Checkpoint - PCC-03
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation baseline: a287a79
+Project Leader: DIN Reaksa
+Status: Research assessment approved; checkpoint publication pending.
+
+### Approved semantic results
+
+| Configuration | Correct | Partial | Wrong | Abstained | Error | Strict | Weighted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E01 | 8 | 4 | 7 | 11 | 0 | 26.67% | 33.33% |
+| E02 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+| E03 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+
+E01: automatic hybrid retrieval and semantic reranking.
+E02: manually selected raw OCR oracle evidence.
+E03: manually corrected and reconstructed oracle evidence.
+
+All configurations used the frozen development V2 benchmark
+and the same generation and validation policies.
+
+Full experiment: 90/90 completed, zero technical errors.
+Scalar numerical correctness: E01 0/10, E02 1/10, E03 1/10.
+
+These are development-set results, not independent test results.
+Semantic grades were assigned by ChatGPT and approved by the
+Project Leader. A second independent human review is unavailable.
+E03 source corrections remain subject to source-level verification.
+
+### Phase 11 implementation and verification
+
+- P11-D01 generation diagnostics: completed, bb02c7b.
+- Oracle evidence freeze: completed, cbf6db9.
+- P11-D02 numerical evaluator: completed, 91a20b3.
+- PCC-02 documentation: completed, 67745c3.
+- P11-D03 controlled experiment runner: completed, bed2728.
+- P11-F01 lifecycle repair: completed, a287a79.
+- Regression verification: 139/139 passing tests.
+- Smoke experiment: 3/3 records completed.
+- Pilot-v1: 18/18 records, 3 technical errors.
+- Pilot-v2: 18/18 records, zero technical errors.
+- Full-v1: 90/90 records, zero technical errors.
+- Semantic assessment: 90/90 records saved and approved.
+
+Pending:
+- Verify and publish PCC-03.
+- Close Phase 11.
+- Obtain Project Leader authorization for the next task.
+
+No new production implementation has been authorized.

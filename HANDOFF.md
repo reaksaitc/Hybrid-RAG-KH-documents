@@ -769,3 +769,95 @@ Open a new chat in the same ChatGPT Project.
 Provide the latest five documentation files.
 Read HANDOFF.md first, then reconcile the Git working state.
 Continue from the latest verified checkpoint.
+
+## Phase 11 Research Completion Checkpoint - PCC-03
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation baseline: a287a79
+Project Leader: DIN Reaksa
+Status: Research assessment approved; checkpoint publication pending.
+
+### Approved semantic results
+
+| Configuration | Correct | Partial | Wrong | Abstained | Error | Strict | Weighted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E01 | 8 | 4 | 7 | 11 | 0 | 26.67% | 33.33% |
+| E02 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+| E03 | 13 | 2 | 0 | 15 | 0 | 43.33% | 46.67% |
+
+E01: automatic hybrid retrieval and semantic reranking.
+E02: manually selected raw OCR oracle evidence.
+E03: manually corrected and reconstructed oracle evidence.
+
+All configurations used the frozen development V2 benchmark
+and the same generation and validation policies.
+
+Full experiment: 90/90 completed, zero technical errors.
+Scalar numerical correctness: E01 0/10, E02 1/10, E03 1/10.
+
+These are development-set results, not independent test results.
+Semantic grades were assigned by ChatGPT and approved by the
+Project Leader. A second independent human review is unavailable.
+E03 source corrections remain subject to source-level verification.
+
+### Latest continuation state
+
+Repository:
+https://github.com/reaksaitc/Hybrid-RAG-KH-documents
+
+Working directory: D:/Hybrid-RAG-KH-documents
+Branch: reaksa
+Latest production implementation: a287a79
+Environment: Python 3.12.9, native Ollama, local CPU reranker.
+Regression tests: 139/139 passed.
+
+Phase 11 experiment and semantic assessment are complete.
+PCC-03 publication is the remaining closure requirement.
+
+Approved assessment:
+`evaluation/results/phase11-semantic-assessment-v1.json`
+
+Raw full experiment:
+`data/processed/oracle-experiments/full-v1.json`
+
+### Collaboration protocol
+
+- Project Leader: DIN Reaksa.
+- ChatGPT: planning, research analysis and implementation review.
+- Codex: selective complex implementation and automated testing.
+- Work one approved task at a time.
+- Prefer simple copy-paste commands for local verification.
+- Never create new branches without approval.
+- Every Codex task must return a concise, self-contained report
+  including verdict, files, behavior, tests, limitations,
+  Git diff/status and blockers.
+- Codex must not commit or push without authorization.
+
+### Continuation instructions
+
+Read PLAN.md, TRACKING.md, RESEARCH.md, DECISIONS.md
+and HANDOFF.md together.
+Prioritize the latest checkpoint over historical entries.
+
+Do not repeat completed experiments unnecessarily.
+Preserve the current benchmark and historical artifacts.
+The next proposed task is an evidence-driven R04 plan review,
+followed by a separately authorized monetary filtering task.
+
+### Artifact inventory
+
+- `evaluation/results/phase11-semantic-assessment-v1.json`
+  - SHA256: `f80ca3a04c0b76f5c8349909ab6d31fae3f3b087f98004ced9f2b87802cc988b`
+- `data/processed/oracle-experiments/smoke-v1.json`
+  - SHA256: `9f209cab52f206319a688addc661c9d65142026c9cd53714aad5ddbcbc27ebb7`
+- `data/processed/oracle-experiments/pilot-v1.json`
+  - SHA256: `f6fe1fa6b81a317706d685ac3eb4e3badf5ad7f95c059cd6abc170cb6b2bb3a1`
+- `data/processed/oracle-experiments/pilot-v2.json`
+  - SHA256: `39b4e0a642c2b6d63ba5d14e2b5ae32761c53f34f26990953e859f5b861e1ed4`
+- `data/processed/oracle-experiments/full-v1.json`
+  - SHA256: `b8916610df0cae83a71c1af7df57f2835fccf7805ba148976a12067f0f8bfa3e`
+- `data/processed/oracle-experiments/full-v1-semantic-review.txt`
+  - SHA256: `41d8c614cf47a3119c68824e8a855fb18661dd4ac7520af590116982294ce424`
+
+Raw reports are local and must be backed up separately.
