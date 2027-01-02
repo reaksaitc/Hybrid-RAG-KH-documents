@@ -638,7 +638,16 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
         # Improvement 1: Short citation mapping.
         # Give the LLM simple temporary IDs such as P1, P2, P3.
         # The original passage objects and document metadata remain unchanged.
-        filtered_passages = filter_passages(question, passages)
+        preserve_monetary_context = asks_for_number(question) and any(
+            re.search(pattern, question, re.I)
+            for pattern in MONEY_UNITS.values()
+        )
+        # Keep full eligible monetary evidence together: heading similarity can
+        # otherwise discard the strategy, quantity and unit needed for grounding.
+        filtered_passages = (
+            passages if preserve_monetary_context
+            else filter_passages(question, passages)
+        )
 
         evidence = {
             f"P{i}": passage
@@ -650,7 +659,9 @@ def generate(model, question, passages, enhanced=False, *, diagnostics=None):
             for i, passage in enumerate(filtered_passages, start=1)
         }
         if diagnostics is not None:
-            record("context_filtered", status="applied", passages=[
+            record("context_filtered", status="applied",
+                   policy="preserve_full_monetary" if preserve_monetary_context else "similarity_filter",
+                   passages=[
                 {"citation_id": key, "passage_id": p.get("passage_id"),
                  "text": p["text"]}
                 for key, p in filtered_evidence.items()
