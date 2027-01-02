@@ -1100,3 +1100,208 @@ Permanent elimination of intermittent errors is not established.
 Raw reports under data/processed are Git-ignored local artifacts.
 Their fingerprints do not constitute remote backups.
 Preserve separate copies for research reproducibility.
+
+
+## Phase 12 Research Continuity Checkpoint - PCC-04
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation checkpoint: 7988dfe
+Previous continuity checkpoint: PCC-03 (b992af6)
+
+This checkpoint supersedes older pending-status instructions
+where they conflict with the verified state below.
+Historical research and decisions remain preserved.
+
+Phase 11 is closed. Phase 12 is in progress.
+Four of ten planned implementation tasks are published.
+The integrated R04 configuration is not yet accepted.
+
+### Controlled monetary experiments
+
+The same five frozen development questions were used in
+each experiment: independent-025 through independent-029.
+
+Each report contains 15 records:
+five each for E01, E02 and E03.
+
+- E01: Production hybrid retrieval and reranking.
+- E02: Manually selected raw OCR oracle evidence.
+- E03: Source-corrected oracle evidence.
+
+These are controlled development experiments, not independent
+held-out evaluations.
+
+### Comparative numerical results
+
+| Task | E01 correct | E02 correct | E03 correct | E03 abstentions |
+|---|---:|---:|---:|---:|
+| P12-01 | 0/5 | 0/5 | 0/5 | 5/5 |
+| P12-08 | 0/5 | 0/5 | 1/5 | 4/5 |
+| P12-03 | 0/5 | 0/5 | 0/5 | 5/5 |
+| P12-04 | 0/5 | 0/5 | 5/5 | 0/5 |
+
+All four reports completed 15/15 records.
+Combined: 60/60 records, zero technical errors.
+
+### P12-01: Monetary eligibility
+
+Document-aware year filtering distinguished publication
+periods from observation years. Corrected E03 monetary
+passages became eligible, but no final monetary answers
+were returned in the controlled experiment.
+
+### P12-08: Context preservation
+
+The original similarity filter retained only the repeated
+heading in five E03 monetary passages.
+
+The five complete passage texts contained 1037 characters.
+The earlier filtered texts contained 250 characters.
+Approximately 75.89 percent of context was removed.
+
+P12-08 preserved complete eligible monetary passages.
+The live E03 experiment produced one correct answer.
+
+All five first-attempt raw E03 responses contained the
+expected monetary amount, but four failed standard
+numerical validation.
+
+### P12-03: Structured responses
+
+Strict Boolean parsing, monetary prompt instructions and
+currency/magnitude format checks were introduced.
+
+Live E03 accuracy regressed from 1/5 to 0/5.
+All five questions received complete monetary context
+and single-value monetary instructions.
+
+All five first-attempt raw responses again contained
+the expected monetary amount.
+
+Ten generation attempts were rejected:
+
+- Unsupported numerical tokens: 4.
+- Boolean false: 3.
+- Invalid Boolean type: 3.
+
+No final verifier was reached.
+Duplicate answerable keys were observed in Q025.
+Python's default decoder retained the last value.
+
+Retain strict validation safeguards.
+Do not attribute the regression to a single modification:
+the experiment combined parser, formatting and prompt changes.
+
+### P12-04: Deterministic monetary extraction
+
+The extractor is restricted to explicitly supported
+single-strategy estimated-budget questions.
+
+It requires document identity, strategy association,
+an explicit budget label, supported amount and monetary unit.
+It preserves source quantity tokens and original provenance.
+
+Ambiguous, conflicting or unsupported evidence returns None,
+preserving the existing LLM fallback.
+
+An independent probe found multiline range/alternate
+false acceptance. The corrective tail-validation implementation
+resolved the original five-case probe from 3/5 to 5/5.
+
+### Verified P12-04 E03 results
+
+| Question | Strategy | Amount (million KHR) | Internal validation | Final verifier |
+|---|---:|---:|---|---|
+| independent-025 | 4 | 1410 | PASS | PASS |
+| independent-026 | 5 | 2494 | PASS | PASS |
+| independent-027 | 6 | 450 | PASS | PASS |
+| independent-028 | 7 | 5758 | PASS | PASS |
+| independent-029 | 9 | 860 | PASS | PASS |
+
+All five records used extract_strategy_budget.
+All five recorded zero generation attempts.
+All five passed standard numerical validation.
+All five passed live final verification.
+Enhanced percentage grounding was outside supported scope.
+All five matched the expected document and page metadata.
+The verifier remained enabled; this is not an LLM-free pipeline.
+
+### E03 latency comparison
+
+| Task | Mean generation (s) | Mean total (s) |
+|---|---:|---:|
+| P12-01 | 2.10235836 | 2.10278782 |
+| P12-08 | 3.10750704 | 3.14714066 |
+| P12-03 | 3.57858240 | 3.57905244 |
+| P12-04 | 0.00437548 | 1.05600526 |
+
+Compared with P12-03:
+
+- Generation-stage speedup: approximately 818 times.
+- Generation-stage reduction: approximately 99.88 percent.
+- Mean total latency reduction: approximately 70.50 percent.
+
+The generation-stage speedup is not an end-to-end speedup.
+
+P12-04 mean final verification: 1.05067902 seconds.
+Median total latency: 0.19699740 seconds.
+
+Q025 verification took 4.485874 seconds.
+Model-loading overhead is a possible explanation, not confirmed.
+
+### E01 remaining latency bottleneck
+
+| Metric | P12-03 mean (s) | P12-04 mean (s) |
+|---|---:|---:|
+| Retrieval | 5.37074204 | 6.17471672 |
+| Reranking | 20.19422596 | 30.51684918 |
+| Total | 25.57137068 | 36.70033402 |
+
+Reranking accounts for approximately 83.15 percent of
+P12-04 E01 mean total latency.
+
+The experiment does not establish that P12-04 caused
+the E01 latency increase.
+
+### Research limitations
+
+- Only five corrected monetary development questions
+  were evaluated in each configuration.
+- E01 production numerical accuracy remains 0/5.
+- E02 raw OCR numerical accuracy remains 0/5.
+- E03 corrected oracle numerical accuracy is 5/5.
+- Manual semantic assessment remains pending.
+- Citation metadata matching does not independently
+  establish complete semantic entailment.
+- E03 manual source-correction provenance limitations remain.
+- Deterministic extraction uses a restricted grammar.
+- Unseen layouts and generalization remain untested.
+- Nonmonetary live regression evaluation is still required.
+- Software test success is not equivalent to model accuracy.
+
+### Phase 12 experimental artifacts
+
+- `data/processed/oracle-experiments/p12-01-money-filter-v1.json`
+  - Bytes: 8586201
+  - Records: 15
+  - SHA256: `7ed9d0dab97f6f37a0b6f639e2eb4dd9b55502544acfb0d723a88903e14b5a01`
+
+- `data/processed/oracle-experiments/p12-08-money-context-v1.json`
+  - Bytes: 8602773
+  - Records: 15
+  - SHA256: `59fe9683f1c28c1e85dee72db1eed8c8dbf2311a57ae90af2f2b277751a49db7`
+
+- `data/processed/oracle-experiments/p12-03-structured-response-v1.json`
+  - Bytes: 8601369
+  - Records: 15
+  - SHA256: `cdb9cbc0d6a0186577bd77dee55cb4d39c5d700737d87e52ff10033a0ad9370e`
+
+- `data/processed/oracle-experiments/p12-04-deterministic-money-v1.json`
+  - Bytes: 8613099
+  - Records: 15
+  - SHA256: `be3fa36a9ea90ff3007f8770eee5c0f223f6590690eae8ce42bb840bf68d7230`
+
+Raw reports under data/processed remain Git-ignored.
+Fingerprints do not constitute remote backups.
+Separate research backups remain necessary.

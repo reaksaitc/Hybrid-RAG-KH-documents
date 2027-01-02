@@ -861,3 +861,130 @@ followed by a separately authorized monetary filtering task.
   - SHA256: `41d8c614cf47a3119c68824e8a855fb18661dd4ac7520af590116982294ce424`
 
 Raw reports are local and must be backed up separately.
+
+
+## Phase 12 Research Continuity Checkpoint - PCC-04
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation checkpoint: 7988dfe
+Previous continuity checkpoint: PCC-03 (b992af6)
+
+This checkpoint supersedes older pending-status instructions
+where they conflict with the verified state below.
+Historical research and decisions remain preserved.
+
+Phase 11 is closed. Phase 12 is in progress.
+Four of ten planned implementation tasks are published.
+The integrated R04 configuration is not yet accepted.
+
+### Latest verified project state
+
+Repository:
+https://github.com/reaksaitc/Hybrid-RAG-KH-documents
+
+Workspace: D:/Hybrid-RAG-KH-documents
+Branch: reaksa
+Latest implementation commit: 7988dfe
+Environment: existing project .venv
+
+Do not restart completed work or create a new branch.
+
+### Collaboration rules
+
+- Project Leader: exclusive approval authority, manual
+  source verification and local execution.
+- ChatGPT: Project Assistant for research, planning,
+  diagnosis, review and focused implementation specifications.
+- Codex: selective implementation and automated testing agent.
+- Work one task at a time.
+- Prefer copy-paste-ready Git Bash commands.
+- Review actual execution evidence before proceeding.
+- Use Codex selectively and conserve tokens.
+- Every Codex completion report must be concise,
+  self-contained and copy-paste-ready Markdown.
+- Require changed files, interfaces, behavior, test counts,
+  acceptance evidence, limitations, Git diff and status.
+- No autonomous commit, push or unrelated implementation.
+
+### Completed implementations
+
+P12-01: 2ca6801
+Document-aware monetary evidence filtering.
+
+P12-08: 17b1118
+Complete monetary context preservation.
+
+P12-03: 68744ca
+Strict structured responses and monetary format validation.
+Accuracy regression documented; safeguards retained.
+
+P12-04: 7988dfe
+Deterministic strategy-budget extraction, including the
+F12-07 multiline ambiguity correction.
+
+### Latest acceptance evidence
+
+- 246/246 independently executed regression tests.
+- 5/5 independent ambiguity probe cases.
+- Latest live experiment: 15/15 records; zero errors.
+- E01 numerical accuracy: 0/5.
+- E02 numerical accuracy: 0/5.
+- E03 numerical accuracy: 5/5.
+- E03 deterministic extraction: 5/5.
+- E03 generation attempts: 0.
+- E03 final verifier passed: 5/5.
+- E03 expected document/page matches: 5/5.
+- E03 mean generation stage: 4.37548 milliseconds.
+- E03 mean total latency: 1.05600526 seconds.
+
+### Next exact task
+
+Review and publish PCC-04 documentation.
+
+After publication, propose P12-02a:
+read-only inspection of E01 retrieval evidence and existing
+document/strategy ranking behavior for the five monetary
+development questions.
+
+Use existing reports before running additional inference.
+Investigate whether the expected document and strategy
+passages are available, ranked, selected or filtered out.
+
+Do not implement P12-02 before diagnosis and approval.
+
+### Remaining tasks
+
+P12-02, P12-05, P12-06, P12-07, P12-09 and P12-10.
+
+Fresh held-out evaluation is required before final
+R04 performance claims.
+
+### Artifact integrity
+
+The four Phase 12 report fingerprints are recorded below.
+They refer to local raw reports, not remotely backed-up data.
+
+- `data/processed/oracle-experiments/p12-01-money-filter-v1.json`
+  - Bytes: 8586201
+  - Records: 15
+  - SHA256: `7ed9d0dab97f6f37a0b6f639e2eb4dd9b55502544acfb0d723a88903e14b5a01`
+
+- `data/processed/oracle-experiments/p12-08-money-context-v1.json`
+  - Bytes: 8602773
+  - Records: 15
+  - SHA256: `59fe9683f1c28c1e85dee72db1eed8c8dbf2311a57ae90af2f2b277751a49db7`
+
+- `data/processed/oracle-experiments/p12-03-structured-response-v1.json`
+  - Bytes: 8601369
+  - Records: 15
+  - SHA256: `cdb9cbc0d6a0186577bd77dee55cb4d39c5d700737d87e52ff10033a0ad9370e`
+
+- `data/processed/oracle-experiments/p12-04-deterministic-money-v1.json`
+  - Bytes: 8613099
+  - Records: 15
+  - SHA256: `be3fa36a9ea90ff3007f8770eee5c0f223f6590690eae8ce42bb840bf68d7230`
+
+Raw reports under data/processed remain Git-ignored.
+Fingerprints do not constitute remote backups.
+Separate research backups remain necessary.

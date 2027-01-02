@@ -921,3 +921,63 @@ Proposed R04 priorities are recorded for planning only.
 No individual R04 implementation task is authorized yet.
 
 Project Leader retains exclusive task and phase approval authority.
+
+
+## Phase 12 Research Continuity Checkpoint - PCC-04
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation checkpoint: 7988dfe
+Previous continuity checkpoint: PCC-03 (b992af6)
+
+This checkpoint supersedes older pending-status instructions
+where they conflict with the verified state below.
+Historical research and decisions remain preserved.
+
+Phase 11 is closed. Phase 12 is in progress.
+Four of ten planned implementation tasks are published.
+The integrated R04 configuration is not yet accepted.
+
+### Decisions following PCC-03
+
+- D046: Accept and publish P12-01 document-aware monetary
+  eligibility filtering.
+- D047: Accept and publish P12-08 complete monetary context
+  preservation.
+- D048: Accept and publish P12-03 strict structured response
+  and monetary formatting safeguards.
+- D049: Retain P12-03 safeguards while recording the observed
+  numerical accuracy regression.
+- D050: Prioritize conservative deterministic extraction
+  over repeated monetary prompt changes.
+- D051: Authorize the historical LLM-context test fixture
+  adjustment to mock the new extractor off without changing
+  original assertions or expected behavior.
+- D052: Block P12-04 publication after independent
+  multiline ambiguity probe failures.
+- D053: Accept F12-07 corrective implementation after
+  independent regression and ambiguity verification.
+- D054: Accept and publish P12-04 at 7988dfe.
+- D055: Close P12-04 within its verified development scope
+  after live diagnostic confirmation of five deterministic
+  successes, zero generation attempts and five verifier passes.
+
+### Checkpoint decisions proposed for acceptance
+
+- D056: Publish PCC-04 after reviewing documentation changes.
+- D057: Prioritize read-only P12-02a document and strategy
+  scope diagnosis after PCC-04 publication.
+
+D056 and D057 are approved by the Project Leader. D057 authorizes read-only diagnosis only.
+
+### Preserved safeguards
+
+- Never weaken numerical grounding solely to increase accuracy.
+- Never treat false or malformed answerable flags as true.
+- Never infer missing monetary units.
+- Never modify frozen development evidence to pass tests.
+- Preserve historical unsuccessful experiments.
+- Preserve downstream final verification.
+- No automatic authorization of pending tasks.
+
+Project Leader retains exclusive task and phase approval authority.

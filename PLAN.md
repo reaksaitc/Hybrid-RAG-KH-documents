@@ -460,3 +460,64 @@ Preserve the frozen development benchmark and historical reports.
 Reserve a fresh held-out benchmark for final evaluation.
 
 Do not treat accuracy targets as guaranteed outcomes.
+
+
+## Phase 12 Research Continuity Checkpoint - PCC-04
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation checkpoint: 7988dfe
+Previous continuity checkpoint: PCC-03 (b992af6)
+
+This checkpoint supersedes older pending-status instructions
+where they conflict with the verified state below.
+Historical research and decisions remain preserved.
+
+Phase 11 is closed. Phase 12 is in progress.
+Four of ten planned implementation tasks are published.
+The integrated R04 configuration is not yet accepted.
+
+### Completed Phase 12 implementations
+
+| Task | Commit | Outcome |
+|---|---|---|
+| P12-01 | 2ca6801 | Document-aware monetary eligibility |
+| P12-08 | 17b1118 | Complete monetary context preservation |
+| P12-03 | 68744ca | Strict response and monetary format validation |
+| P12-04 | 7988dfe | Deterministic strategy-budget extraction |
+
+P12-03 safeguards are retained despite its unsuccessful
+accuracy experiment. P12-04 includes the tested F12-07
+multiline monetary ambiguity correction.
+
+### Remaining roadmap
+
+1. P12-02: Document and strategy scope.
+2. P12-05: Question-aware verification.
+3. P12-06: Controlled stronger-LLM comparison.
+4. P12-07: Table-aware OCR and evidence reconstruction.
+5. P12-09: Semantic reranking latency optimization.
+6. P12-10: R04 integration and regression evaluation.
+
+This is the recommended priority order, not blanket
+implementation authorization. Reprioritize using evidence
+and obtain Project Leader approval for each task.
+
+### Current research priorities
+
+- Address E01 production evidence retrieval and scope.
+- Address E02 missing or corrupted OCR monetary evidence.
+- Preserve P12-04 deterministic extraction and fallback.
+- Investigate reranking latency separately.
+- Evaluate nonmonetary behavior before R04 acceptance.
+- Reserve a fresh held-out benchmark for final evaluation.
+
+The five corrected development questions are not an
+independent benchmark. Their numerical accuracy must not
+be presented as overall production RAG accuracy.
+
+### Next gate
+
+Complete PCC-04 review and publication.
+Then propose P12-02a as a read-only diagnostic task.
+No new production implementation is authorized by this checkpoint.

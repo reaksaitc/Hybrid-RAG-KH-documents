@@ -564,3 +564,72 @@ Pending:
 - Obtain Project Leader authorization for the next task.
 
 No new production implementation has been authorized.
+
+
+## Phase 12 Research Continuity Checkpoint - PCC-04
+
+Date: 2027-01-02
+Branch: reaksa
+Implementation checkpoint: 7988dfe
+Previous continuity checkpoint: PCC-03 (b992af6)
+
+This checkpoint supersedes older pending-status instructions
+where they conflict with the verified state below.
+Historical research and decisions remain preserved.
+
+Phase 11 is closed. Phase 12 is in progress.
+Four of ten planned implementation tasks are published.
+The integrated R04 configuration is not yet accepted.
+
+### Implementation tracking
+
+| Task | Status | Commit | Regression tests |
+|---|---|---|---:|
+| P12-01 | Completed | 2ca6801 | 165 |
+| P12-08 | Completed | 17b1118 | 179 |
+| P12-03 | Completed; accuracy regression documented | 68744ca | 201 |
+| P12-04 | Completed | 7988dfe | 246 |
+| P12-02 | Pending | - | - |
+| P12-05 | Pending | - | - |
+| P12-06 | Pending | - | - |
+| P12-07 | Pending | - | - |
+| P12-09 | Pending | - | - |
+| P12-10 | Pending | - | - |
+
+### Failure mechanism tracking
+
+- F12-03: Document-period years absent from passage text
+  cause otherwise useful monetary responses to fail standard
+  numerical validation. Still relevant to LLM fallback.
+- F12-04: Bare monetary amounts lack required units and fail
+  the existing answer-language guard. Still relevant to fallback.
+- F12-05: Inconsistent or incorrectly typed answerable flags.
+  Strict Boolean parsing implemented; model compliance remains imperfect.
+- F12-06: Duplicate JSON keys observed in Q025.
+  Dedicated duplicate-key detection remains unresolved.
+- F12-07: Multiline range/alternate values incorrectly
+  accepted as scalar extraction candidates.
+  Corrected in P12-04e and independently verified in P12-04f
+  within the five-case probe and regression scope.
+
+### P12-04 acceptance evidence
+
+- Original implementation: 234 passing tests.
+- Independent ambiguity probe before correction: 3/5.
+- Corrective implementation: 12 additional tests.
+- Independent final regression execution: 246/246 in 1.374 seconds.
+- Independent ambiguity probe after correction: 5/5.
+- Published commit: 7988dfe.
+- Controlled experiment: 15/15 records; zero technical errors.
+- E03 deterministic successes: 5/5.
+- E03 internal numerical validation: 5/5.
+- E03 generation attempts: 0.
+- E03 live final verifier acceptance: 5/5.
+- E03 final numerical accuracy: 5/5.
+- E01 and E02 final numerical accuracy: 0/5 each.
+
+### Current gate
+
+P12-04 is complete within its verified development scope.
+PCC-04 documentation is awaiting review and publication.
+P12-02 is recommended next; implementation approval is pending.
